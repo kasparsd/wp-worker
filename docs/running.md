@@ -29,7 +29,7 @@ node tools/isolation.mjs   # no user, nonce or content leaks between requests
 node tools/soak.mjs        # 12,000 requests, no growth
 node tools/failure.mjs     # database kills and outages
 node tools/bench.mjs       # benchmark, about 25 minutes
-node tools/report.mjs      # rebuild docs/RESULTS.md from results/
+node tools/report.mjs      # rebuild docs/results.md from results/
 ```
 
 Run `node tools/isolation.mjs --layers=naked` to see the isolation test fail against a worker with no resets.

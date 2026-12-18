@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders docs/RESULTS.md from results/*.json. Every number in that file comes from a run; none is typed by hand.
+// Renders docs/results.md from results/*.json. Every number in that file comes from a run; none is typed by hand.
 import fs from 'node:fs';
 import { ROOT } from './lib/sh.mjs';
 import { round } from './lib/stats.mjs';
@@ -125,5 +125,5 @@ if (cn && ca) {
   p('## State census\n');
   p(`Request mix of ${cn.requests.length} front + REST requests. **Naked worker (no layers): ${u(cn, 'dirty').size} distinct items dirtied.** All layers: ${u(ca, 'dirty').size} dirtied before reset, **${u(ca, 'residual').size} remaining after reset** (exemptions: \`wpdb\`, \`wp_object_cache\`, \`current_user\`, \`timestart\`, reset by explicit calls).\n`);
 }
-fs.writeFileSync(`${ROOT}/docs/RESULTS.md`, L.join('\n') + '\n');
-console.log('wrote docs/RESULTS.md');
+fs.writeFileSync(`${ROOT}/docs/results.md`, L.join('\n') + '\n');
+console.log('wrote docs/results.md');

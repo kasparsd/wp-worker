@@ -12,17 +12,17 @@ The worker saves the WordPress boot, about 9 ms of a 28–48 ms request, and pay
 | CPU per request | 45.3 ms | 41.4 ms | **38.4 ms** |
 | requests/s at concurrency 32 | 57.9 | 74.7 | **77.7** |
 
-Measured in Docker Desktop on macOS, so read these as relative. The worker image also uses a patched `uopz` extension. Both are covered in [the design notes](docs/DESIGN.md).
+Measured in Docker Desktop on macOS, so read these as relative. The worker image also uses a patched `uopz` extension. Both are covered in [the design notes](docs/design.md).
 
 ## Docs
 
 Start at the top and stop when you have enough.
 
-1. [Verdict](docs/VERDICT.md): is it viable, what breaks with plugins, and a reset contract that would fix that.
-2. [Design](docs/DESIGN.md): how the worker is built, why the other designs lost, and known limits.
-3. [Running it](docs/RUNNING.md): bring up the stack and re-run every check.
+1. [Verdict](docs/verdict.md): is it viable, what breaks with plugins, and a reset contract that would fix that.
+2. [Design](docs/design.md): how the worker is built, why the other designs lost, and known limits.
+3. [Running it](docs/running.md): bring up the stack and re-run every check.
 4. [State inventory](docs/inventory.md): every piece of WordPress state that breaks when a process outlives a request.
-5. [Results](docs/RESULTS.md): every gate and benchmark number, generated from `results/*.json`.
-6. [Proposal](docs/PROPOSAL.md), [spec](docs/spec.md) and [phase 0 spike](docs/phase0-spike.md): the plan, the original brief, and the first experiments.
+5. [Results](docs/results.md): every gate and benchmark number, generated from `results/*.json`.
+6. [Proposal](docs/proposal.md), [spec](docs/spec.md) and [phase 0 spike](docs/phase0-spike.md): the plan, the original brief, and the first experiments.
 
 The worker itself is `worker/worker.php`. Scripts are in `tools/`.

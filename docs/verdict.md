@@ -4,7 +4,7 @@
 
 ## Is it viable for core-only? Yes, with a measured but modest win.
 
-**Correctness (all four gates pass on the final build; details in [RESULTS.md](RESULTS.md)):**
+**Correctness (all four gates pass on the final build; details in [results.md](results.md)):**
 
 | gate | result |
 |---|---|
@@ -15,7 +15,7 @@
 
 Not shown by any of this: that the worker is safe over days (12k requests is ten minutes of production traffic), or on Linux bare metal.
 
-**Performance** (Docker Desktop VM, 3-CPU cap per app container, 3 × 15 s per cell, medians; ranges in RESULTS.md):
+**Performance** (Docker Desktop VM, 3-CPU cap per app container, 3 × 15 s per cell, medians; ranges in results.md):
 
 | front page | classic FrankenPHP | nginx + FPM | worker |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Core-owned, Symfony-style (`kernel.reset` / `ResetInterface`):
 5. A published CI check: run `tools/census.mjs` with the plugin active; zero residual items is the pass criterion (the exact criterion used here for core).
 6. Core fixes that remove the need for `uopz`: a resettable counter for `wp_unique_id()` and the media counter (a function static is invisible to everything), and `load_template` using a request-scoped include guard.
 
-Items 1 and 5 together are what makes a plugin author's opt-in cheap and testable; 2 is what makes a site owner's mistake non-catastrophic. Fork-per-request (see DESIGN.md) is the alternative that needs no contract, at a lower speedup.
+Items 1 and 5 together are what makes a plugin author's opt-in cheap and testable; 2 is what makes a site owner's mistake non-catastrophic. Fork-per-request (see design.md) is the alternative that needs no contract, at a lower speedup.
 
 ## Recommendation
 

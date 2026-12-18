@@ -1,6 +1,6 @@
 # Design: WordPress core in a FrankenPHP worker, no core edits
 
-Everything here is backed by a file in `results/` (rendered in [RESULTS.md](RESULTS.md)) or by the inventory ([inventory.md](inventory.md)).
+Everything here is backed by a file in `results/` (rendered in [results.md](results.md)) or by the inventory ([inventory.md](inventory.md)).
 
 **In short.** One file boots WordPress once and restores a snapshot after every request. Each reset step is a layer you can switch off, and each was kept only because switching it off made a test fail. The two designs that lost, fork-per-request and a core patch, are at the end.
 
