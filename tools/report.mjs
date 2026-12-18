@@ -137,12 +137,34 @@ if (b) {
   const cell = (ep, c, v, k) => b.runs.find((r) => r.endpoint === ep && r.concurrency === c && r.variant === v)?.median[k];
   const V = [['classic', 'classic'], ['fpm', 'nginx+fpm'], ['worker', 'worker']];
   const set = (ep, c, k) => V.map(([v, n]) => [n, cell(ep, c, v, k)]);
-  const blocks = [
+  const blocks = [];
+  if (p0 && pf) {
+    const f = p0.uris.front, ph = pf.phases_ms_per_req, P = f.phases;
+    const boot = f.boot_to_wp_loaded_ms, parse = P.parse_request.delta_ms, query = P.wp.delta_ms, render = P.wp_footer.delta_ms + P.rendered.delta_ms;
+    const reset = ph.restore + ph['prime+guard'] + ph.replay_init + ph.exception_unwind + ph.shutdown_flush;
+    const wq = ph['wp_main(parse+query)'], wr = ph.template_render;
+    const W = 50, scale = W / f.total_ms;
+    const seg = (ch, v) => ch.repeat(Math.max(1, Math.round(v * scale)));
+    const cl = seg('▒', boot) + seg('░', parse + query) + seg('█', render);
+    const wk = seg('▓', reset) + seg('░', wq) + seg('█', wr);
+    blocks.push([
+      'One front-page request, in ms (classic: Phase 0 profile; worker: stats timers; both warm)',
+      '',
+      `  classic ${cl} ${fmt(f.total_ms)}`,
+      `  worker  ${wk} ${fmt(reset + wq + wr)}`,
+      '',
+      `  ▒ boot WordPress to wp_loaded  ${fmt(boot).padStart(5)} ms   worker pays it once, at start     <- saved`,
+      `  ▓ reset state between requests ${fmt(reset).padStart(5)} ms   only the worker pays this         <- added`,
+      `  ░ parse request + main query   ${fmt(parse + query).padStart(5)} ms   same SQL either way              <- unchanged`,
+      `  █ render theme and blocks      ${fmt(render).padStart(5)} ms   same PHP and SQL either way       <- unchanged`,
+    ].join('\n'));
+  }
+  blocks.push(...[
     bars('Front page, p50 latency at concurrency 1 (lower is better)', 'ms', set('front', 1, 'p50_ms')),
     bars('Front page, CPU per request (lower is better)', 'ms', set('front', 1, 'cpu_ms_per_req')),
     bars('Front page, throughput at concurrency 32 (higher is better)', 'req/s', set('front', 32, 'rps')),
     bars('REST read, throughput at concurrency 32 (higher is better)', 'req/s', set('rest', 32, 'rps')),
-  ];
+  ]);
   if (pf) {
     const ph = pf.phases_ms_per_req;
     blocks.push(bars('Where one worker front-page request goes', 'ms', [

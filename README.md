@@ -4,10 +4,20 @@ Can WordPress core run in a persistent FrankenPHP worker, with no core changes, 
 
 Yes, for core with the default block theme. It cuts CPU per uncached request by about 15–25% against classic FrankenPHP, and it passed every correctness check I wrote. It is not a big speedup, and it is not safe for arbitrary plugins.
 
-The worker saves the WordPress boot, about 9 ms of a 28–48 ms request, and pays about 2 ms per request to reset state. Rendering and SQL are the other 37 ms, and a worker can't touch those.
+A worker removes the WordPress boot from every request and pays a small reset cost instead. It can't speed up the rest: the main query, theme and block rendering, and the SQL behind them take the same time either way. The first chart shows where one request's time goes.
 
 <!-- charts:start -->
 ```text
+One front-page request, in ms (classic: Phase 0 profile; worker: stats timers; both warm)
+
+  classic ▒▒▒▒▒▒▒▒▒░░███████████████████████████████████████ 48.5
+  worker  ▓▓░░███████████████████████████████████████ 41.1
+
+  ▒ boot WordPress to wp_loaded      9 ms   worker pays it once, at start     <- saved
+  ▓ reset state between requests   2.1 ms   only the worker pays this         <- added
+  ░ parse request + main query     1.8 ms   same SQL either way              <- unchanged
+  █ render theme and blocks       37.7 ms   same PHP and SQL either way       <- unchanged
+
 Front page, p50 latency at concurrency 1 (lower is better)
 
   classic   ██████████████████████████████████ 47.7 ms
