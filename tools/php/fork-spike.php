@@ -1,6 +1,6 @@
 <?php
 /**
- * Fork-per-request spike (design 3c in spec.md). NOT a server: measures the per-request cost of
+ * Fork-per-request spike (design 3c in docs/spec.md). NOT a server: measures the per-request cost of
  *   "boot WordPress once in a parent, fork a copy-on-write child per request, child renders, child exits".
  * Isolation is by construction (every request starts from the pre-booted parent image). The only shared resource is the DB
  * socket, so the parent holds no connection and each child connects for itself.
