@@ -1,0 +1,9 @@
+vendor/
+content/
+results/*
+!results/.gitkeep
+node_modules/
+.DS_Store
+tmp/
+!results/*.json
+results/*.collapsed

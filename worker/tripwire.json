@@ -1,0 +1,20 @@
+{
+    "wp_version": "7.2",
+    "fn:rest_api_loaded": "9eca55580aa0e2c4",
+    "fn:wp_fix_server_vars": "499bd4df98a39fae",
+    "fn:wp_magic_quotes": "5ffdec3744e05b8d",
+    "fn:load_template": "28ddb769d17c922d",
+    "fn:wp_redirect": "f82348fe04d065e3",
+    "fn:wp_die": "bdb526593c5e6a7d",
+    "fn:_default_wp_die_handler": "9f80a978d6f81a68",
+    "fn:dead_db": "fbbd76508d2a68e6",
+    "fn:shutdown_action_hook": "3d6200c189328330",
+    "fn:wp_ob_end_flush_all": "3d54e0e3d31c4637",
+    "fn:wp_set_current_user": "1cbbea58183cf899",
+    "fn:_wp_get_current_user": "6c1db917af96e443",
+    "fn:timer_start": "abd4e021971920d8",
+    "file:wp-includes\/vars.php": "44c3c958b2ea64e8",
+    "file:wp-includes\/template-loader.php": "627ddac776f142f6",
+    "file:wp-settings.php": "cbb1bfb6e74d368e",
+    "file:wp-includes\/class-wp.php": "bae2f56a23defb4b"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "wp-worker-lab",
+  "private": true,
+  "type": "module",
+  "description": "Tooling for the WordPress persistent-worker feasibility study (no dependencies; Node built-ins only)",
+  "scripts": {
+    "lab": "node tools/lab.mjs"
+  }
+}

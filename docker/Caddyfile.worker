@@ -1,0 +1,76 @@
+{
+	auto_https off
+	admin :2019
+	frankenphp {
+		# worker threads (front + rest) + spare plain threads for the classic route (admin/login/preview)
+		num_threads {$LAB_THREADS_TOTAL:12}
+	}
+}
+:80 {
+	root * /app/public
+
+	# Static files straight from disk (never through a worker).
+	@static {
+		file {path}
+		not path *.php
+	}
+	handle @static {
+		file_server
+	}
+
+	# Classic (non-worker) route: top-level scripts that declare functions and exit everywhere,
+	# plus request shapes that make WordPress swap the whole request context (previews, customizer).
+	@classic {
+		path /wp-admin/* /wp-login.php /wp-cron.php /xmlrpc.php /wp-comments-post.php /wp-signup.php /wp-activate.php /wp-trackback.php /wp-links-opml.php /wp-mail.php /wp-load.php /lab-*.php
+	}
+	@preview {
+		query preview=* wp_theme_preview=* customize_changeset_uuid=* customize_theme=* wp_customize=* customize_messenger_channel=*
+	}
+	handle @classic {
+		php_server
+	}
+	handle @preview {
+		php_server
+	}
+
+	@rest {
+		path /wp-json /wp-json/*
+	}
+	@restroute {
+		query rest_route=*
+	}
+	handle @rest {
+		php_server {
+			worker {
+				name rest
+				file /app/worker/worker.php
+				num {$LAB_WORKERS_REST:4}
+				match /*
+				env WP_WORKER_POOL rest
+			}
+		}
+	}
+	handle @restroute {
+		php_server {
+			worker {
+				name rest2
+				file /app/worker/worker.php
+				num 1
+				match /*
+				env WP_WORKER_POOL rest
+			}
+		}
+	}
+
+	handle {
+		php_server {
+			worker {
+				name front
+				file /app/worker/worker.php
+				num {$LAB_WORKERS_FRONT:4}
+				match /*
+				env WP_WORKER_POOL front
+			}
+		}
+	}
+}

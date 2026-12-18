@@ -1,0 +1,65 @@
+name: wpw
+x-db-env: &db { WP_DB_HOST: db }
+services:
+  db:
+    image: mariadb@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp
+    command: ["--max-connections=1000", "--innodb-buffer-pool-size=256M", "--skip-name-resolve"]
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 3s, retries: 30 }
+    volumes: [ "dbdata:/var/lib/mysql" ]
+
+  classic:
+    build: { context: .., dockerfile: docker/Dockerfile, target: frankenphp }
+    image: wpw-frankenphp
+    cpus: "${LAB_APP_CPUS:-3}"
+    command: ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile.classic", "--adapter", "caddyfile"]
+    environment: { <<: *db, WP_DB_NAME: wp_classic, LAB_THREADS: "${LAB_THREADS:-8}" }
+    depends_on: { db: { condition: service_healthy } }
+    ports: [ "8081:80" ]
+
+  worker:
+    build: { context: .., dockerfile: docker/Dockerfile, target: frankenphp-worker }
+    image: wpw-frankenphp-worker
+    cpus: "${LAB_APP_CPUS:-3}"
+    command: ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile.worker", "--adapter", "caddyfile"]
+    environment:
+      <<: *db
+      WP_DB_NAME: wp_worker
+      LAB_THREADS_TOTAL: "${LAB_THREADS_TOTAL:-12}"
+      LAB_WORKERS_FRONT: "${LAB_WORKERS_FRONT:-4}"
+      LAB_WORKERS_REST: "${LAB_WORKERS_REST:-4}"
+      WP_WORKER_MAX_REQUESTS: "${WP_WORKER_MAX_REQUESTS:-0}"
+      WP_WORKER_CENSUS: "${WP_WORKER_CENSUS:-0}"
+      WP_WORKER_DEBUG: "${WP_WORKER_DEBUG:-0}"
+      WP_WORKER_STATS: "${WP_WORKER_STATS:-0}"
+      WP_WORKER_PROFILE: "${WP_WORKER_PROFILE:-0}"
+      WP_WORKER_LAYERS: "${WP_WORKER_LAYERS:-all}"
+    depends_on: { db: { condition: service_healthy } }
+    ports: [ "8082:80" ]
+
+  fpm:
+    build: { context: .., dockerfile: docker/Dockerfile, target: fpm }
+    image: wpw-fpm
+    cpus: "${LAB_APP_CPUS:-3}"
+    environment: { <<: *db, WP_DB_NAME: wp_fpm, LAB_FPM_CHILDREN: "${LAB_THREADS:-8}" }
+    depends_on: { db: { condition: service_healthy } }
+
+  nginx:
+    build: { context: .., dockerfile: docker/Dockerfile, target: nginx }
+    image: wpw-nginx
+    depends_on: [ fpm ]
+    ports: [ "8083:80" ]
+
+  # One-off wp-cli runner (host vendor/ mounted; same image + config as the sites).
+  cli:
+    image: wpw-frankenphp
+    profiles: [ "tools" ]
+    entrypoint: ["php", "/lab/vendor/wp-cli/wp-cli/php/boot-fs.php", "--allow-root", "--path=/app/public"]
+    volumes: [ "../vendor:/lab/vendor:ro", "../tools/php:/lab/php:ro", "../worker:/lab/worker:ro","../tmp:/lab/tmp" ]
+    environment: { <<: *db, WP_DB_NAME: wp_classic }
+    depends_on: { db: { condition: service_healthy } }
+
+volumes: { dbdata: {} }

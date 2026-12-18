@@ -1,0 +1,276 @@
+{
+  "when": "2026-12-17T21:47:21.846Z",
+  "n": 300,
+  "uris": {
+    "front": {
+      "total_ms": 48.491,
+      "queries": 25,
+      "phases": {
+        "muplugins_loaded": {
+          "at_ms": 2.77,
+          "delta_ms": 2.77
+        },
+        "plugins_loaded": {
+          "at_ms": 3.236,
+          "delta_ms": 0.466
+        },
+        "setup_theme": {
+          "at_ms": 3.317,
+          "delta_ms": 0.08
+        },
+        "after_setup_theme": {
+          "at_ms": 3.849,
+          "delta_ms": 0.533
+        },
+        "init": {
+          "at_ms": 3.971,
+          "delta_ms": 0.122
+        },
+        "wp_loaded": {
+          "at_ms": 8.98,
+          "delta_ms": 5.009
+        },
+        "parse_request": {
+          "at_ms": 9.084,
+          "delta_ms": 0.104
+        },
+        "wp": {
+          "at_ms": 10.814,
+          "delta_ms": 1.73
+        },
+        "template_redirect": {
+          "at_ms": 10.821,
+          "delta_ms": 0.008
+        },
+        "wp_footer": {
+          "at_ms": 48.185,
+          "delta_ms": 37.364
+        },
+        "rendered": {
+          "at_ms": 48.486,
+          "delta_ms": 0.301
+        }
+      },
+      "boot_to_wp_loaded_ms": 8.98,
+      "boot_share": 0.185,
+      "to_after_setup_theme_ms": 3.849,
+      "mem_wp_loaded_kb": 3080
+    },
+    "single": {
+      "total_ms": 42.642,
+      "queries": 32,
+      "phases": {
+        "muplugins_loaded": {
+          "at_ms": 2.831,
+          "delta_ms": 2.831
+        },
+        "plugins_loaded": {
+          "at_ms": 3.301,
+          "delta_ms": 0.47
+        },
+        "setup_theme": {
+          "at_ms": 3.383,
+          "delta_ms": 0.083
+        },
+        "after_setup_theme": {
+          "at_ms": 3.932,
+          "delta_ms": 0.549
+        },
+        "init": {
+          "at_ms": 4.044,
+          "delta_ms": 0.112
+        },
+        "wp_loaded": {
+          "at_ms": 9.154,
+          "delta_ms": 5.11
+        },
+        "parse_request": {
+          "at_ms": 9.601,
+          "delta_ms": 0.447
+        },
+        "wp": {
+          "at_ms": 10.736,
+          "delta_ms": 1.136
+        },
+        "template_redirect": {
+          "at_ms": 10.746,
+          "delta_ms": 0.01
+        },
+        "wp_footer": {
+          "at_ms": 42.275,
+          "delta_ms": 31.529
+        },
+        "rendered": {
+          "at_ms": 42.636,
+          "delta_ms": 0.361
+        }
+      },
+      "boot_to_wp_loaded_ms": 9.154,
+      "boot_share": 0.215,
+      "to_after_setup_theme_ms": 3.932,
+      "mem_wp_loaded_kb": 3080
+    },
+    "search": {
+      "total_ms": 31.924,
+      "queries": 23,
+      "phases": {
+        "muplugins_loaded": {
+          "at_ms": 2.681,
+          "delta_ms": 2.681
+        },
+        "plugins_loaded": {
+          "at_ms": 3.136,
+          "delta_ms": 0.455
+        },
+        "setup_theme": {
+          "at_ms": 3.221,
+          "delta_ms": 0.085
+        },
+        "after_setup_theme": {
+          "at_ms": 3.744,
+          "delta_ms": 0.523
+        },
+        "init": {
+          "at_ms": 3.868,
+          "delta_ms": 0.125
+        },
+        "wp_loaded": {
+          "at_ms": 8.901,
+          "delta_ms": 5.032
+        },
+        "parse_request": {
+          "at_ms": 9.006,
+          "delta_ms": 0.106
+        },
+        "wp": {
+          "at_ms": 10.72,
+          "delta_ms": 1.713
+        },
+        "template_redirect": {
+          "at_ms": 10.727,
+          "delta_ms": 0.007
+        },
+        "wp_footer": {
+          "at_ms": 31.581,
+          "delta_ms": 20.855
+        },
+        "rendered": {
+          "at_ms": 31.919,
+          "delta_ms": 0.337
+        }
+      },
+      "boot_to_wp_loaded_ms": 8.901,
+      "boot_share": 0.279,
+      "to_after_setup_theme_ms": 3.744,
+      "mem_wp_loaded_kb": 3081
+    },
+    "archive": {
+      "total_ms": 37.793,
+      "queries": 29,
+      "phases": {
+        "muplugins_loaded": {
+          "at_ms": 2.444,
+          "delta_ms": 2.444
+        },
+        "plugins_loaded": {
+          "at_ms": 2.887,
+          "delta_ms": 0.443
+        },
+        "setup_theme": {
+          "at_ms": 2.966,
+          "delta_ms": 0.08
+        },
+        "after_setup_theme": {
+          "at_ms": 3.429,
+          "delta_ms": 0.462
+        },
+        "init": {
+          "at_ms": 3.529,
+          "delta_ms": 0.1
+        },
+        "wp_loaded": {
+          "at_ms": 8.362,
+          "delta_ms": 4.833
+        },
+        "parse_request": {
+          "at_ms": 8.482,
+          "delta_ms": 0.12
+        },
+        "wp": {
+          "at_ms": 10.608,
+          "delta_ms": 2.127
+        },
+        "template_redirect": {
+          "at_ms": 10.614,
+          "delta_ms": 0.006
+        },
+        "wp_footer": {
+          "at_ms": 37.474,
+          "delta_ms": 26.86
+        },
+        "rendered": {
+          "at_ms": 37.787,
+          "delta_ms": 0.313
+        }
+      },
+      "boot_to_wp_loaded_ms": 8.362,
+      "boot_share": 0.221,
+      "to_after_setup_theme_ms": 3.429,
+      "mem_wp_loaded_kb": 3080
+    },
+    "notfound": {
+      "total_ms": 27.973,
+      "queries": 19,
+      "phases": {
+        "muplugins_loaded": {
+          "at_ms": 2.729,
+          "delta_ms": 2.729
+        },
+        "plugins_loaded": {
+          "at_ms": 3.186,
+          "delta_ms": 0.457
+        },
+        "setup_theme": {
+          "at_ms": 3.273,
+          "delta_ms": 0.087
+        },
+        "after_setup_theme": {
+          "at_ms": 3.83,
+          "delta_ms": 0.557
+        },
+        "init": {
+          "at_ms": 3.933,
+          "delta_ms": 0.103
+        },
+        "wp_loaded": {
+          "at_ms": 8.919,
+          "delta_ms": 4.986
+        },
+        "parse_request": {
+          "at_ms": 9.36,
+          "delta_ms": 0.441
+        },
+        "wp": {
+          "at_ms": 9.726,
+          "delta_ms": 0.367
+        },
+        "template_redirect": {
+          "at_ms": 9.732,
+          "delta_ms": 0.006
+        },
+        "wp_footer": {
+          "at_ms": 27.693,
+          "delta_ms": 17.961
+        },
+        "rendered": {
+          "at_ms": 27.968,
+          "delta_ms": 0.275
+        }
+      },
+      "boot_to_wp_loaded_ms": 8.919,
+      "boot_share": 0.319,
+      "to_after_setup_theme_ms": 3.83,
+      "mem_wp_loaded_kb": 3080
+    }
+  }
+}

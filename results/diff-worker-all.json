@@ -1,0 +1,38 @@
+{
+  "vs": "worker",
+  "layers": "all",
+  "rounds": 3,
+  "seed": 33,
+  "total": 273,
+  "identical": 273,
+  "diffs": [],
+  "delegated": [],
+  "normalisationHits": {
+    "ver= cache buster": 4314,
+    "comment id link": 432,
+    "json date fields": 488,
+    "oembed data-secret (random)": 12,
+    "oembed secret= (random)": 6,
+    "loose: any 10-hex token": 426,
+    "nonce (attr/value)": 138,
+    "unfiltered_html hidden nonce": 18,
+    "time datetime attr of rows created during the run": 18,
+    "session token / auth check": 18,
+    "admin time-of-day inputs": 6,
+    "quick-edit minute input (wall clock)": 12,
+    "\"Last Modified ... at hh:mm\" cell (wall clock)": 14,
+    "hh/mn/ss divs of rows created during the run": 360,
+    "generated password hint (data-pw)": 6
+  },
+  "delegatedToClassicRoute": [
+    "post comment form (classic route in worker)",
+    "wp-login.php (classic route)",
+    "wp-login.php?action=lostpassword",
+    "wp-login.php redirect anon wp-admin",
+    "as admin /wp-admin/ (classic route)",
+    "as admin /wp-admin/edit.php (classic route)",
+    "as sub1 /wp-admin/profile.php (classic route)"
+  ],
+  "workerServed": 252,
+  "workerServedDiffs": 0
+}

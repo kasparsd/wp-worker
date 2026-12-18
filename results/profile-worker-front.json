@@ -1,0 +1,438 @@
+{
+  "path": "/",
+  "requests": 463,
+  "samples": 33336,
+  "phases_ms_per_req": {
+    "restore": 1.039,
+    "prime+guard": 0.737,
+    "replay_init": 0.07,
+    "wp_main(parse+query)": 1.644,
+    "template_render": 37.366,
+    "exception_unwind": 0.236,
+    "shutdown_flush": 0.008
+  },
+  "topInclusive": [
+    {
+      "name": "/app/worker/worker.php",
+      "self": 61,
+      "inclusive": 33622,
+      "pct": 100.9
+    },
+    {
+      "name": "{closure:/app/worker/worker.php(879)}",
+      "self": 93,
+      "inclusive": 32930,
+      "pct": 98.8
+    },
+    {
+      "name": "WpWorker\\Runtime::handle",
+      "self": 2,
+      "inclusive": 32837,
+      "pct": 98.5
+    },
+    {
+      "name": "/app/public/wp-includes/template-loader.php",
+      "self": 10,
+      "inclusive": 30013,
+      "pct": 90
+    },
+    {
+      "name": "/app/public/wp-includes/template-canvas.php",
+      "self": 1,
+      "inclusive": 27309,
+      "pct": 81.9
+    },
+    {
+      "name": "get_the_block_template_html",
+      "self": 2,
+      "inclusive": 23632,
+      "pct": 70.9
+    },
+    {
+      "name": "do_blocks",
+      "self": 64,
+      "inclusive": 22932,
+      "pct": 68.8
+    },
+    {
+      "name": "render_block",
+      "self": 4,
+      "inclusive": 22927,
+      "pct": 68.8
+    },
+    {
+      "name": "WP_Block::render",
+      "self": 395,
+      "inclusive": 22900,
+      "pct": 68.7
+    },
+    {
+      "name": "render_block_core_pattern",
+      "self": 3,
+      "inclusive": 22428,
+      "pct": 67.3
+    },
+    {
+      "name": "WP_Hook::apply_filters",
+      "self": 1359,
+      "inclusive": 14230,
+      "pct": 42.7
+    },
+    {
+      "name": "render_block_core_post_template",
+      "self": 13,
+      "inclusive": 12698,
+      "pct": 38.1
+    },
+    {
+      "name": "apply_filters",
+      "self": 1743,
+      "inclusive": 11734,
+      "pct": 35.2
+    },
+    {
+      "name": "render_block_core_template_part",
+      "self": 7,
+      "inclusive": 8792,
+      "pct": 26.4
+    },
+    {
+      "name": "_wp_apply_block_content_filters",
+      "self": 3,
+      "inclusive": 6827,
+      "pct": 20.5
+    },
+    {
+      "name": "WP_Query::query",
+      "self": 7,
+      "inclusive": 4647,
+      "pct": 13.9
+    },
+    {
+      "name": "WP_Query::get_posts",
+      "self": 299,
+      "inclusive": 4620,
+      "pct": 13.9
+    },
+    {
+      "name": "WP_Hook::do_action",
+      "self": 6,
+      "inclusive": 4002,
+      "pct": 12
+    },
+    {
+      "name": "wp_render_layout_support_flag",
+      "self": 328,
+      "inclusive": 3682,
+      "pct": 11
+    },
+    {
+      "name": "render_block_core_navigation",
+      "self": 0,
+      "inclusive": 3673,
+      "pct": 11
+    },
+    {
+      "name": "WP_Navigation_Block_Renderer::render",
+      "self": 8,
+      "inclusive": 3673,
+      "pct": 11
+    },
+    {
+      "name": "do_action",
+      "self": 32,
+      "inclusive": 3596,
+      "pct": 10.8
+    },
+    {
+      "name": "wpdb::query",
+      "self": 159,
+      "inclusive": 3385,
+      "pct": 10.2
+    },
+    {
+      "name": "wpdb::_do_query",
+      "self": 3139,
+      "inclusive": 3139,
+      "pct": 9.4
+    },
+    {
+      "name": "wp_head",
+      "self": 1,
+      "inclusive": 3062,
+      "pct": 9.2
+    },
+    {
+      "name": "WP_Navigation_Block_Renderer::get_inner_block_markup",
+      "self": 1,
+      "inclusive": 2689,
+      "pct": 8.1
+    },
+    {
+      "name": "get_query_template",
+      "self": 1,
+      "inclusive": 2639,
+      "pct": 7.9
+    },
+    {
+      "name": "locate_block_template",
+      "self": 4,
+      "inclusive": 2618,
+      "pct": 7.9
+    },
+    {
+      "name": "resolve_block_template",
+      "self": 6,
+      "inclusive": 2610,
+      "pct": 7.8
+    },
+    {
+      "name": "get_block_templates",
+      "self": 11,
+      "inclusive": 2595,
+      "pct": 7.8
+    },
+    {
+      "name": "render_block_core_post_content",
+      "self": 10,
+      "inclusive": 2374,
+      "pct": 7.1
+    },
+    {
+      "name": "WP_Navigation_Block_Renderer::get_responsive_container_markup",
+      "self": 3,
+      "inclusive": 2360,
+      "pct": 7.1
+    },
+    {
+      "name": "WP_Theme_JSON_Resolver::get_theme_data",
+      "self": 8,
+      "inclusive": 2351,
+      "pct": 7.1
+    },
+    {
+      "name": "WP_Query::__construct",
+      "self": 6,
+      "inclusive": 2274,
+      "pct": 6.8
+    },
+    {
+      "name": "get_home_template",
+      "self": 0,
+      "inclusive": 2035,
+      "pct": 6.1
+    },
+    {
+      "name": "WP_Theme_JSON::__construct",
+      "self": 26,
+      "inclusive": 1950,
+      "pct": 5.8
+    },
+    {
+      "name": "_get_block_templates_files",
+      "self": 13,
+      "inclusive": 1930,
+      "pct": 5.8
+    },
+    {
+      "name": "wpdb::get_results",
+      "self": 10,
+      "inclusive": 1871,
+      "pct": 5.6
+    },
+    {
+      "name": "WP_Navigation_Block_Renderer::get_template_part_blocks_html",
+      "self": 3,
+      "inclusive": 1834,
+      "pct": 5.5
+    },
+    {
+      "name": "wp_enqueue_scripts",
+      "self": 0,
+      "inclusive": 1738,
+      "pct": 5.2
+    }
+  ],
+  "topSelf": [
+    {
+      "name": "wpdb::_do_query",
+      "self": 3139,
+      "inclusive": 3139,
+      "pct": 9.4
+    },
+    {
+      "name": "apply_filters",
+      "self": 1743,
+      "inclusive": 11734,
+      "pct": 5.2
+    },
+    {
+      "name": "WP_Hook::apply_filters",
+      "self": 1359,
+      "inclusive": 14230,
+      "pct": 4.1
+    },
+    {
+      "name": "WP_HTML_Token::__destruct",
+      "self": 639,
+      "inclusive": 643,
+      "pct": 1.9
+    },
+    {
+      "name": "_wp_array_get",
+      "self": 639,
+      "inclusive": 639,
+      "pct": 1.9
+    },
+    {
+      "name": "WP_HTML_Tag_Processor::base_class_next_token",
+      "self": 541,
+      "inclusive": 1623,
+      "pct": 1.6
+    },
+    {
+      "name": "WP_Theme_JSON::sanitize",
+      "self": 479,
+      "inclusive": 854,
+      "pct": 1.4
+    },
+    {
+      "name": "wptexturize",
+      "self": 457,
+      "inclusive": 550,
+      "pct": 1.4
+    },
+    {
+      "name": "WP_HTML_Tag_Processor::parse_next_attribute",
+      "self": 456,
+      "inclusive": 652,
+      "pct": 1.4
+    },
+    {
+      "name": "wp_json_encode",
+      "self": 436,
+      "inclusive": 440,
+      "pct": 1.3
+    },
+    {
+      "name": "wp_json_file_decode",
+      "self": 423,
+      "inclusive": 432,
+      "pct": 1.3
+    },
+    {
+      "name": "WpWorker\\Props::restore",
+      "self": 416,
+      "inclusive": 423,
+      "pct": 1.2
+    },
+    {
+      "name": "WP_Block::render",
+      "self": 395,
+      "inclusive": 22900,
+      "pct": 1.2
+    },
+    {
+      "name": "sanitize_title_with_dashes",
+      "self": 386,
+      "inclusive": 588,
+      "pct": 1.2
+    },
+    {
+      "name": "WpWorker\\State::restore",
+      "self": 385,
+      "inclusive": 830,
+      "pct": 1.2
+    },
+    {
+      "name": "convert_smilies",
+      "self": 383,
+      "inclusive": 398,
+      "pct": 1.1
+    },
+    {
+      "name": "safecss_filter_attr",
+      "self": 375,
+      "inclusive": 477,
+      "pct": 1.1
+    },
+    {
+      "name": "WP_Theme_JSON::get_block_nodes",
+      "self": 349,
+      "inclusive": 392,
+      "pct": 1
+    },
+    {
+      "name": "wp_render_layout_support_flag",
+      "self": 328,
+      "inclusive": 3682,
+      "pct": 1
+    },
+    {
+      "name": "WP_HTML_Tag_Processor::apply_attributes_updates",
+      "self": 320,
+      "inclusive": 336,
+      "pct": 1
+    },
+    {
+      "name": "WP_Query::get_posts",
+      "self": 299,
+      "inclusive": 4620,
+      "pct": 0.9
+    },
+    {
+      "name": "WP_Theme_JSON::prepend_to_selector",
+      "self": 256,
+      "inclusive": 345,
+      "pct": 0.8
+    },
+    {
+      "name": "WP_Block_Processor::next_token",
+      "self": 250,
+      "inclusive": 294,
+      "pct": 0.7
+    },
+    {
+      "name": "WP_Theme_JSON_Resolver::has_same_registered_blocks",
+      "self": 242,
+      "inclusive": 261,
+      "pct": 0.7
+    },
+    {
+      "name": "WP_HTML_Tag_Processor::parse_next_tag",
+      "self": 242,
+      "inclusive": 242,
+      "pct": 0.7
+    },
+    {
+      "name": "wp_add_global_styles_for_blocks",
+      "self": 241,
+      "inclusive": 723,
+      "pct": 0.7
+    },
+    {
+      "name": "WP_Query::generate_cache_key",
+      "self": 238,
+      "inclusive": 319,
+      "pct": 0.7
+    },
+    {
+      "name": "block_has_support",
+      "self": 213,
+      "inclusive": 324,
+      "pct": 0.6
+    },
+    {
+      "name": "WP_Theme_JSON::get_block_element_selectors",
+      "self": 208,
+      "inclusive": 553,
+      "pct": 0.6
+    },
+    {
+      "name": "WP_Block_Type_Registry::get_registered",
+      "self": 205,
+      "inclusive": 237,
+      "pct": 0.6
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "phases": {
+    "killBetweenRequests": {
+      "connectionsKilled": 5,
+      "statusesAfter": {
+        "200": 30
+      },
+      "cleanAfter": true
+    },
+    "idleTimeoutDrop": {
+      "statusesAfter": {
+        "200": 20
+      },
+      "cleanAfter": true
+    },
+    "killDuringBurst": {
+      "requests": 300,
+      "statusesDuring": {
+        "200": 300
+      },
+      "statusesAfter": {
+        "200": 20
+      },
+      "cleanAfter": true
+    },
+    "dbOutage": {
+      "statusesWhileDown": {
+        "500": 3,
+        "503": 9
+      },
+      "errorsWhileDown": [],
+      "secondsUntilFirst200AfterDbStart": 2.417,
+      "statusesAfter": {
+        "200": 18,
+        "503": 2
+      },
+      "cleanAfter": true
+    }
+  },
+  "workerBootsBefore": 2,
+  "workerBootsAfter": 2,
+  "workersRestartedAtLeastOnce": true,
+  "pass": true
+}

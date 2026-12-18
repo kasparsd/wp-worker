@@ -1,0 +1,11 @@
+{
+	auto_https off
+	admin :2019
+	frankenphp {
+		num_threads {$LAB_THREADS:8}
+	}
+}
+:80 {
+	root * /app/public
+	php_server
+}

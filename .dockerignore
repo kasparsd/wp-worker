@@ -1,0 +1,8 @@
+.git
+results
+docs
+tests
+tools
+vendor/*
+!vendor/roots
+node_modules

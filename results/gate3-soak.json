@@ -1,0 +1,691 @@
+{
+  "when": "2026-12-17T23:13:43.454Z",
+  "layers": "all",
+  "workers": {
+    "front": "4",
+    "rest": "4"
+  },
+  "requests": 12000,
+  "errors5xx": 0,
+  "statusCounts": {
+    "200": 9999,
+    "301": 667,
+    "404": 1334
+  },
+  "seconds": 90.4,
+  "rps": 133,
+  "warmupRequests": 2000,
+  "process_rss_kb_samples": [
+    [
+      2000,
+      266704
+    ],
+    [
+      2500,
+      266716
+    ],
+    [
+      3000,
+      266756
+    ],
+    [
+      3500,
+      266784
+    ],
+    [
+      4000,
+      267052
+    ],
+    [
+      4500,
+      267068
+    ],
+    [
+      5000,
+      267084
+    ],
+    [
+      5500,
+      267092
+    ],
+    [
+      6000,
+      267104
+    ],
+    [
+      6500,
+      267104
+    ],
+    [
+      7000,
+      267180
+    ],
+    [
+      7500,
+      267252
+    ],
+    [
+      8000,
+      267260
+    ],
+    [
+      8500,
+      267272
+    ],
+    [
+      9000,
+      267276
+    ],
+    [
+      9500,
+      267276
+    ],
+    [
+      10000,
+      267288
+    ],
+    [
+      10500,
+      267288
+    ],
+    [
+      11000,
+      267296
+    ],
+    [
+      11500,
+      267304
+    ],
+    [
+      12000,
+      267128
+    ]
+  ],
+  "process_rss_slope_kb_per_1000_requests": 56.11,
+  "process_rss_slope_second_half_kb_per_1000_requests": 19.52,
+  "growthKeys": [],
+  "process_rss_first_last_kb": [
+    266704,
+    267128
+  ],
+  "distinctWorkerBoots": 8,
+  "perWorker": {
+    "f06fbefb": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 139,
+        "max": 139
+      },
+      "filters_total": {
+        "min": 4317,
+        "max": 4317
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 504,
+        "max": 504
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": -863.03,
+      "requests_seen": 1960
+    },
+    "bad951b5": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 137,
+        "max": 137
+      },
+      "filters_total": {
+        "min": 4315,
+        "max": 4315
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 521,
+        "max": 521
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": -1.66,
+      "requests_seen": 2182
+    },
+    "cedf42b1": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 145,
+        "max": 145
+      },
+      "filters_total": {
+        "min": 4318,
+        "max": 4318
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 504,
+        "max": 504
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": 1519.35,
+      "requests_seen": 648
+    },
+    "6fcd4869": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 145,
+        "max": 145
+      },
+      "filters_total": {
+        "min": 4315,
+        "max": 4315
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 521,
+        "max": 521
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": -1.95,
+      "requests_seen": 2370
+    },
+    "55a2daa8": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 137,
+        "max": 137
+      },
+      "filters_total": {
+        "min": 4315,
+        "max": 4315
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 521,
+        "max": 521
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": -0.02,
+      "requests_seen": 2268
+    },
+    "ea4dfe5a": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 138,
+        "max": 138
+      },
+      "filters_total": {
+        "min": 4313,
+        "max": 4313
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 521,
+        "max": 521
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": 0.42,
+      "requests_seen": 2256
+    },
+    "4eba75c4": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 138,
+        "max": 138
+      },
+      "filters_total": {
+        "min": 4335,
+        "max": 4335
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 504,
+        "max": 504
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": 336.12,
+      "requests_seen": 903
+    },
+    "88d16596": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 920,
+        "max": 920
+      },
+      "actions_total": {
+        "min": 141,
+        "max": 141
+      },
+      "filters_total": {
+        "min": 4316,
+        "max": 4316
+      },
+      "globals": {
+        "min": 136,
+        "max": 136
+      },
+      "included_files": {
+        "min": 502,
+        "max": 502
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 1,
+        "max": 1
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": 10.3,
+      "requests_seen": 277
+    }
+  },
+  "countsGrew": false
+}

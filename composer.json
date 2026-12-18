@@ -1,0 +1,38 @@
+{
+  "name": "wp-worker/lab",
+  "description": "WordPress persistent-worker feasibility lab (core only, default theme, no plugins)",
+  "type": "project",
+  "license": "GPL-2.0-or-later",
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://wpackagist.org",
+      "only": [
+        "wpackagist-theme/*"
+      ]
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "roots/wordpress-no-content": "7.2.0",
+    "wp-cli/wp-cli-bundle": "3.0.1",
+    "wpackagist-theme/ipsum": "1.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "roots/wordpress-core-installer": true,
+      "composer/installers": true
+    },
+    "platform": {
+      "php": "8.4.29"
+    },
+    "sort-packages": true
+  },
+  "extra": {
+    "installer-paths": {
+      "content/themes/{$name}/": [
+        "type:wordpress-theme"
+      ]
+    }
+  }
+}

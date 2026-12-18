@@ -1,0 +1,73 @@
+# Design: WordPress core in a FrankenPHP worker, no core edits
+
+Everything here is backed by a file in `results/` (rendered in [RESULTS.md](RESULTS.md)) or by the inventory ([inventory.md](inventory.md)).
+
+**In short.** One file boots WordPress once and restores a snapshot after every request. Each reset step is a layer you can switch off, and each was kept only because switching it off made a test fail. The two designs that lost, fork-per-request and a core patch, are at the end.
+
+## What was built
+
+One file, `worker/worker.php` (+ `worker/tripwire.php`/`tripwire.json`), loaded by FrankenPHP's `worker` directive. WordPress core is untouched (approach 4 was never reached).
+
+```
+boot once            wp-config → wp-settings (through wp_loaded, as an anonymous GET /) → checkpoint (snapshot)
+per request          restore → prime request surface → guards → wp() → template-loader → shutdown → (recycle?)
+```
+
+It is built as onion layers so each one can be switched off and its necessity measured (`WP_WORKER_LAYERS`):
+
+| layer | does | proven necessary by |
+|---|---|---|
+| L0 classic | FrankenPHP without a worker | baseline |
+| L1 naked worker | boot once, loop | census: 157 dirty items; isolation negative control: 1190 failures |
+| L2 request surface | `$_SERVER` front-controller values, `wp_fix_server_vars`, `wp_magic_quotes`, browser globals | negative control `l2,l3`: 1335 failures (identity sticks without L4) |
+| L3 control flow | `wp_die`/redirect/HEAD/REST-`die()` become an exception; `load_template` re-includes | differential gate (feeds returned 0 bytes on request 2 before this) |
+| L4 state restore | hooks, globals, object graph, class statics, function statics, `$wp`, identity, cache | census: **0 residual** items after reset |
+| L5 guards | DB readiness (503), option drift (307+recycle), memory/max-request recycling, boot tripwire | failure gate; tripwire positive and negative tests |
+| L6 census | fingerprint everything before/after reset (test only) | `tools/census.mjs` |
+
+Routing is part of the design (`docker/Caddyfile.worker`): constants cannot be undefined, so they became **pool properties**. `front` and `rest` pools are separate workers; `REST_REQUEST` is defined once, in the rest pool, after `wp_loaded`. `/wp-admin`, `wp-login.php`, `wp-cron`, `xmlrpc`, `wp-comments-post` and preview/customizer requests go to plain classic mode (`WP_ADMIN`, `DOING_AJAX`, … are per-request constants, and admin pages are not what a worker accelerates).
+
+Principles that decided every judgement call:
+
+1. **The DB is the source of truth.** Anything in memory derived from it is revalidated per request or the worker recycles (option drift list, `$wpdb->ready`).
+2. **When in doubt, recycle.** `exit` ends the script and FrankenPHP restarts the worker: always safe, costs one boot. The worker uses it deliberately (uncaught throwable, nested `wp_die`, DB gone-away, memory over limit, drift).
+3. **Fail closed.** If the core code the worker mirrors changed (tripwire), or the DB is down, answer 503; never serve a possibly wrong page.
+
+## Why this design (approach 1 + 2, plus a thin slice of 3)
+
+Spec order was: 1 single-file injection → 2 snapshot/restore → 3 runtime support → 4 core patch. The result is a composition, and it was forced by evidence, not chosen up front:
+
+| approach | verdict | evidence |
+|---|---|---|
+| **1. Single file, re-enter at `wp()`** | **Used as the skeleton**, but alone it fails the gate. | A naked worker dirties 157 items per request mix and leaks identities (1190 isolation failures). The hand-written reset list (what the inventory predicts) is incomplete by construction: the census found state (e.g. `WP_Style_Engine_CSS_Rules_Store::$stores`, ~1.5 KB/request of output growth) that reading the source had missed. |
+| **2. Snapshot and restore** | **Used for everything it can express**: globals, `WP_Hook` tables, a depth-8 object graph (630 objects), class statics. Restore costs ~1.0 ms/request. | census: 209 items dirtied, 0 residual. |
+| **3a. `uopz` for static variables** | **Used, minimally.** | Function-level `static` variables cannot be reset from userland (101 function/method statics; 15 change in the mix, including `wp_unique_id` and the lazy-loading media counter, which change rendered HTML). Needed: `uopz_set_static`, plus one small C addition (`uopz_forget_include`). |
+| 3b. Go/FrankenPHP-side changes | **Not needed.** | FrankenPHP already repopulates superglobals and treats `exit` as "finish response, restart worker" (`docs/phase0-spike.md`). |
+| 3c. Fork-per-request | **Measured, rejected as primary.** | See below. Kept as the fallback if plugin risk dominates. |
+| 4. Core patch | **Never reached.** | Every item in the inventory has a non-patch handling. |
+
+### `uopz` is a custom build
+
+Stock `uopz` 7.1.1 does not build on PHP 8.4 (`ZEND_EXIT` removed) and, when loaded, **doubled** PHP execution time in our image (classic mode: 82.6 ms vs 49.7 ms per front-page request; it installs VM opcode handlers and an `execute_internal` hook and weakens OPcache's optimiser on every request). `docker/uopz-build.sh` builds a "light" variant: no handlers, no executor hook, no RINIT optimiser changes, and one added function. Measured overhead of the light build: 49.4 vs 48.2 ms (+1%). Anyone reproducing this must understand it is **a patched extension**, not stock `uopz`. This is the single biggest non-core dependency and is called out in the verdict.
+
+### Rejected: fork-per-request (measured)
+
+`tools/php/fork-spike.php`: PHP 8.4 NTS CLI parent boots WP to `wp_loaded` once, forks per request, child connects to MariaDB itself and exits. FrankenPHP (ZTS) cannot fork, so this needs its own HTTP front, which this spike does not include.
+
+- Isolation is by construction, which is its real appeal.
+- Front page p50: **43.2 ms** per request without any HTTP layer, vs classic 47.7 and the worker 39.4 (those two include HTTP). Single post: 38.0 ms.
+- It saves less than the worker because each child pays for a new DB connection (parent can hold none: a shared socket is shared state), copy-on-write page faults on a warm heap, and process teardown.
+- A warm parent also freezes its object cache (`alloptions`), so it needs the same drift guard as the worker.
+- REST was not measured: `rest_api_loaded` calls `die()` inside the child before it reports.
+
+Conclusion: no gain over the worker on speed, no need for it on isolation for core. It remains the credible plan B for plugin-heavy sites (strong isolation, lower speedup).
+
+## Known limitations (recorded, not hidden)
+
+- Admin, login, cron, XML-RPC, comment posting and previews are **not** served by the worker (classic route). The differential test does not exercise the worker for those 7 steps (`delegatedToClassicRoute`).
+- `exit`/`die` anywhere not intercepted (e.g. `/wp-sitemap.xml`) restarts the worker: correct, but a full boot per such request.
+- Option drift (theme switch, permalink change, plugin (de)activation, role edit) is handled by a 307 self-redirect plus recycle: the first request after a change costs a redirect.
+- `load_template()` always behaves as `require` in the worker, via the core action `wp_before_load_template`. Template files with top-level side effects therefore run on every request, as they do classically.
+- Core code mirrored in the worker (REST `die()` path, browser-sniff globals) is guarded by the tripwire: a WordPress upgrade makes the worker refuse to serve until a human re-reviews and regenerates `worker/tripwire.json` (`node tools/lab.mjs tripwire`).
+- Class and function statics reset requires the patched `uopz`.
+- Tested only on macOS Docker Desktop (arm64), PHP 8.4 ZTS, MariaDB 11.4, block theme `ipsum`, no plugins.

@@ -1,0 +1,222 @@
+{
+  "when": "2026-12-17T23:14:39.232Z",
+  "layers": "naked",
+  "workersPerPool": "1",
+  "seed": 3,
+  "sequential": 600,
+  "afterDie": 40,
+  "concurrent": 1500,
+  "failures": 1190,
+  "failureSamples": [
+    {
+      "who": "author1",
+      "path": "/category/alpha/",
+      "what": "expected admin-bar identity \"Author One\", got \"undefined\""
+    },
+    {
+      "who": "author1",
+      "path": "/category/alpha/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 105651,
+      "workerLen": 37451
+    },
+    {
+      "who": "author1",
+      "path": "/",
+      "what": "expected admin-bar identity \"Author One\", got \"undefined\""
+    },
+    {
+      "who": "author1",
+      "path": "/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 121867,
+      "workerLen": 48481
+    },
+    {
+      "who": "author1",
+      "path": "/category/alpha/",
+      "what": "expected admin-bar identity \"Author One\", got \"undefined\""
+    },
+    {
+      "who": "author1",
+      "path": "/category/alpha/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 105651,
+      "workerLen": 36399
+    },
+    {
+      "who": "admin",
+      "path": "/private-note/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 404,
+      "sameAssets": false,
+      "classicLen": 113028,
+      "workerLen": 19905
+    },
+    {
+      "who": "sub1",
+      "path": "/?s=needle-7",
+      "what": "expected admin-bar identity \"Subscriber 1\", got \"undefined\""
+    },
+    {
+      "who": "sub1",
+      "path": "/?s=needle-7",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 88779,
+      "workerLen": 21530
+    },
+    {
+      "who": "sub1",
+      "path": "/secret-draft/",
+      "what": "response differs from classic",
+      "classic": 404,
+      "worker": 404,
+      "sameAssets": false,
+      "classicLen": 82294,
+      "workerLen": 19705
+    },
+    {
+      "who": "admin",
+      "path": "/?author=2",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 86787,
+      "workerLen": 21405
+    },
+    {
+      "who": "anon",
+      "path": "/private-note/",
+      "what": "response differs from classic",
+      "classic": 404,
+      "worker": 404,
+      "sameAssets": false,
+      "classicLen": 75048,
+      "workerLen": 19705
+    },
+    {
+      "who": "anon",
+      "path": "/secret-draft/",
+      "what": "response differs from classic",
+      "classic": 404,
+      "worker": 404,
+      "sameAssets": false,
+      "classicLen": 75048,
+      "workerLen": 19706
+    },
+    {
+      "who": "anon",
+      "path": "/category/alpha/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 96764,
+      "workerLen": 36410
+    },
+    {
+      "who": "sub1",
+      "path": "/about/",
+      "what": "expected admin-bar identity \"Subscriber 1\", got \"undefined\""
+    },
+    {
+      "who": "sub1",
+      "path": "/about/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 83554,
+      "workerLen": 21188
+    },
+    {
+      "who": "anon",
+      "path": "/nope/",
+      "what": "response differs from classic",
+      "classic": 404,
+      "worker": 404,
+      "sameAssets": false,
+      "classicLen": 75048,
+      "workerLen": 19706
+    },
+    {
+      "who": "author1",
+      "path": "/category/alpha/",
+      "what": "expected admin-bar identity \"Author One\", got \"undefined\""
+    },
+    {
+      "who": "author1",
+      "path": "/category/alpha/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 105651,
+      "workerLen": 36410
+    },
+    {
+      "who": "sub2",
+      "path": "/wp-sitemap.xml",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": true,
+      "classicLen": 494,
+      "workerLen": 494
+    },
+    {
+      "who": "admin",
+      "path": "/seed-post-3/",
+      "what": "expected admin-bar identity \"Admin User\", got \"undefined\""
+    },
+    {
+      "who": "admin",
+      "path": "/seed-post-3/",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 126871,
+      "workerLen": 34605
+    },
+    {
+      "who": "sub2",
+      "path": "/?s=needle-7",
+      "what": "expected admin-bar identity \"Subscriber 2\", got \"undefined\""
+    },
+    {
+      "who": "sub2",
+      "path": "/?s=needle-7",
+      "what": "response differs from classic",
+      "classic": 200,
+      "worker": 200,
+      "sameAssets": false,
+      "classicLen": 88779,
+      "workerLen": 22578
+    },
+    {
+      "who": "sub1",
+      "path": "/private-note/",
+      "what": "response differs from classic",
+      "classic": 404,
+      "worker": 404,
+      "sameAssets": false,
+      "classicLen": 82294,
+      "workerLen": 75048
+    }
+  ]
+}

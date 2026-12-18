@@ -1,0 +1,25 @@
+{
+ "note": "PHP 8.4.29 NTS CLI (wpw-fpm image + pcntl), opcache.enable_cli=1, parent boots WP to wp_loaded once, 1 fork per request, child connects to MariaDB itself and exits; no HTTP layer, 3 CPU cap; REST not measured (rest_api_loaded die() kills the child before it reports)",
+ "runs": [
+  {
+   "uri": "/",
+   "n": 300,
+   "parent_boot_ms": 298.6,
+   "p50_ms": 43.21,
+   "p95_ms": 46.17,
+   "p99_ms": 47.19,
+   "bytes_min": 113110,
+   "bytes_max": 113110
+  },
+  {
+   "uri": "/seed-post-3/",
+   "n": 300,
+   "parent_boot_ms": 297,
+   "p50_ms": 38,
+   "p95_ms": 41.33,
+   "p99_ms": 42.95,
+   "bytes_min": 115346,
+   "bytes_max": 115346
+  }
+ ]
+}
