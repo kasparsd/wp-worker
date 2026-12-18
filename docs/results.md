@@ -33,10 +33,10 @@ The ceiling for any boot-once design is the boot share. Template rendering (bloc
 
 ## Gate 3: soak
 
-- 12000 requests, concurrency 16, 4 front + 4 REST worker threads, 90.4s (133 rps incl. sampling), 5xx: **0**, statuses {"200":9999,"301":667,"404":1334}.
-- Process RSS (all threads): 266704 → 267128 kB after a 2000-request warm-up. Slope after warm-up: **56.11 kB / 1000 req**; steady-state second half: **19.52 kB / 1000 req**.
+- 12000 requests, concurrency 16, 4 front + 4 REST worker threads, 97.3s (123 rps incl. sampling), 5xx: **0**, statuses {"200":9999,"301":667,"404":1334}.
+- Process RSS (all threads): 266724 → 270880 kB after a 2000-request warm-up. Slope after warm-up: **146.1 kB / 1000 req**; steady-state second half: **-43.38 kB / 1000 req**.
 - Per-worker state sampled after reset (`/__wpw/stats`) in the steady-state half: hooks, callbacks, `wp_actions` total, `wp_filters` total, globals, `did_action('init'|'wp_loaded')`, snapshot graph size, `$wp_styles`/`$wp_scripts` registered/queue/done: **constant on all 8 worker threads**.
-- Example worker thread: hooks 432, callbacks 920, `$wp_styles` registered 420, queue 0.
+- Example worker thread: hooks 432, callbacks 921, `$wp_styles` registered 420, queue 0.
 
 ## Gate 4: failure recovery
 
@@ -47,7 +47,7 @@ The ceiling for any boot-once design is the boot share. Template rendering (bloc
 | killDuringBurst | during: `{"200":300}` after: `{"200":20}` | true |
 | dbOutage | during: `{"500":3,"503":9}` after: `{"200":18,"503":2}` | true |
 
-- DB outage: first 200 **2.4 s** after the DB was started again. Worker threads restarted at least once: true. Overall: **PASS**.
+- DB outage: first 200 **2.5 s** after the DB was started again. Worker threads restarted at least once: true. Overall: **PASS**.
 
 ## Benchmark
 
@@ -57,57 +57,57 @@ Host: Docker Desktop VM on macOS (arm64); NOT a bare-metal Linux box; Docker VM 
 
 | variant | SAPI | PHP | ZTS | opcache_enabled | validate_timestamps | JIT | cached scripts after run |
 |---|---|---|---|---|---|---|---|
-| classic | frankenphp | 8.4.29 | true | true | 0 | false | 506 |
-| fpm | fpm-fcgi | 8.4.29 | false | true | 0 | false | 506 |
-| worker | frankenphp | 8.4.29 | true | true | 0 | false | 511 |
+| classic | frankenphp | 8.4.29 | true | true | 0 | false | 507 |
+| fpm | fpm-fcgi | 8.4.29 | false | true | 0 | false | 507 |
+| worker | frankenphp | 8.4.29 | true | true | 0 | false | 514 |
 
 ### Front page `/` (nothing cached, block theme)
 
 | conc | variant | req/s | p50 ms | p95 ms | p99 ms | CPU ms/req | mem MB (cgroup, after) | non-200 | loadgen CPU % |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | classic | 20.5 [20.1–22.2] | 47.7 [43.9–48.7] | 56.1 | 62.4 [61.7–63.5] | 45.3 [41.93–45.96] | 82 | 0 | 0.7 |
-| 1 | fpm | 22.3 [19.9–22.3] | 44.8 [44.7–48.3] | 48 | 53.7 [50.4–98.1] | 41.38 [41.33–45.7] | 130 | 0 | 0.6 |
-| 1 | worker | 25 [25–25.3] | 39.4 [39.3–39.6] | 43.8 | 48.5 [44.6–53.4] | 38.43 [38.06–38.5] | 194 | 0 | 0.8 |
-| 32 | classic | 57.9 [56.1–65.3] | 539.9 [499.4–586.2] | 708.8 | 780.6 [672.2–849.1] | 54.12 [47.86–56.02] | 118 | 0 | 1.9 |
-| 32 | fpm | 74.7 [74.5–76.5] | 426.6 [415.2–428.7] | 498.6 | 528.8 [503.3–542.9] | 42.89 [41.76–42.93] | 136 | 0 | 1.6 |
-| 32 | worker | 77.7 [76.4–78.4] | 405.5 [402–411] | 495.2 | 522.6 [510–536] | 39.88 [39.49–40.69] | 202 | 0 | 1.9 |
-| 128 | classic | 71.3 [63.9–72.1] | 1995.6 [1990.6–2315.2] | 2179.9 | 2218.3 [2201–2585.7] | 48.03 [47.52–54.74] | 132 | 0 | 1.7 |
-| 128 | fpm | 81.6 [81.2–82.9] | 1736.2 [1706.8–1746.1] | 1813.4 | 1864.1 [1799.7–1895.6] | 43.59 [42.58–43.68] | 134 | 0 | 1.6 |
-| 128 | worker | 84 [72.9–84.5] | 1681 [1672–1962.8] | 1776 | 1797.7 [1790.2–2188.7] | 40.03 [39.69–47.01] | 215 | 0 | 1.8 |
+| 1 | classic | 21.6 [21.1–21.9] | 45.4 [45–46.1] | 53.6 | 58.9 [56.7–59.2] | 43.23 [42.69–44.13] | 85 | 0 | 0.7 |
+| 1 | fpm | 20.5 [20.4–21.3] | 45.6 [45–45.9] | 63.6 | 115.6 [68.8–122.9] | 45.03 [43.39–45.08] | 124 | 0 | 0.7 |
+| 1 | worker | 24.4 [23.5–25] | 39.5 [39.3–40.6] | 49 | 62 [53.4–73.6] | 39.44 [38.33–40.75] | 191 | 0 | 0.8 |
+| 32 | classic | 65.8 [65.7–67.3] | 494.1 [487.8–494.2] | 600.4 | 671.5 [621.8–691] | 47.36 [46.46–47.53] | 121 | 0 | 1.8 |
+| 32 | fpm | 69.5 [68.9–75] | 467.3 [425.7–476.1] | 580.2 | 660.7 [513.8–783.7] | 46.42 [42.67–47.18] | 125 | 0 | 1.8 |
+| 32 | worker | 70.7 [70.3–73.6] | 446.7 [431.1–450.1] | 596.1 | 715.3 [582.6–774.1] | 44.06 [42.18–44.42] | 199 | 0 | 2.1 |
+| 128 | classic | 67 [64.7–67.6] | 2089.2 [2081.8–2224.5] | 2492.6 | 2561.7 [2412–2652.4] | 52.02 [51.13–53.84] | 129 | 0 | 1.9 |
+| 128 | fpm | 76.3 [75.8–77.1] | 1823.3 [1792.5–1840.9] | 2060.8 | 2146 [2103.8–2326.5] | 47.56 [47.14–48.1] | 120 | 0 | 1.8 |
+| 128 | worker | 75.9 [73.8–76] | 1865.3 [1825.6–1917.7] | 2096.7 | 2181.1 [2126.7–2196.6] | 44.82 [44.63–46.42] | 206 | 0 | 2.1 |
 
 Worker vs classic FrankenPHP (ratio of medians):
 
 | conc | req/s ×  | p50 ×  | CPU/req × |
 |---|---|---|---|
-| 1 | 1.22 | 0.82 | 0.85 |
-| 32 | 1.34 | 0.75 | 0.74 |
-| 128 | 1.18 | 0.84 | 0.83 |
+| 1 | 1.13 | 0.87 | 0.91 |
+| 32 | 1.07 | 0.9 | 0.93 |
+| 128 | 1.13 | 0.89 | 0.86 |
 
 ### REST read `/wp-json/wp/v2/posts`
 
 | conc | variant | req/s | p50 ms | p95 ms | p99 ms | CPU ms/req | mem MB (cgroup, after) | non-200 | loadgen CPU % |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | classic | 32.5 [31.7–33.3] | 30.5 [30–31] | 35 | 39.5 [38.2–42] | 26.74 [26.16–27.51] | 91 | 0 | 0.5 |
-| 1 | fpm | 36.3 [35.4–36.7] | 27.7 [26.4–27.8] | 33.5 | 36.6 [34–36.9] | 23.62 [23.39–24.16] | 141 | 0 | 0.6 |
-| 1 | worker | 43.3 [42.7–43.3] | 22.7 [22.6–22.9] | 26.9 | 29.1 [28.6–30.8] | 21.9 [21.83–22.17] | 203 | 0 | 0.6 |
-| 32 | classic | 115.5 [113.5–116.1] | 285.6 [284.8–288.7] | 317.9 | 360.5 [359.8–365.9] | 26.62 [26.45–27.01] | 131 | 0 | 1.4 |
-| 32 | fpm | 129.9 [124–131.6] | 246.9 [239.9–265.2] | 291.1 | 299.4 [299.3–458.2] | 24.14 [23.8–25.35] | 145 | 0 | 1.5 |
-| 32 | worker | 128.6 [128.6–129.7] | 255.9 [248.9–256.8] | 300.7 | 310.7 [310.2–319.5] | 23.84 [23.64–23.86] | 225 | 0 | 1.5 |
-| 128 | classic | 122.3 [122.2–122.8] | 1107.8 [1106.9–1108.1] | 1175.4 | 1187.2 [1183.6–1222.3] | 26.47 [26.37–26.48] | 140 | 0 | 1.3 |
-| 128 | fpm | 138.6 [138.4–140.1] | 979.9 [971.3–987.2] | 1044.1 | 1073.5 [1069–1076.6] | 24.39 [24.21–24.45] | 144 | 0 | 1.3 |
-| 128 | worker | 134.6 [133.4–136.2] | 996.4 [994.7–1005.1] | 1088.2 | 1114.5 [1107.2–1140.5] | 23.88 [23.66–24.12] | 236 | 0 | 1.5 |
+| 1 | classic | 32.8 [32.7–34.7] | 28.7 [28.1–28.9] | 36.5 | 64.1 [40.6–69.1] | 26.53 [25.26–26.65] | 87 | 0 | 0.5 |
+| 1 | fpm | 36.4 [34.6–37.5] | 26.6 [26–27.1] | 33.2 | 36 [33.9–53.3] | 23.56 [22.93–24.7] | 138 | 0 | 0.6 |
+| 1 | worker | 40.5 [36.7–42.1] | 23.6 [23–25.5] | 31.6 | 38 [33.9–59.1] | 23.24 [22.46–25.48] | 197 | 0 | 0.6 |
+| 32 | classic | 105.1 [89.7–107] | 298.7 [297.3–333.2] | 426.6 | 519.1 [447–679] | 29.3 [28.71–34.5] | 138 | 0 | 1.5 |
+| 32 | fpm | 121.7 [117.2–126.9] | 269.2 [261.1–275.5] | 307.1 | 410.6 [309.3–436.7] | 25.82 [24.73–26.9] | 137 | 0 | 1.5 |
+| 32 | worker | 117.4 [116.2–118.4] | 278.1 [276.9–280.1] | 352.1 | 407.1 [402.5–446.5] | 26.12 [25.89–26.44] | 221 | 0 | 1.6 |
+| 128 | classic | 114.8 [109.2–115.5] | 1173.6 [1167–1212.1] | 1383.9 | 1402.1 [1401.9–1528.1] | 28.5 [28.18–29.96] | 146 | 0 | 1.6 |
+| 128 | fpm | 131.3 [128.2–131.6] | 1024.7 [1019.2–1039.4] | 1119.9 | 1189.1 [1130.1–1334.5] | 26.04 [25.91–27.32] | 135 | 0 | 1.4 |
+| 128 | worker | 116 [115.6–127.9] | 1120.1 [1025.2–1130.5] | 1493.1 | 1579 [1391.8–1735.1] | 28.02 [25.21–28.08] | 236 | 0 | 1.8 |
 
 Worker vs classic FrankenPHP (ratio of medians):
 
 | conc | req/s ×  | p50 ×  | CPU/req × |
 |---|---|---|---|
-| 1 | 1.33 | 0.74 | 0.82 |
-| 32 | 1.11 | 0.9 | 0.9 |
-| 128 | 1.1 | 0.9 | 0.9 |
+| 1 | 1.24 | 0.82 | 0.88 |
+| 32 | 1.12 | 0.93 | 0.89 |
+| 128 | 1.01 | 0.95 | 0.98 |
 
 ### Is the load generator the bottleneck?
 
-Ceiling runs (same generator, same concurrency 32, same network): static file **37948 rps**, trivial PHP script **19557 rps**. The WordPress cells above run orders of magnitude below that, and the generator used ≤ 1.9% CPU (docker stats, % of one core). The runs are bounded by the PHP container CPU cap, **not** by the load generator.
+Ceiling runs (same generator, same concurrency 32, same network): static file **34688 rps**, trivial PHP script **18903 rps**. The WordPress cells above run orders of magnitude below that, and the generator used ≤ 2.09% CPU (docker stats, % of one core). The runs are bounded by the PHP container CPU cap, **not** by the load generator.
 
 ## Where the remaining per-request time goes (worker, front page)
 
@@ -182,7 +182,7 @@ Not comparable to the HTTP benchmark cell for cell (no HTTP layer, one process a
 
 ## State census
 
-Request mix of 16 front + REST requests. **Naked worker (no layers): 160 distinct items dirtied.** All layers: 209 dirtied before reset, **0 remaining after reset** (exemptions: `wpdb`, `wp_object_cache`, `current_user`, `timestart`, reset by explicit calls).
+Request mix of 16 front + REST requests. **Naked worker (no layers): 160 distinct items dirtied.** All layers: 208 dirtied before reset, **0 remaining after reset** (exemptions: `wpdb`, `wp_object_cache`, `current_user`, `timestart`, reset by explicit calls).
 
 ## Follow-ups from the independent review
 
@@ -218,18 +218,75 @@ Front page, concurrency 32, 5 runs × 15s, median [min–max].
 
 | variant | req/s | p50 ms | CPU ms/req |
 |---|---|---|---|
-| classic | 64.6 [63.1–66.1] | 510.1 | 44.29 [43.39–45.36] |
-| fpm | 70.8 [70–72.3] | 466.3 | 41.31 [40.73–41.8] |
-| worker | 73.7 [70.4–75.4] | 444.5 | 39.56 [38.73–41.3] |
+| classic | 56 [44.7–61.5] | 570.8 | 50.85 [46.63–61.56] |
+| fpm | 61.6 [55.6–64] | 509.4 | 48.01 [46.16–52.7] |
+| worker | 72.3 [69.1–73.5] | 447.6 | 40.24 [39.6–42.15] |
 
-Worker CPU per request is 11% below classic and 4% below FPM. With 8 threads, classic's CPU per request at concurrency 32 was 54 ms; at 3 threads it is 44.3 ms, so the 8-thread figure included thread contention on a 3-CPU quota.
+Worker CPU per request is 21% below classic and 16% below FPM. With 8 threads, classic's CPU per request at concurrency 32 was 47.4 ms; at 3 threads it is 50.9 ms (range 46.6–61.6).
 
 ### Cost of having the light uopz build loaded (classic route, alternating blocks)
 
 | path | without ms/req | with ms/req | overhead |
 |---|---|---|---|
-| `/` | 47.36 | 45.53 | -3.9% |
-| `/seed-post-3/` | 40.5 | 40.99 | 1.2% |
+| `/` | 59.47 | 56.14 | -5.6% |
+| `/seed-post-3/` | 42.4 | 41.41 | -2.3% |
 
 Block-to-block variation is several ms, so differences of a few percent in either direction are noise: no measurable overhead.
+
+## WooCommerce store (WooCommerce 11.4.1, 24 simple + 2 variable products, 2 customers, coupon, Cash on Delivery)
+
+Five shoppers (two guests, two customers, one admin) run a seeded random script against classic and the worker: view pages, add to cart (Store API and legacy `?add-to-cart=`), change quantities, apply and remove a coupon, check out. **Differential:** the same step on both must give the same normalised response. **Oracle:** after every third step, the Store API cart must equal a model kept by the test. **Concurrency:** the same oracle on a worker with 4 threads per pool, shoppers in parallel. **Nonces:** each logged-in user must get a nonce different from every other user, constant within a session, and the Store API timestamp must be current. **Orders:** each customer sees their own orders and nobody else's.
+
+| run | steps | differential | cart oracle | concurrent | nonces | orders | drift retries |
+|---|---|---|---|---|---|---|---|
+| default seed, no preload | 300 | 300/300 identical | 210 checks, 0 problems | 492 steps, 0 problems | 0 problems | 24 placed, 0 problems | 8 |
+| seed 11 | 300 | 300/300 identical | 210 checks, 0 problems | 489 steps, 0 problems | 0 problems | 27 placed, 0 problems | 8 |
+| seed 23 | 300 | 300/300 identical | 210 checks, 0 problems | 478 steps, 0 problems | 0 problems | 21 placed, 0 problems | 8 |
+| seed 5, classmap preload | 300 | 300/300 identical | 210 checks, 0 problems | 476 steps, 0 problems | 0 problems | 23 placed, 0 problems | 8 |
+
+The worker answers 307 once when an option it copied at boot has changed. The harness follows it, like a browser, and counts it.
+
+**Hook diff** (`tools/hook-diff.mjs`): 24 identity × URL combinations (anonymous, sub1, admin, customer1). Hooks on classic that the worker lacks: **0**. Hooks on the worker that classic lacks: 10 (the worker's own `wp_die`/redirect handlers, and one WooCommerce async-action hook).
+
+**State census on store traffic** (shop, product, cart, checkout, my-account, add-to-cart, category, Store API):
+
+| | residual items after reset |
+|---|---|
+| classmap preload on | +const:DONOTCACHEDB, +const:DONOTCACHEOBJECT, +const:DONOTCACHEPAGE |
+| preload off | +mstatic:Automattic\WooCommerce\Internal\ProductAttributes\VisualAttributeTermMeta::is_visual_attribute_taxonomy, +mstatic:Automattic\WooCommerce\Utilities\CallbackUtil::get_hook_callback_signatures, +const:DONOTCACHEDB, +const:DONOTCACHEOBJECT, +const:DONOTCACHEPAGE |
+
+The three `DONOTCACHE*` flags are on the constant allowlist. `REST_REQUEST` is the rest pool defining its own constant. The two `mstatic` rows are caches in late-loaded classes that cannot be reset without preload.
+
+### Store benchmark (3 threads everywhere, 3-CPU cap, nothing cached)
+
+3 runs × 12s, median [min–max].
+
+| page | concurrency | variant | req/s | p50 ms | CPU ms/req |
+|---|---|---|---|---|---|
+| shop | 1 | classic | 7.5 [7.3–7.9] | 128.7 | 116.88 [111.28–119.71] |
+| shop | 32 | classic | 26.6 [25–28.6] | 1233.7 | 108.04 [100.86–116.01] |
+| shop | 1 | fpm | 8.9 [8.6–9] | 109 | 99.57 [98.92–103.98] |
+| shop | 32 | fpm | 25.1 [21.2–26.2] | 1281.8 | 123.44 [120.48–157.43] |
+| shop | 1 | worker | 9.9 [8.9–10.3] | 97.5 | 92.63 [89.27–102.8] |
+| shop | 32 | worker | 30.8 [28.7–31.7] | 1120.9 | 95.1 [92.12–102.26] |
+| product | 1 | classic | 10.9 [10.9–10.9] | 89.8 | 78.76 [78.53–78.79] |
+| product | 32 | classic | 33.2 [31.2–34.2] | 1022.2 | 83.48 [80.65–88.25] |
+| product | 1 | fpm | 10.5 [10.2–10.8] | 91.5 | 81.33 [79.12–84.45] |
+| product | 32 | fpm | 34.4 [33.7–34.9] | 959 | 85.97 [83.59–86.01] |
+| product | 1 | worker | 13.2 [12.6–13.4] | 73.9 | 68.6 [67.38–71.46] |
+| product | 32 | worker | 39.8 [39–41.1] | 840.4 | 71.06 [68.51–71.3] |
+| storeapi | 1 | classic | 18.3 [15.9–18.3] | 53.8 | 44.09 [43.86–50.37] |
+| storeapi | 32 | classic | 57.8 [57.1–59.5] | 566.6 | 43.15 [41.86–43.26] |
+| storeapi | 1 | fpm | 16.3 [16.3–18.8] | 55.6 | 47.58 [41.97–47.72] |
+| storeapi | 32 | fpm | 57.8 [56.9–58.7] | 551.7 | 44.66 [43.66–45.33] |
+| storeapi | 1 | worker | 20.3 [17.5–23.3] | 48 | 44.99 [40.09–51.43] |
+| storeapi | 32 | worker | 65.1 [64–65.3] | 500.3 | 40.85 [40.62–41.25] |
+
+Store API `/wc/store/v1/products`, repeated with 5 runs after the profile stopped rebuilding the cart in the rest pool (the 3-run cell above is too coarse to separate these):
+
+| variant | req/s | CPU ms/req |
+|---|---|---|
+| classic | 55.1 [39.1–58.3] | 44.87 [42.05–61.17] |
+| fpm | 60.2 [54.1–61.6] | 43.05 [42.23–48.87] |
+| worker | 61.3 [57.7–65.5] | 42.99 [40.71–45.96] |
 

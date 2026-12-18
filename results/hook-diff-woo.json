@@ -1,0 +1,471 @@
+{
+  "when": "2026-12-18T14:44:51.481Z",
+  "store": true,
+  "identities": [
+    "anonymous",
+    "sub1",
+    "admin",
+    "customer1"
+  ],
+  "urls": [
+    "/",
+    "/seed-post-3/",
+    "/shop/",
+    "/cart/",
+    "/product/lab-product-03/",
+    "/my-account/"
+  ],
+  "missingInWorker": [],
+  "extraInWorker": [
+    "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+    "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+    "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+    "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+    "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+    "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+    "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+    "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+    "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112",
+    "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications"
+  ],
+  "rows": [
+    {
+      "who": "anonymous",
+      "path": "/",
+      "classicHooks": 2575,
+      "workerHooks": 2584,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "anonymous",
+      "path": "/seed-post-3/",
+      "classicHooks": 2575,
+      "workerHooks": 2584,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "anonymous",
+      "path": "/shop/",
+      "classicHooks": 2579,
+      "workerHooks": 2588,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "anonymous",
+      "path": "/cart/",
+      "classicHooks": 2572,
+      "workerHooks": 2581,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "anonymous",
+      "path": "/product/lab-product-03/",
+      "classicHooks": 2575,
+      "workerHooks": 2584,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "anonymous",
+      "path": "/my-account/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "sub1",
+      "path": "/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "sub1",
+      "path": "/seed-post-3/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "sub1",
+      "path": "/shop/",
+      "classicHooks": 2578,
+      "workerHooks": 2587,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "sub1",
+      "path": "/cart/",
+      "classicHooks": 2571,
+      "workerHooks": 2580,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "sub1",
+      "path": "/product/lab-product-03/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "sub1",
+      "path": "/my-account/",
+      "classicHooks": 2573,
+      "workerHooks": 2582,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "admin",
+      "path": "/",
+      "classicHooks": 2648,
+      "workerHooks": 2658,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "admin",
+      "path": "/seed-post-3/",
+      "classicHooks": 2648,
+      "workerHooks": 2658,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "admin",
+      "path": "/shop/",
+      "classicHooks": 2652,
+      "workerHooks": 2662,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "admin",
+      "path": "/cart/",
+      "classicHooks": 2646,
+      "workerHooks": 2656,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "admin",
+      "path": "/product/lab-product-03/",
+      "classicHooks": 2648,
+      "workerHooks": 2658,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "admin",
+      "path": "/my-account/",
+      "classicHooks": 2648,
+      "workerHooks": 2658,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "woocommerce_admin/stored_state_setup_for_products/async/run_remote_notifications|10|Automattic\\WooCommerce\\Admin\\RemoteSpecs\\RuleProcessors\\StoredStateSetupForProducts::run_remote_notifications",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "customer1",
+      "path": "/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "customer1",
+      "path": "/seed-post-3/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "customer1",
+      "path": "/shop/",
+      "classicHooks": 2578,
+      "workerHooks": 2587,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "customer1",
+      "path": "/cart/",
+      "classicHooks": 2572,
+      "workerHooks": 2581,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "customer1",
+      "path": "/product/lab-product-03/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    },
+    {
+      "who": "customer1",
+      "path": "/my-account/",
+      "classicHooks": 2574,
+      "workerHooks": 2583,
+      "missingInWorker": [],
+      "extraInWorker": [
+        "exit_on_http_head|9223372036854775807|closure@/app/worker/worker.php:121",
+        "wp_before_load_template|-9223372036854775807|closure@/app/worker/worker.php:134",
+        "wp_die_ajax_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_json_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_jsonp_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xml_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "wp_die_xmlrpc_handler|9223372036854775807|closure@/app/worker/worker.php:92",
+        "x_redirect_by|9223372036854775807|closure@/app/worker/worker.php:112"
+      ]
+    }
+  ]
+}

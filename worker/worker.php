@@ -31,6 +31,10 @@ final class Cfg {
 	}
 	public static int $maxRequests = 0;
 	public static int $memLimitBytes = 0;
+	/** 'recycle': a request that leaves a new user constant behind (not on the allowlist) ends this worker, since constants cannot be undefined. */
+	public static string $constPolicy = 'recycle';
+	/** Benign write-once flags: only ever defined as true, and only make a later request LESS cached, never more. */
+	public static array $constAllow = [];
 	public static bool $census = false;
 	public static bool $debug = false;
 	public static bool $stats = false;
@@ -50,6 +54,8 @@ final class Cfg {
 		self::$pool        = self::env( 'WP_WORKER_POOL', 'front' );
 		self::$maxRequests = (int) self::env( 'WP_WORKER_MAX_REQUESTS', '0' );
 		self::$memLimitBytes = (int) self::env( 'WP_WORKER_MEM_LIMIT_MB', '160' ) * 1048576;
+		self::$constPolicy   = self::env( 'WP_WORKER_CONST_POLICY', 'recycle' );
+		self::$constAllow    = array_filter( explode( ',', self::env( 'WP_WORKER_CONST_ALLOW', 'COMMENTS_TEMPLATE,DONOTCACHEPAGE,DONOTCACHEOBJECT,DONOTCACHEDB,FS_CHMOD_DIR,FS_CHMOD_FILE' ) ) );
 		self::$census      = '1' === self::env( 'WP_WORKER_CENSUS', '0' );
 		self::$debug       = '1' === self::env( 'WP_WORKER_DEBUG', '0' );
 		self::$stats       = '1' === self::env( 'WP_WORKER_STATS', '0' );
@@ -216,6 +222,14 @@ final class State {
 	/** @var list<array{0:string|array,1:array}> function/method static variables at the checkpoint */
 	private static array $fstatics = [];
 	public static bool $haveUopz = false;
+	/** Number of declared classes at the checkpoint: everything after this index was autoloaded during a request. */
+	/** @var array<string,int> classes declared at the checkpoint */
+	private static array $bootClasses = [];
+	/** @var array<string,list<array{0:\ReflectionProperty,1:mixed}>> late-loaded class => static props and their declared defaults */
+	private static array $late = [];
+	/** Late-loaded functions/methods that hold `static` variables. Their initial values are unknowable after the fact, so they cannot be reset. */
+	public static int $lateFstatics = 0;
+	public static int $lateClasses = 0;
 	/** Restore writes that threw. Expected 0; exposed in /__wpw/stats so a silent failure is visible. */
 	public static int $errors = 0;
 	/** Property writes skipped because the property is readonly/uninitialised (benign, but counted). */
@@ -270,7 +284,7 @@ final class State {
 	}
 
 	public static function capture(): void {
-		self::$watchHash = self::watchHash(); // first: it bumps filter counters, which must be part of the snapshot
+		self::$watchHash = self::watchHash( self::$watchParts ); // first: it bumps filter counters, which must be part of the snapshot
 		foreach ( $GLOBALS as $k => $v ) {
 			if ( self::managed( $k ) ) {
 				continue;
@@ -304,6 +318,7 @@ final class State {
 				self::walk( $val );
 			}
 		}
+		self::$bootClasses = array_flip( get_declared_classes() ); // a SET: the order of get_declared_classes() is not append-only
 		self::$graphObjects = count( self::$graph );
 		self::$haveUopz = function_exists( 'uopz_set_static' );
 		if ( self::$haveUopz ) {
@@ -313,6 +328,7 @@ final class State {
 				}
 				if ( $sv = ( new \ReflectionFunction( $f ) )->getStaticVariables() ) {
 					self::$fstatics[] = [ $f, $sv ];
+					self::walk( $sv ); // objects held only by a static variable (e.g. service containers) must be restored too
 				}
 			}
 			foreach ( get_declared_classes() as $c ) {
@@ -323,6 +339,7 @@ final class State {
 				foreach ( $rc->getMethods() as $m ) {
 					if ( $m->getDeclaringClass()->getName() === $c && ! $m->isAbstract() && ( $sv = $m->getStaticVariables() ) ) {
 						self::$fstatics[] = [ [ $c, $m->getName() ], $sv ];
+						self::walk( $sv );
 					}
 				}
 			}
@@ -333,13 +350,16 @@ final class State {
 		return count( self::$fstatics );
 	}
 
-	public static function watchHash(): string {
-		$all = \wp_load_alloptions();
-		$sel = [];
+	/** @var array<string,string> per-option digests behind $watchHash, so a drift can say WHICH option changed */
+	public static array $watchParts = [];
+
+	public static function watchHash( ?array &$parts = null ): string {
+		$all   = \wp_load_alloptions();
+		$parts = [];
 		foreach ( self::WATCH as $k ) {
-			$sel[ $k ] = $all[ $k ] ?? \get_option( $k, null );
+			$parts[ $k ] = md5( serialize( $all[ $k ] ?? \get_option( $k, null ) ) );
 		}
-		return md5( serialize( $sel ) );
+		return md5( serialize( $parts ) );
 	}
 
 	/** Put everything back to the checkpoint. Runs at the START of every request. */
@@ -380,6 +400,9 @@ final class State {
 				++self::$errors;
 			}
 		}
+		if ( ! Cfg::mutated( 'latestatics' ) ) {
+			self::resetLateClasses();
+		}
 		foreach ( Cfg::mutated( 'fstatics' ) ? [] : self::$fstatics as [ $f, $sv ] ) {
 			if ( is_array( $f ) ) {
 				\uopz_set_static( $f[0], $f[1], $sv );
@@ -412,6 +435,46 @@ final class State {
 		\timer_start();
 	}
 
+	/**
+	 * Classes first autoloaded during a request were not there at the checkpoint, so their static properties were never
+	 * captured and would persist into the next request (found with WooCommerce: ProductsStore::$products & co). A fresh
+	 * process would see their declared defaults, so that is what they are reset to.
+	 */
+	private static function resetLateClasses(): void {
+		self::$lateClasses = 0;
+		foreach ( get_declared_classes() as $c ) {
+			if ( isset( self::$bootClasses[ $c ] ) ) {
+				continue;
+			}
+			++self::$lateClasses;
+			if ( ! isset( self::$late[ $c ] ) ) {
+				$props = [];
+				$rc    = new \ReflectionClass( $c );
+				if ( $rc->isUserDefined() && ! str_starts_with( $c, 'WpWorker\\' ) ) {
+					$defaults = $rc->getDefaultProperties();
+					foreach ( $rc->getProperties( \ReflectionProperty::IS_STATIC ) as $p ) {
+						if ( $p->getDeclaringClass()->getName() === $c && ! $p->isReadOnly() && array_key_exists( $p->getName(), $defaults ) ) {
+							$props[] = [ $p, $defaults[ $p->getName() ] ];
+						}
+					}
+					foreach ( $rc->getMethods() as $m ) {
+						if ( $m->getDeclaringClass()->getName() === $c && ! $m->isAbstract() && $m->getStaticVariables() ) {
+							++self::$lateFstatics;
+						}
+					}
+				}
+				self::$late[ $c ] = $props;
+			}
+			foreach ( self::$late[ $c ] as [ $p, $d ] ) {
+				try {
+					$p->setValue( $d );
+				} catch ( \Throwable ) {
+					++self::$errors;
+				}
+			}
+		}
+	}
+
 	/** Re-run the init callbacks that depend on the request or the user. */
 	public static function replayInit(): void {
 		foreach ( self::REQUEST_INIT as $fn ) {
@@ -424,6 +487,68 @@ final class State {
 
 /** L2: re-derive what wp-settings.php computed from the request. */
 final class Surface {
+	/** @var ?array<string,array<string,mixed>> the baked extras (inline scripts, localized data) of a WP_Scripts built for the ANONYMOUS boot visitor */
+	private static ?array $bootExtras = null;
+	private static string $bootLocale = '';
+
+	/** @return array<string,array<string,mixed>> */
+	private static function extras( \WP_Scripts $s ): array {
+		$out = [];
+		foreach ( $s->registered as $h => $dep ) {
+			if ( $dep->extra ) {
+				$out[ $h ] = $dep->extra;
+			}
+		}
+		return $out;
+	}
+
+	/** At the checkpoint, before the snapshot. */
+	public static function bootScripts(): void {
+		if ( ( $GLOBALS['wp_scripts'] ?? null ) instanceof \WP_Scripts ) {
+			self::$bootExtras = self::extras( new \WP_Scripts() );
+			self::$bootLocale = \get_user_locale();
+		}
+	}
+
+	/**
+	 * Core bakes identity into the registered scripts when WP_Scripts is first built: wp_create_nonce('wp_rest') (script-loader.php:362,
+	 * :834), the user id (:400), the user locale (:135, :427). The worker builds it at boot for an anonymous visitor and restores it each
+	 * request, so every user would be served the anonymous values (the store differential printed one nonce for three users, and
+	 * userId = 0 for a logged-in customer). Classic builds a fresh WP_Scripts per request.
+	 *
+	 * For a logged-in (or non-default-locale) request: build a fresh WP_Scripts, and wherever its baked values differ from the boot-time
+	 * fresh one, patch the same value into the restored object. That keeps scripts plugins registered at `init` (which a wholesale
+	 * replacement would lose) and fixes every core-baked value at once, plugin filters on wp_default_scripts included.
+	 * Anonymous requests have identical values: skipped, no cost.
+	 */
+	public static function rebakeIdentity(): void {
+		$old = $GLOBALS['wp_scripts'] ?? null;
+		if ( null === self::$bootExtras || ! $old instanceof \WP_Scripts || ( 0 === \get_current_user_id() && \get_user_locale() === self::$bootLocale ) ) {
+			return;
+		}
+		$now = self::extras( new \WP_Scripts() );
+		foreach ( self::$bootExtras as $h => $ex ) {
+			foreach ( $ex as $k => $bv ) {
+				$nv = $now[ $h ][ $k ] ?? null;
+				if ( $nv === $bv || ! isset( $old->registered[ $h ]->extra[ $k ] ) ) {
+					continue;
+				}
+				$cur = &$old->registered[ $h ]->extra[ $k ];
+				if ( is_array( $bv ) && is_array( $nv ) && is_array( $cur ) ) {
+					foreach ( $bv as $i => $be ) {
+						$pos = array_search( $be, $cur, true );
+						if ( isset( $nv[ $i ] ) && $nv[ $i ] !== $be && false !== $pos ) {
+							$cur[ $pos ] = $nv[ $i ];
+						}
+					}
+				} elseif ( is_string( $bv ) && is_string( $nv ) && is_string( $cur ) ) {
+					$cur = str_replace( $bv, $nv, $cur );
+				}
+				unset( $cur );
+			}
+		}
+	}
+
 	public static function prime(): void {
 		$_SERVER = Server::frontController( $_SERVER );
 		\wp_fix_server_vars();
@@ -583,7 +708,13 @@ final class Census {
 				$out[ "fstatic:$f" ] = self::fp( $sv, 0, $seen );
 			}
 		}
+		// Declared benign (listed, not hidden). COMMENTS_TEMPLATE: define()d once, always `true`, never read by core (comment-template.php:1633).
+		// REST_REQUEST: the rest pool defines it (once per worker, after wp_loaded): a pool property, like the routing that created the pool.
+		$benign = [ 'COMMENTS_TEMPLATE', 'REST_REQUEST' ];
 		foreach ( get_defined_constants( true )['user'] ?? [] as $k => $_ ) {
+			if ( in_array( $k, $benign, true ) ) {
+				continue;
+			}
 			$out[ "const:$k" ] = '1';
 		}
 		return $out;
@@ -598,6 +729,14 @@ final class Census {
 		$d = [];
 		foreach ( $now as $k => $v ) {
 			if ( ! isset( self::$bootFp[ $k ] ) ) {
+				// A class first loaded after the checkpoint has no baseline: its statics must equal their declared defaults.
+				if ( preg_match( '/^static:(.+)::\$(\w+)$/', $k, $m ) && class_exists( $m[1], false ) ) {
+					$def = ( new \ReflectionClass( $m[1] ) )->getDefaultProperties();
+					$seen = [];
+					if ( array_key_exists( $m[2], $def ) && self::fp( $def[ $m[2] ], 0, $seen ) === $v ) {
+						continue;
+					}
+				}
 				$d[] = "+$k";
 			} elseif ( self::$bootFp[ $k ] !== $v ) {
 				$changed = [];
@@ -620,6 +759,106 @@ final class Census {
 
 	public static function log( array $rec ): void {
 		file_put_contents( '/tmp/wp-worker-census.jsonl', json_encode( $rec ) . "\n", FILE_APPEND );
+	}
+}
+
+/** Thrown from a wp_loaded callback at PHP_INT_MIN priority to stop the boot right before wp_loaded fires. */
+final class BootHalt extends \Error {
+}
+
+/**
+ * Per-plugin profiles (worker/profiles/*.php), loaded only for ACTIVE plugins. The generic restore needs no per-plugin rules; a profile
+ * is only for a plugin that derives request state inside `init`, which the worker runs once at boot.
+ */
+final class Profiles {
+	/** @var list<callable> */
+	public static array $replay = [];
+	/** @var list<string> */
+	public static array $active = [];
+
+	public static function load(): void {
+		$active = (array) \get_option( 'active_plugins', [] );
+		foreach ( glob( __DIR__ . '/profiles/*.php' ) ?: [] as $file ) {
+			$p = require $file;
+			if ( in_array( $p['plugin'] ?? '', $active, true ) ) {
+				self::$active[] = basename( $file, '.php' );
+				array_push( self::$replay, ...( $p['replay'] ?? [] ) );
+			}
+		}
+	}
+
+	/**
+	 * Remove every hook whose callback is a method of one of these objects (or of an object they hold, two levels deep). Used by a profile
+	 * before it replaces request-state objects that registered hooks at boot, so the stale instance does not keep acting beside the new one.
+	 */
+	public static function unhookObjectsOf( object ...$roots ): int {
+		$ids = [];
+		$collect = static function ( object $o, int $depth ) use ( &$collect, &$ids ): void {
+			if ( isset( $ids[ spl_object_id( $o ) ] ) || $o instanceof \Closure ) {
+				return;
+			}
+			$ids[ spl_object_id( $o ) ] = true;
+			if ( $depth < 2 ) {
+				foreach ( (array) $o as $v ) {
+					if ( is_object( $v ) ) {
+						$collect( $v, $depth + 1 );
+					}
+				}
+			}
+		};
+		foreach ( $roots as $r ) {
+			$collect( $r, 0 );
+		}
+		$n = 0;
+		foreach ( $GLOBALS['wp_filter'] as $name => $hook ) {
+			foreach ( $hook->callbacks as $priority => $cbs ) {
+				foreach ( $cbs as $cb ) {
+					$f = $cb['function'];
+					if ( is_array( $f ) && is_object( $f[0] ) && isset( $ids[ spl_object_id( $f[0] ) ] ) ) {
+						\remove_filter( $name, $f, $priority );
+						++$n;
+					}
+				}
+			}
+		}
+		return $n;
+	}
+
+	/**
+	 * Run $fn, then call the callbacks it newly registered on an action that has ALREADY fired this request (here: `init`, run once at
+	 * boot). A catch-up for code that decides at init, from the current user, which hooks to register.
+	 */
+	public static function catchUp( string $hook, callable $fn ): int {
+		$seen = [];
+		foreach ( $GLOBALS['wp_filter'][ $hook ]->callbacks ?? [] as $priority => $cbs ) {
+			foreach ( array_keys( $cbs ) as $id ) {
+				$seen[ $priority ][ $id ] = true;
+			}
+		}
+		$fn();
+		$new = [];
+		foreach ( $GLOBALS['wp_filter'][ $hook ]->callbacks ?? [] as $priority => $cbs ) {
+			foreach ( $cbs as $id => $cb ) {
+				if ( ! isset( $seen[ $priority ][ $id ] ) ) {
+					$new[ $priority ][] = $cb;
+				}
+			}
+		}
+		ksort( $new );
+		$n = 0;
+		foreach ( $new as $cbs ) {
+			foreach ( $cbs as $cb ) {
+				\call_user_func_array( $cb['function'], [] );
+				++$n;
+			}
+		}
+		return $n;
+	}
+
+	public static function replay(): void {
+		foreach ( self::$replay as $cb ) {
+			$cb();
+		}
 	}
 }
 
@@ -656,7 +895,46 @@ final class Runtime {
 	/** Set when the tripwire does not match: every request then gets a 503 instead of a possibly wrong page. */
 	public static ?string $disabled = null;
 
+	/** @var array<string,int> user constants that exist at the checkpoint */
+	public static array $bootConsts = [];
+	public static int $constRecycles = 0;
+	public static int $preloadSkipped = 0;
+
+	/**
+	 * Opt-in (WP_WORKER_PRELOAD=classmap): declare every class in each active plugin's Composer classmap BEFORE the checkpoint, so that
+	 * the snapshot sees their statics and method statics. Loading a class runs no request logic, but a class whose parent is missing
+	 * would be a fatal at boot, hence opt-in.
+	 */
+	private static function preloadClassmaps(): int {
+		$n = 0;
+		foreach ( (array) get_option( 'active_plugins', [] ) as $plugin ) {
+			$map = WP_PLUGIN_DIR . '/' . dirname( $plugin ) . '/vendor/composer/autoload_classmap.php';
+			if ( ! is_file( $map ) ) {
+				continue;
+			}
+			$root = WP_PLUGIN_DIR . '/' . dirname( $plugin ) . '/';
+			foreach ( (array) require $map as $class => $file ) {
+				// the plugin's own code only: bundled third-party packages (and Composer plugins) may need parents that are not installed
+				if ( ! str_starts_with( (string) $file, $root ) || str_starts_with( (string) $file, $root . 'vendor/' ) || preg_match( '~/(admin|cli|blocks-registry)/~i', substr( (string) $file, strlen( $root ) - 1 ) ) || preg_match( '/\\\\(Tests?|Fixtures?)\\\\/', $class ) ) {
+					continue;
+				}
+				try {
+					if ( class_exists( $class ) || interface_exists( $class ) || trait_exists( $class ) ) {
+						++$n;
+					}
+				} catch ( \Throwable ) {
+					++self::$preloadSkipped; // parent/interface not available in this context (e.g. needs wp-admin): load lazily as before
+				}
+			}
+		}
+		return $n;
+	}
+
 	public static function checkpoint(): void {
+		if ( 'classmap' === Cfg::env( 'WP_WORKER_PRELOAD', '' ) ) {
+			error_log( 'wp-worker: preloaded ' . self::preloadClassmaps() . ' classes, skipped ' . self::$preloadSkipped );
+		}
+		self::$bootConsts = array_flip( array_keys( get_defined_constants( true )['user'] ?? [] ) );
 		if ( 'off' !== Cfg::env( 'WP_WORKER_TRIPWIRE', 'on' ) ) {
 			$bad = Tripwire::verify( Cfg::$abspath, __DIR__ . '/tripwire.json' );
 			if ( $bad ) {
@@ -670,18 +948,17 @@ final class Runtime {
 			self::$profiler->setEventType( EXCIMER_REAL );
 			self::$profiler->start();
 		}
-		if ( 'rest' === Cfg::$pool ) {
-			define( 'REST_REQUEST', true ); // after wp_loaded, as in a real REST request; constant for the whole pool
-		}
+		Profiles::load();
 		if ( Cfg::on( 'l3' ) ) {
 			Flow::install();
 		}
 		if ( Cfg::on( 'l4' ) ) {
+			Surface::bootScripts();
 			// make sure lazily-created request-independent singletons exist before the snapshot
 			$GLOBALS['wp_filter'] ?? null;
 			State::capture();
 		} elseif ( Cfg::on( 'l5' ) ) {
-			State::$watchHash = State::watchHash();
+			State::$watchHash = State::watchHash( State::$watchParts );
 		}
 		if ( Cfg::$census ) {
 			self::$bootFiles = get_included_files();
@@ -735,7 +1012,9 @@ final class Runtime {
 				self::$profiler->start();
 				return;
 			}
-			if ( Cfg::on( 'l5' ) && State::$watchHash !== State::watchHash() ) {
+			if ( Cfg::on( 'l5' ) && State::$watchHash !== State::watchHash( $nowParts ) ) {
+				$changed = implode( ',', array_keys( array_diff_assoc( $nowParts, State::$watchParts ) ) );
+				error_log( 'wp-worker: option drift (' . $changed . '), recycling' );
 				// The DB changed state we copied into memory at boot. Never serve from it:
 				// ask the client to retry (same method, same body) and recycle this worker.
 				self::$recycle = true;
@@ -743,14 +1022,23 @@ final class Runtime {
 				http_response_code( 307 );
 				header( 'Location: ' . ( $_SERVER['REQUEST_URI'] ?? '/' ) );
 				header( 'Cache-Control: no-store' );
-				header( 'X-WP-Worker: recycled-after-drift' );
+				header( 'X-WP-Worker: recycled-after-drift ' . $changed );
 				return;
 			}
 			self::lap( 'prime+guard' );
 			if ( Cfg::on( 'l4' ) ) {
 				State::replayInit();
 			}
+			Profiles::replay();
+			Surface::rebakeIdentity();
 			self::lap( 'replay_init' );
+			// The checkpoint was taken just BEFORE wp_loaded, so it fires here, per request, like classic does: that is where plugins
+			// process the request (form handlers, add-to-cart, cart-from-session). Firing it only at boot would silently skip them.
+			\do_action( 'wp_loaded' );
+			if ( 'rest' === Cfg::$pool && ! defined( 'REST_REQUEST' ) ) {
+				define( 'REST_REQUEST', true ); // defined AFTER wp_loaded, as in a real REST request; constant for the pool from then on
+			}
+			self::lap( 'wp_loaded' );
 			\wp();
 			self::lap( 'wp_main(parse+query)' );
 			require Cfg::$abspath . 'wp-includes/template-loader.php';
@@ -796,6 +1084,15 @@ final class Runtime {
 			if ( memory_get_usage( true ) > Cfg::$memLimitBytes ) {
 				self::$recycle = true;
 			}
+			if ( 'recycle' === Cfg::$constPolicy ) {
+				$bad = array_diff( array_keys( array_diff_key( get_defined_constants( true )['user'] ?? [], self::$bootConsts ) ), array_merge( Cfg::$constAllow, 'rest' === Cfg::$pool ? [ 'REST_REQUEST' ] : [] ) );
+				if ( $bad ) {
+					self::$recycle = true;
+					++self::$constRecycles;
+					$info['const'] = implode( ',', $bad );
+					error_log( 'wp-worker: recycling, request left constants behind: ' . $info['const'] );
+				}
+			}
 		}
 		if ( Cfg::$census ) {
 			self::census( $info, $t0 );
@@ -832,7 +1129,7 @@ final class Runtime {
 		$dep = static fn( $o ) => $o ? [ 'registered' => count( $o->registered ), 'queue' => count( $o->queue ), 'done' => count( $o->done ), 'to_do' => count( $o->to_do ) ] : null;
 		header( 'Content-Type: application/json' );
 		echo json_encode( [
-			'restore_errors' => State::$errors, 'restore_skipped' => State::$restoreSkipped, 'bootId' => self::$bootId, 'pid' => getmypid(), 'pool' => Cfg::$pool, 'n' => self::$n, 'mem' => memory_get_usage(), 'mem_real' => memory_get_usage( true ), 'peak' => memory_get_peak_usage(), 'rss_kb' => $rss,
+			'const_recycles' => self::$constRecycles, 'restore_errors' => State::$errors, 'late_classes' => State::$lateClasses, 'late_fstatics_unresettable' => State::$lateFstatics, 'restore_skipped' => State::$restoreSkipped, 'profiles' => Profiles::$active, 'bootId' => self::$bootId, 'pid' => getmypid(), 'pool' => Cfg::$pool, 'n' => self::$n, 'mem' => memory_get_usage(), 'mem_real' => memory_get_usage( true ), 'peak' => memory_get_peak_usage(), 'rss_kb' => $rss,
 			'hooks' => count( $GLOBALS['wp_filter'] ), 'callbacks' => $cbs, 'actions_total' => array_sum( $GLOBALS['wp_actions'] ), 'filters_total' => array_sum( $GLOBALS['wp_filters'] ?? [] ),
 			'globals' => count( $GLOBALS ), 'included_files' => count( get_included_files() ), 'scripts' => $dep( $GLOBALS['wp_scripts'] ?? null ), 'styles' => $dep( $GLOBALS['wp_styles'] ?? null ),
 			'timing_ms_per_req' => array_map( static fn( $ns ) => round( $ns / 1e6 / max( 1, self::$n - 1 ), 3 ), self::$timing ), 'did_init' => did_action( 'init' ), 'did_wp_loaded' => did_action( 'wp_loaded' ), 'graph' => State::$graphObjects, 'drift' => self::$watchDrift,
@@ -892,7 +1189,26 @@ final class Preflight {
 require __DIR__ . '/tripwire.php';
 Runtime::boot();
 Preflight::waitUntilUp();
-require '/app/wp-config.php'; // -> wp-settings.php -> ... -> do_action( 'wp_loaded' )
+// Stop the boot right BEFORE wp_loaded (a pre-populated $wp_filter is turned into WP_Hook objects by plugin.php).
+$GLOBALS['wp_filter'] = [ 'wp_loaded' => [ PHP_INT_MIN => [ 'wpworker_halt' => [ 'function' => static function (): void {
+	throw new BootHalt( 'boot stops before wp_loaded' );
+}, 'accepted_args' => 0 ] ] ] ];
+try {
+	require '/app/wp-config.php'; // -> wp-settings.php -> ... -> do_action( 'wp_loaded' ) -> halted
+} catch ( BootHalt ) {
+	// Undo what the interrupted do_action( 'wp_loaded' ) left behind, so the first real wp_loaded starts from a clean slate.
+	$GLOBALS['wp_current_filter'] = [];
+	if ( isset( $GLOBALS['wp_actions']['wp_loaded'] ) && --$GLOBALS['wp_actions']['wp_loaded'] <= 0 ) {
+		unset( $GLOBALS['wp_actions']['wp_loaded'] );
+	}
+	$GLOBALS['wp_filter']['wp_loaded']->remove_all_filters( PHP_INT_MIN );
+	( function (): void { // private state of the WP_Hook that was interrupted in the middle of do_action()
+		$this->nesting_level    = 0;
+		$this->iterations       = [];
+		$this->current_priority = [];
+		$this->doing_action     = false;
+	} )->call( $GLOBALS['wp_filter']['wp_loaded'] );
+}
 Runtime::checkpoint();
 
 $__wMax = Cfg::$maxRequests;

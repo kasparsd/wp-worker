@@ -1,6 +1,6 @@
 {
   "name": "wp-worker/lab",
-  "description": "WordPress persistent-worker feasibility lab (core only, default theme, no plugins)",
+  "description": "WordPress persistent-worker feasibility lab (core + default theme; WooCommerce installed but only activated in the *_woo schemas)",
   "type": "project",
   "license": "GPL-2.0-or-later",
   "repositories": [
@@ -8,7 +8,8 @@
       "type": "composer",
       "url": "https://wpackagist.org",
       "only": [
-        "wpackagist-theme/*"
+        "wpackagist-theme/*",
+        "wpackagist-plugin/*"
       ]
     }
   ],
@@ -16,6 +17,7 @@
     "php": ">=8.2",
     "roots/wordpress-no-content": "7.2.0",
     "wp-cli/wp-cli-bundle": "3.0.1",
+    "wpackagist-plugin/woocommerce": "^11.4",
     "wpackagist-theme/ipsum": "1.0"
   },
   "config": {
@@ -32,6 +34,9 @@
     "installer-paths": {
       "content/themes/{$name}/": [
         "type:wordpress-theme"
+      ],
+      "content/plugins/{$name}/": [
+        "type:wordpress-plugin"
       ]
     }
   }

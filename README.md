@@ -2,7 +2,7 @@
 
 Can WordPress core run in a persistent FrankenPHP worker, with no core changes, and stay correct?
 
-Yes, for core with the default block theme. It cuts CPU per uncached request by about 10–15% against classic FrankenPHP and 4–8% against nginx + PHP-FPM, where throughput ties at saturation. It passed every correctness check I wrote, but an independent review found gaps in those checks ([review](docs/review.md)). It is not a big speedup, and it is not safe for arbitrary plugins.
+Yes, for core with the default block theme, and for WooCommerce with a 50-line profile. It cuts CPU per uncached request by about 5–20%, depending on the baseline (classic FrankenPHP or nginx + PHP-FPM) and the day, and throughput ties FPM at saturation. WooCommerce shop and product pages use 12–15% less CPU than classic FrankenPHP. It passed every correctness check I wrote, but an independent review found gaps in those checks ([review](docs/review.md)). It is not a big speedup, and each plugin needs its own testing before it is safe ([verdict](docs/verdict.md)).
 
 A worker removes the WordPress boot from every request and pays a small reset cost instead. It can't speed up the rest: the main query, theme and block rendering, and the SQL behind them take the same time either way. The first chart shows where one request's time goes.
 
@@ -20,27 +20,27 @@ One front-page request, in ms (classic: Phase 0 profile; worker: stats timers; b
 
 Front page, p50 latency at concurrency 1 (lower is better)
 
-  classic   ██████████████████████████████████ 47.7 ms
-  nginx+fpm ████████████████████████████████ 44.8 ms
-  worker    ████████████████████████████ 39.4 ms
+  classic   ██████████████████████████████████ 45.4 ms
+  nginx+fpm ██████████████████████████████████ 45.6 ms
+  worker    █████████████████████████████ 39.5 ms
 
 Front page, CPU per request (lower is better)
 
-  classic   ██████████████████████████████████ 45.3 ms
-  nginx+fpm ███████████████████████████████ 41.4 ms
-  worker    █████████████████████████████ 38.4 ms
+  classic   █████████████████████████████████ 43.2 ms
+  nginx+fpm ██████████████████████████████████ 45 ms
+  worker    ██████████████████████████████ 39.4 ms
 
 Front page, throughput at concurrency 32 (higher is better)
 
-  classic   █████████████████████████ 57.9 req/s
-  nginx+fpm █████████████████████████████████ 74.7 req/s
-  worker    ██████████████████████████████████ 77.7 req/s
+  classic   ████████████████████████████████ 65.8 req/s
+  nginx+fpm █████████████████████████████████ 69.5 req/s
+  worker    ██████████████████████████████████ 70.7 req/s
 
 REST read, throughput at concurrency 32 (higher is better)
 
-  classic   ██████████████████████████████ 115.5 req/s
-  nginx+fpm ██████████████████████████████████ 129.9 req/s
-  worker    ██████████████████████████████████ 128.6 req/s
+  classic   █████████████████████████████ 105.1 req/s
+  nginx+fpm ██████████████████████████████████ 121.7 req/s
+  worker    █████████████████████████████████ 117.4 req/s
 
 Where one worker front-page request goes
 

@@ -123,6 +123,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -205,7 +207,7 @@
         "~fstatic:wp_unique_prefixed_id",
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -259,9 +261,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7827960,
+      "mem": 7906048,
       "hooks": 432,
-      "ms": 157.68
+      "ms": 158.06
     },
     {
       "uri": "/",
@@ -287,6 +289,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -369,7 +373,7 @@
         "~fstatic:wp_unique_prefixed_id",
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -423,9 +427,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7829928,
+      "mem": 7908016,
       "hooks": 432,
-      "ms": 133.55
+      "ms": 123.8
     },
     {
       "uri": "/",
@@ -451,6 +455,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -533,7 +539,7 @@
         "~fstatic:wp_unique_prefixed_id",
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -587,9 +593,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7829928,
+      "mem": 7908016,
       "hooks": 432,
-      "ms": 133.71
+      "ms": 120.28
     },
     {
       "uri": "/seed-post-3/",
@@ -619,6 +625,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -708,7 +716,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_cache_set_last_changed,parse_request,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,wp_cache_set_last_changed,parse_request,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -765,9 +773,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7843704,
+      "mem": 7901280,
       "hooks": 432,
-      "ms": 127.41
+      "ms": 114.51
     },
     {
       "uri": "/seed-post-3/",
@@ -797,6 +805,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -886,7 +896,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_cache_set_last_changed,parse_request,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,wp_cache_set_last_changed,parse_request,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -943,9 +953,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7843704,
+      "mem": 7901280,
       "hooks": 432,
-      "ms": 119.35
+      "ms": 111.53
     },
     {
       "uri": "/?s=needle-7",
@@ -971,6 +981,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -1057,7 +1069,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,wp_head,wp_footer,wp_print_footer_scripts,after_setup_theme,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -1114,9 +1126,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7832144,
+      "mem": 7889752,
       "hooks": 432,
-      "ms": 112.97
+      "ms": 104.19
     },
     {
       "uri": "/category/alpha/",
@@ -1142,6 +1154,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -1225,7 +1239,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,wp_head,wp_footer,wp_print_footer_scripts,after_setup_theme,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -1284,9 +1298,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7844544,
+      "mem": 7902152,
       "hooks": 432,
-      "ms": 121.08
+      "ms": 114.61
     },
     {
       "uri": "/page/2/",
@@ -1312,6 +1326,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -1395,7 +1411,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -1455,9 +1471,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7856792,
+      "mem": 7914400,
       "hooks": 432,
-      "ms": 132.71
+      "ms": 120.91
     },
     {
       "uri": "/about/",
@@ -1483,6 +1499,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -1566,7 +1584,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_cache_set_last_changed,parse_request,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,wp_cache_set_last_changed,parse_request,parse_query,…}",
         "~global:wp_filter {init,the_content,wp_head,wp_footer,wp_print_footer_scripts,after_setup_theme,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -1625,9 +1643,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7827936,
+      "mem": 7885512,
       "hooks": 432,
-      "ms": 107.7
+      "ms": 106.17
     },
     {
       "uri": "/nope/",
@@ -1650,6 +1668,8 @@
         "+global:category__not_in",
         "+global:category_name",
         "+global:comments_per_page",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -1727,7 +1747,7 @@
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_cache_set_last_changed,parse_request,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,wp_cache_set_last_changed,parse_request,parse_query,…}",
         "~global:wp_filter {init,wp_head,wp_footer,wp_print_footer_scripts,after_setup_theme,upgrader_process_complete,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -1786,9 +1806,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7821416,
+      "mem": 7878992,
       "hooks": 432,
-      "ms": 106.24
+      "ms": 103.26
     },
     {
       "uri": "/seed-post-3",
@@ -1809,6 +1829,8 @@
         "+global:category__not_in",
         "+global:category_name",
         "+global:comments_per_page",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -1873,7 +1895,7 @@
         "+global:year",
         "~fstatic:wp_metadata_lazyloader",
         "~global:wp {query_vars,query_string,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_cache_set_last_changed,parse_request,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,wp_cache_set_last_changed,parse_request,parse_query,…}",
         "~global:wp_current_filter {0,1}",
         "~global:wp_filter {get_term_metadata,template_redirect,x_redirect_by}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
@@ -1904,9 +1926,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7812624,
+      "mem": 7870200,
       "hooks": 432,
-      "ms": 75.06
+      "ms": 77.9
     },
     {
       "uri": "/",
@@ -1932,6 +1954,8 @@
         "+global:comments_per_page",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:day",
         "+global:embed",
         "+global:error",
@@ -2014,7 +2038,7 @@
         "~fstatic:wp_unique_prefixed_id",
         "~fstatic:wp_upload_dir",
         "~fstatic:wptexturize",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,parse_tax_query,parse_query,pre_get_posts,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,parse_tax_query,parse_query,…}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,wp_print_footer_scripts,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
         "~global:wp_interactivity {|WP_Interactivity_API|script_modules_that_can_load_on_client_navigation}",
@@ -2076,9 +2100,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 7857616,
+      "mem": 7915224,
       "hooks": 432,
-      "ms": 132.9
+      "ms": 123.07
     },
     {
       "uri": "/wp-json/",
@@ -2087,6 +2111,8 @@
       "pid": 1,
       "dirty": [
         "+global:HTTP_RAW_POST_DATA",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:new_allowed_options",
         "+global:new_whitelist_options",
         "+global:wp_header_to_desc",
@@ -2104,7 +2130,7 @@
         "+hook:rest_index",
         "+hook:rest_pre_dispatch",
         "~global:wp {query_vars,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,rest_api_init,register_setting,shutdown}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,rest_api_init,register_setting,…}",
         "~global:wp_current_filter {0}",
         "~global:wp_filter {rest_pre_serve_request,rest_post_dispatch,parse_request,deprecated_function_run,deprecated_function_trigger_error,deprecated_argument_run,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
@@ -2120,9 +2146,9 @@
       "new_files": [],
       "graph": 630,
       "fstatics": 101,
-      "mem": 9101256,
+      "mem": 8949408,
       "hooks": 432,
-      "ms": 103.27
+      "ms": 104.87
     },
     {
       "uri": "/wp-json/wp/v2/posts",
@@ -2134,6 +2160,8 @@
         "+global:authordata",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:id",
         "+global:more",
         "+global:multipage",
@@ -2167,7 +2195,7 @@
         "~fstatic:wp_salt",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,rest_api_init,register_setting,parse_tax_query,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,rest_api_init,register_setting,…}",
         "~global:wp_current_filter {0}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,after_setup_theme,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
@@ -2209,9 +2237,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 9129984,
+      "mem": 9044048,
       "hooks": 432,
-      "ms": 137.36
+      "ms": 126
     },
     {
       "uri": "/wp-json/wp/v2/posts/1",
@@ -2220,6 +2248,8 @@
       "pid": 1,
       "dirty": [
         "+global:HTTP_RAW_POST_DATA",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:new_allowed_options",
         "+global:new_whitelist_options",
         "+global:wp_header_to_desc",
@@ -2237,7 +2267,7 @@
         "+hook:rest_index",
         "+hook:rest_pre_dispatch",
         "~global:wp {query_vars,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,rest_api_init,register_setting,wp_error_added,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,rest_api_init,register_setting,…}",
         "~global:wp_current_filter {0}",
         "~global:wp_filter {rest_pre_serve_request,rest_post_dispatch,parse_request,deprecated_function_run,deprecated_function_trigger_error,deprecated_argument_run,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option,…}",
@@ -2256,9 +2286,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 9121544,
+      "mem": 9035608,
       "hooks": 432,
-      "ms": 102.62
+      "ms": 97.1
     },
     {
       "uri": "/wp-json/wp/v2/users",
@@ -2267,6 +2297,8 @@
       "pid": 1,
       "dirty": [
         "+global:HTTP_RAW_POST_DATA",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:new_allowed_options",
         "+global:new_whitelist_options",
         "+global:wp_header_to_desc",
@@ -2284,7 +2316,7 @@
         "+hook:rest_index",
         "+hook:rest_pre_dispatch",
         "~global:wp {query_vars,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,rest_api_init,register_setting,pre_get_users,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,rest_api_init,register_setting,…}",
         "~global:wp_current_filter {0}",
         "~global:wp_filter {rest_pre_serve_request,rest_post_dispatch,parse_request,deprecated_function_run,deprecated_function_trigger_error,deprecated_argument_run,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option,…}",
@@ -2303,9 +2335,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 9124904,
+      "mem": 9038968,
       "hooks": 432,
-      "ms": 106.58
+      "ms": 104.75
     },
     {
       "uri": "/wp-json/wp/v2/posts",
@@ -2317,6 +2349,8 @@
         "+global:authordata",
         "+global:currentday",
         "+global:currentmonth",
+        "+global:custom_background",
+        "+global:custom_image_header",
         "+global:id",
         "+global:more",
         "+global:multipage",
@@ -2350,7 +2384,7 @@
         "~fstatic:wp_salt",
         "~fstatic:wptexturize",
         "~global:wp {query_vars,request,matched_rule,matched_query,did_permalink}",
-        "~global:wp_actions {auth_cookie_malformed,set_current_user,parse_request,rest_api_init,register_setting,parse_tax_query,…}",
+        "~global:wp_actions {auth_cookie_malformed,set_current_user,wp_loaded,parse_request,rest_api_init,register_setting,…}",
         "~global:wp_current_filter {0}",
         "~global:wp_filter {get_term_metadata,init,the_content,wp_head,wp_footer,after_setup_theme,…}",
         "~global:wp_filters {pre_wp_load_alloptions,wp_autoload_values_to_autoload,query,pre_cache_alloptions,alloptions,pre_option_siteurl,…}",
@@ -2392,9 +2426,9 @@
       ],
       "graph": 630,
       "fstatics": 101,
-      "mem": 9133152,
+      "mem": 9047216,
       "hooks": 432,
-      "ms": 134.38
+      "ms": 126.23
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "when": "2026-12-18T14:42:15.625Z",
+  "seed": 11,
+  "steps": 300,
+  "workersPerPool": "4",
+  "env": {
+    "preload": "",
+    "constPolicy": "recycle"
+  },
+  "differential": {
+    "compared": 300,
+    "differing": 0,
+    "diffs": []
+  },
+  "oracle": {
+    "checks": 210,
+    "problems": []
+  },
+  "concurrent": {
+    "steps": 489,
+    "problems": []
+  },
+  "orders": {
+    "placed": 27,
+    "problems": []
+  },
+  "hits": {
+    "ver= cache buster": 14106,
+    "hidden *nonce* input value": 2,
+    "nonce (attr/value)": 62,
+    "unfiltered_html hidden nonce": 8
+  },
+  "nonces": {
+    "problems": []
+  },
+  "driftRetries": 8,
+  "pass": true
+}

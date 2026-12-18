@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-17T23:13:43.454Z",
+  "when": "2026-12-18T15:07:58.613Z",
   "layers": "all",
   "workers": {
     "front": "4",
@@ -12,136 +12,208 @@
     "301": 667,
     "404": 1334
   },
-  "seconds": 90.4,
-  "rps": 133,
+  "seconds": 97.3,
+  "rps": 123,
   "warmupRequests": 2000,
   "process_rss_kb_samples": [
     [
       2000,
-      266704
+      266724
     ],
     [
       2500,
-      266716
+      268796
     ],
     [
       3000,
-      266756
+      270916
     ],
     [
       3500,
-      266784
+      271316
     ],
     [
       4000,
-      267052
+      271348
     ],
     [
       4500,
-      267068
+      271372
     ],
     [
       5000,
-      267084
+      271380
     ],
     [
       5500,
-      267092
+      271384
     ],
     [
       6000,
-      267104
+      271384
     ],
     [
       6500,
-      267104
+      271384
     ],
     [
       7000,
-      267180
+      271212
     ],
     [
       7500,
-      267252
+      271224
     ],
     [
       8000,
-      267260
+      270912
     ],
     [
       8500,
-      267272
+      270932
     ],
     [
       9000,
-      267276
+      270932
     ],
     [
       9500,
-      267276
+      271004
     ],
     [
       10000,
-      267288
+      271096
     ],
     [
       10500,
-      267288
+      271104
     ],
     [
       11000,
-      267296
+      271116
     ],
     [
       11500,
-      267304
+      271260
     ],
     [
       12000,
-      267128
+      270880
     ]
   ],
-  "process_rss_slope_kb_per_1000_requests": 56.11,
-  "process_rss_slope_second_half_kb_per_1000_requests": 19.52,
+  "process_rss_slope_kb_per_1000_requests": 146.1,
+  "process_rss_slope_second_half_kb_per_1000_requests": -43.38,
   "growthKeys": [],
   "process_rss_first_last_kb": [
-    266704,
-    267128
+    266724,
+    270880
   ],
   "distinctWorkerBoots": 8,
   "perWorker": {
-    "f06fbefb": {
+    "be7a802e": {
       "hooks": {
         "min": 432,
         "max": 432
       },
       "callbacks": {
-        "min": 920,
-        "max": 920
+        "min": 921,
+        "max": 921
+      },
+      "actions_total": {
+        "min": 135,
+        "max": 135
+      },
+      "filters_total": {
+        "min": 4296,
+        "max": 4296
+      },
+      "globals": {
+        "min": 134,
+        "max": 134
+      },
+      "included_files": {
+        "min": 506,
+        "max": 506
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 0,
+        "max": 0
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": -0.58,
+      "requests_seen": 914
+    },
+    "a8bcb16b": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 921,
+        "max": 921
       },
       "actions_total": {
         "min": 139,
         "max": 139
       },
       "filters_total": {
-        "min": 4317,
-        "max": 4317
+        "min": 4322,
+        "max": 4322
       },
       "globals": {
-        "min": 136,
-        "max": 136
+        "min": 134,
+        "max": 134
       },
       "included_files": {
-        "min": 504,
-        "max": 504
+        "min": 523,
+        "max": 523
       },
       "did_init": {
         "min": 1,
         "max": 1
       },
       "did_wp_loaded": {
-        "min": 1,
-        "max": 1
+        "min": 0,
+        "max": 0
       },
       "graph": {
         "min": 630,
@@ -179,41 +251,41 @@
         "min": 0,
         "max": 0
       },
-      "mem_slope_bytes_per_req": -863.03,
-      "requests_seen": 1960
+      "mem_slope_bytes_per_req": -1.85,
+      "requests_seen": 2389
     },
-    "bad951b5": {
+    "a4662b6b": {
       "hooks": {
         "min": 432,
         "max": 432
       },
       "callbacks": {
-        "min": 920,
-        "max": 920
+        "min": 921,
+        "max": 921
       },
       "actions_total": {
-        "min": 137,
-        "max": 137
-      },
-      "filters_total": {
-        "min": 4315,
-        "max": 4315
-      },
-      "globals": {
         "min": 136,
         "max": 136
       },
+      "filters_total": {
+        "min": 4325,
+        "max": 4325
+      },
+      "globals": {
+        "min": 134,
+        "max": 134
+      },
       "included_files": {
-        "min": 521,
-        "max": 521
+        "min": 506,
+        "max": 506
       },
       "did_init": {
         "min": 1,
         "max": 1
       },
       "did_wp_loaded": {
-        "min": 1,
-        "max": 1
+        "min": 0,
+        "max": 0
       },
       "graph": {
         "min": 630,
@@ -251,41 +323,41 @@
         "min": 0,
         "max": 0
       },
-      "mem_slope_bytes_per_req": -1.66,
-      "requests_seen": 2182
+      "mem_slope_bytes_per_req": -1118.65,
+      "requests_seen": 637
     },
-    "cedf42b1": {
+    "4bd3dc8c": {
       "hooks": {
         "min": 432,
         "max": 432
       },
       "callbacks": {
-        "min": 920,
-        "max": 920
+        "min": 921,
+        "max": 921
       },
       "actions_total": {
-        "min": 145,
-        "max": 145
+        "min": 135,
+        "max": 135
       },
       "filters_total": {
-        "min": 4318,
-        "max": 4318
+        "min": 4296,
+        "max": 4296
       },
       "globals": {
-        "min": 136,
-        "max": 136
+        "min": 134,
+        "max": 134
       },
       "included_files": {
-        "min": 504,
-        "max": 504
+        "min": 523,
+        "max": 523
       },
       "did_init": {
         "min": 1,
         "max": 1
       },
       "did_wp_loaded": {
-        "min": 1,
-        "max": 1
+        "min": 0,
+        "max": 0
       },
       "graph": {
         "min": 630,
@@ -323,329 +395,41 @@
         "min": 0,
         "max": 0
       },
-      "mem_slope_bytes_per_req": 1519.35,
-      "requests_seen": 648
+      "mem_slope_bytes_per_req": -0.38,
+      "requests_seen": 2200
     },
-    "6fcd4869": {
+    "7670b104": {
       "hooks": {
         "min": 432,
         "max": 432
       },
       "callbacks": {
-        "min": 920,
-        "max": 920
-      },
-      "actions_total": {
-        "min": 145,
-        "max": 145
-      },
-      "filters_total": {
-        "min": 4315,
-        "max": 4315
-      },
-      "globals": {
-        "min": 136,
-        "max": 136
-      },
-      "included_files": {
-        "min": 521,
-        "max": 521
-      },
-      "did_init": {
-        "min": 1,
-        "max": 1
-      },
-      "did_wp_loaded": {
-        "min": 1,
-        "max": 1
-      },
-      "graph": {
-        "min": 630,
-        "max": 630
-      },
-      "scripts.registered": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.done": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.registered": {
-        "min": 420,
-        "max": 420
-      },
-      "styles.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.done": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "mem_slope_bytes_per_req": -1.95,
-      "requests_seen": 2370
-    },
-    "55a2daa8": {
-      "hooks": {
-        "min": 432,
-        "max": 432
-      },
-      "callbacks": {
-        "min": 920,
-        "max": 920
-      },
-      "actions_total": {
-        "min": 137,
-        "max": 137
-      },
-      "filters_total": {
-        "min": 4315,
-        "max": 4315
-      },
-      "globals": {
-        "min": 136,
-        "max": 136
-      },
-      "included_files": {
-        "min": 521,
-        "max": 521
-      },
-      "did_init": {
-        "min": 1,
-        "max": 1
-      },
-      "did_wp_loaded": {
-        "min": 1,
-        "max": 1
-      },
-      "graph": {
-        "min": 630,
-        "max": 630
-      },
-      "scripts.registered": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.done": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.registered": {
-        "min": 420,
-        "max": 420
-      },
-      "styles.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.done": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "mem_slope_bytes_per_req": -0.02,
-      "requests_seen": 2268
-    },
-    "ea4dfe5a": {
-      "hooks": {
-        "min": 432,
-        "max": 432
-      },
-      "callbacks": {
-        "min": 920,
-        "max": 920
-      },
-      "actions_total": {
-        "min": 138,
-        "max": 138
-      },
-      "filters_total": {
-        "min": 4313,
-        "max": 4313
-      },
-      "globals": {
-        "min": 136,
-        "max": 136
-      },
-      "included_files": {
-        "min": 521,
-        "max": 521
-      },
-      "did_init": {
-        "min": 1,
-        "max": 1
-      },
-      "did_wp_loaded": {
-        "min": 1,
-        "max": 1
-      },
-      "graph": {
-        "min": 630,
-        "max": 630
-      },
-      "scripts.registered": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.done": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.registered": {
-        "min": 420,
-        "max": 420
-      },
-      "styles.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.done": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "mem_slope_bytes_per_req": 0.42,
-      "requests_seen": 2256
-    },
-    "4eba75c4": {
-      "hooks": {
-        "min": 432,
-        "max": 432
-      },
-      "callbacks": {
-        "min": 920,
-        "max": 920
-      },
-      "actions_total": {
-        "min": 138,
-        "max": 138
-      },
-      "filters_total": {
-        "min": 4335,
-        "max": 4335
-      },
-      "globals": {
-        "min": 136,
-        "max": 136
-      },
-      "included_files": {
-        "min": 504,
-        "max": 504
-      },
-      "did_init": {
-        "min": 1,
-        "max": 1
-      },
-      "did_wp_loaded": {
-        "min": 1,
-        "max": 1
-      },
-      "graph": {
-        "min": 630,
-        "max": 630
-      },
-      "scripts.registered": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.done": {
-        "min": 0,
-        "max": 0
-      },
-      "scripts.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.registered": {
-        "min": 420,
-        "max": 420
-      },
-      "styles.queue": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.done": {
-        "min": 0,
-        "max": 0
-      },
-      "styles.to_do": {
-        "min": 0,
-        "max": 0
-      },
-      "mem_slope_bytes_per_req": 336.12,
-      "requests_seen": 903
-    },
-    "88d16596": {
-      "hooks": {
-        "min": 432,
-        "max": 432
-      },
-      "callbacks": {
-        "min": 920,
-        "max": 920
+        "min": 921,
+        "max": 921
       },
       "actions_total": {
         "min": 141,
         "max": 141
       },
       "filters_total": {
-        "min": 4316,
-        "max": 4316
+        "min": 4320,
+        "max": 4320
       },
       "globals": {
-        "min": 136,
-        "max": 136
+        "min": 134,
+        "max": 134
       },
       "included_files": {
-        "min": 502,
-        "max": 502
+        "min": 523,
+        "max": 523
       },
       "did_init": {
         "min": 1,
         "max": 1
       },
       "did_wp_loaded": {
-        "min": 1,
-        "max": 1
+        "min": 0,
+        "max": 0
       },
       "graph": {
         "min": 630,
@@ -683,8 +467,224 @@
         "min": 0,
         "max": 0
       },
-      "mem_slope_bytes_per_req": 10.3,
-      "requests_seen": 277
+      "mem_slope_bytes_per_req": -0.1,
+      "requests_seen": 2271
+    },
+    "9600b321": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 921,
+        "max": 921
+      },
+      "actions_total": {
+        "min": 153,
+        "max": 153
+      },
+      "filters_total": {
+        "min": 4321,
+        "max": 4321
+      },
+      "globals": {
+        "min": 134,
+        "max": 134
+      },
+      "included_files": {
+        "min": 506,
+        "max": 506
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 0,
+        "max": 0
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": -886.34,
+      "requests_seen": 1939
+    },
+    "c676a07f": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 921,
+        "max": 921
+      },
+      "actions_total": {
+        "min": 135,
+        "max": 135
+      },
+      "filters_total": {
+        "min": 4296,
+        "max": 4296
+      },
+      "globals": {
+        "min": 134,
+        "max": 134
+      },
+      "included_files": {
+        "min": 523,
+        "max": 523
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 0,
+        "max": 0
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": 0.17,
+      "requests_seen": 2225
+    },
+    "181fa5c9": {
+      "hooks": {
+        "min": 432,
+        "max": 432
+      },
+      "callbacks": {
+        "min": 921,
+        "max": 921
+      },
+      "actions_total": {
+        "min": 136,
+        "max": 136
+      },
+      "filters_total": {
+        "min": 4325,
+        "max": 4325
+      },
+      "globals": {
+        "min": 134,
+        "max": 134
+      },
+      "included_files": {
+        "min": 506,
+        "max": 506
+      },
+      "did_init": {
+        "min": 1,
+        "max": 1
+      },
+      "did_wp_loaded": {
+        "min": 0,
+        "max": 0
+      },
+      "graph": {
+        "min": 630,
+        "max": 630
+      },
+      "scripts.registered": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.done": {
+        "min": 0,
+        "max": 0
+      },
+      "scripts.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.registered": {
+        "min": 420,
+        "max": 420
+      },
+      "styles.queue": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.done": {
+        "min": 0,
+        "max": 0
+      },
+      "styles.to_do": {
+        "min": 0,
+        "max": 0
+      },
+      "mem_slope_bytes_per_req": 31.25,
+      "requests_seen": 257
     }
   },
   "countsGrew": false

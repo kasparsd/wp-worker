@@ -6,6 +6,8 @@ export const USERS = {
   sub1: { login: 'sub1', pass: 'pass-sub1', name: 'Subscriber 1' },
   sub2: { login: 'sub2', pass: 'pass-sub2', name: 'Subscriber 2' },
   author1: { login: 'author1', pass: 'pass-author1', name: 'Author One' },
+  customer1: { login: 'customer1', pass: 'pass-customer1', name: 'Carla Customer' },
+  customer2: { login: 'customer2', pass: 'pass-customer2', name: 'Dmitri Customer' },
 };
 
 /** Log in to a variant; returns { cookies, restNonce }. */

@@ -7,6 +7,7 @@ FROM scratch AS code
 COPY vendor/roots/wordpress-no-content/ /app/public/
 COPY content/ /app/public/wp-content/
 COPY app/wp-config.php /app/wp-config.php
+COPY app/lab-hooks.php /app/public/wp-content/mu-plugins/lab-hooks.php
 COPY app/probe.php /app/public/lab-probe.php
 COPY app/boot-profile.php /app/public/lab-boot.php
 COPY app/server-dump.php /app/public/lab-server.php

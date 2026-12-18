@@ -29,7 +29,7 @@
         "503": 9
       },
       "errorsWhileDown": [],
-      "secondsUntilFirst200AfterDbStart": 2.417,
+      "secondsUntilFirst200AfterDbStart": 2.46,
       "statusesAfter": {
         "200": 18,
         "503": 2

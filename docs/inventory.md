@@ -108,3 +108,17 @@ Routing is the whole fix: constants become pool properties instead of request pr
 ## Census exemptions (declared, not hidden)
 
 `wpdb` and `$wp_object_cache` are reset by explicit calls, `current_user` is set to `null` on purpose, `$timestart` is re-armed on purpose. They are excluded from the fingerprint comparison; everything else must be byte-identical to the checkpoint after reset.
+
+## Plugin state (found with WooCommerce 11.4.1)
+
+The core-only inventory is complete for core and `ipsum`. These are the extra kinds of state a plugin added. The first four are handled generically. The last two need a per-plugin profile.
+
+| kind | example | scope | how it is reset | evidence |
+|---|---|---|---|---|
+| Static properties of classes loaded after the checkpoint | WooCommerce Blocks' Interactivity state | R | reset to `getDefaultProperties()` after each request; or preload the classmap so the snapshot sees them | product page 154,541 bytes on every request |
+| Objects held only in function or method statics | `StoreApi::container` | R | walked into the object graph | census residual 0 |
+| Method statics of late-loaded classes | `CallbackUtil::get_hook_callback_signatures` | B (a cache) | not resettable without preload; counted and reported | census, no-preload run |
+| Per-request constants | `DONOTCACHEPAGE`, `DONOTCACHEOBJECT`, `DONOTCACHEDB` | R | allowlist, or recycle on any other | census |
+| Identity baked into registered scripts | REST nonce, `userId`, user locale in `WP_Scripts`; Store API nonce and timestamp | R | rebuilt per logged-in request (core), profile (plugin) | differential, per-user nonce check |
+| Request objects built in `init` | `WC()->session`, `customer`, `cart` | R | profile: unhook the stale objects, null them, call `wc_load_cart()` | cart oracle |
+| Hooks registered at `init` conditional on the user | WC Admin features for `manage_woocommerce` | R | profile: catch-up call | `tools/hook-diff.mjs` |

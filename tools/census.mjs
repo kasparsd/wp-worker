@@ -7,7 +7,7 @@ import { restartWorker, readCensus } from './lib/worker.mjs';
 import { ROOT } from './lib/sh.mjs';
 
 const layers = process.argv[2] ?? 'naked';
-const name = process.argv[3] ?? `census-${layers.replace(/,/g, '+')}`;
+const name = process.argv[3] ?? `census-${layers.replace(/,/g, '+')}${process.env.LAB_DB_SUFFIX === '_woo' ? '-woo' : ''}`;
 await restartWorker({ WP_WORKER_CENSUS: '1', WP_WORKER_LAYERS: layers, LAB_WORKERS_FRONT: '1', LAB_WORKERS_REST: '1' });
 
 const MIX = [
@@ -15,6 +15,7 @@ const MIX = [
   ['front', '/page/2/'], ['front', '/about/'], ['front', '/nope/'], ['front', '/seed-post-3'], ['front', '/'],
   ['rest', '/wp-json/'], ['rest', '/wp-json/wp/v2/posts'], ['rest', '/wp-json/wp/v2/posts/1'], ['rest', '/wp-json/wp/v2/users'], ['rest', '/wp-json/wp/v2/posts'],
 ];
+if (process.env.LAB_DB_SUFFIX === '_woo') MIX.push(['front', '/shop/'], ['front', '/product/lab-product-03/'], ['front', '/product/lab-shirt/'], ['front', '/cart/'], ['front', '/checkout/'], ['front', '/my-account/'], ['front', '/?add-to-cart=46'], ['front', '/shop/'], ['front', '/product-category/music/'], ['rest', '/wp-json/wc/store/v1/products'], ['rest', '/wp-json/wc/store/v1/cart'], ['front', '/cart/']);
 const results = [];
 for (const [pool, p] of MIX) {
   const r = await request('worker', { path: p, headers: { 'User-Agent': 'census/1.0' } });

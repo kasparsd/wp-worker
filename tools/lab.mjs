@@ -35,6 +35,24 @@ const cmds = {
     console.log('init done: 3 identical schemas', VARIANT_DBS.join(', '));
   },
 
+  /** WooCommerce store: *_woo schemas = core seed + WooCommerce active + deterministic store data. Run the stack on it with LAB_DB_SUFFIX=_woo. */
+  async 'init-woo'() {
+    dcInherit(['up', '-d', '--wait', 'db']);
+    const dbs = VARIANT_DBS.map((d) => d + '_woo');
+    const core = fs.readFileSync(path.join(ROOT, 'tmp', 'seed.sql'));
+    const must = (r, what) => { if (r.code) { console.error(r.stdout, r.stderr); throw new Error(what + ' failed'); } return r; };
+    for (const db of dbs) must(mysql(`DROP DATABASE IF EXISTS ${db}; CREATE DATABASE ${db} CHARACTER SET utf8mb4; GRANT ALL ON ${db}.* TO 'wp'@'%'; FLUSH PRIVILEGES;`), 'create ' + db);
+    must(dc(['exec', '-T', 'db', 'mariadb', '-uroot', '-proot', dbs[0]], { input: core }), 'load core seed');
+    const w = (a) => wp(a, { db: dbs[0] });
+    must(w(['plugin', 'activate', 'woocommerce']), 'activate woocommerce');
+    console.log(must(w(['eval-file', '/lab/php/seed-woo.php']), 'seed woo').stdout.trim());
+    must(w(['rewrite', 'flush', '--hard']), 'flush');
+    const dump = must(dc(['exec', '-T', 'db', 'mariadb-dump', '-uroot', '-proot', '--single-transaction', dbs[0]]), 'dump').stdout;
+    fs.writeFileSync(path.join(ROOT, 'tmp', 'seed-woo.sql'), dump);
+    for (const db of dbs.slice(1)) must(dc(['exec', '-T', 'db', 'mariadb', '-uroot', '-proot', db], { input: dump }), 'clone ' + db);
+    console.log('init-woo done:', dbs.join(', '), '| start the stack with LAB_DB_SUFFIX=_woo');
+  },
+
   /** Reset every variant schema to the pristine seed (tmp/seed.sql). */
   async reset() {
     const dump = fs.readFileSync(path.join(ROOT, 'tmp', 'seed.sql'));

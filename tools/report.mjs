@@ -151,7 +151,7 @@ if (cn && ca) {
     p('| variant | req/s | p50 ms | CPU ms/req |', '\n|---|---|---|---|');
     for (const [v] of [['classic'], ['fpm'], ['worker']]) { const r = t3.runs.find((x) => x.variant === v); if (r) p(`| ${v} | ${fmt(r.median.rps)} [${rng(r.range.rps)}] | ${fmt(r.median.p50_ms)} | ${fmt(r.median.cpu_ms_per_req, 2)} [${rng(r.range.cpu_ms_per_req, 2)}] |`); }
     const g = (v) => t3.runs.find((x) => x.variant === v)?.median.cpu_ms_per_req;
-    p(`\nWorker CPU per request is ${fmt((1 - g('worker') / g('classic')) * 100, 0)}% below classic and ${fmt((1 - g('worker') / g('fpm')) * 100, 0)}% below FPM. With 8 threads, classic's CPU per request at concurrency 32 was 54 ms; at 3 threads it is ${fmt(g('classic'), 1)} ms, so the 8-thread figure included thread contention on a 3-CPU quota.\n`);
+    p(`\nWorker CPU per request is ${fmt((1 - g('worker') / g('classic')) * 100, 0)}% below classic and ${fmt((1 - g('worker') / g('fpm')) * 100, 0)}% below FPM. With 8 threads, classic's CPU per request at concurrency 32 was ${fmt(R('bench-main.json')?.runs.find((x) => x.endpoint === 'front' && x.variant === 'classic' && x.concurrency === 32)?.median.cpu_ms_per_req, 1)} ms; at 3 threads it is ${fmt(g('classic'), 1)} ms (range ${rng(t3.runs.find((x) => x.variant === 'classic')?.range.cpu_ms_per_req)}).\n`);
   }
   const uo = R('uopz-overhead.json');
   if (uo) {
@@ -159,6 +159,44 @@ if (cn && ca) {
     p('| path | without ms/req | with ms/req | overhead |', '\n|---|---|---|---|');
     for (const [k, v] of Object.entries(uo.paths)) p(`| \`${k}\` | ${v.median_without} | ${v.median_with} | ${v.overhead_pct}% |`);
     p('\nBlock-to-block variation is several ms, so differences of a few percent in either direction are noise: no measurable overhead.\n');
+  }
+}
+
+// ---- WooCommerce store
+{
+  const runs = [['woo-store.json', 'default seed, no preload'], ['woo-seed11.json', 'seed 11'], ['woo-seed23.json', 'seed 23'], ['woo-preload.json', 'seed 5, classmap preload']].map(([f, label]) => [R(f), label]).filter(([r]) => r);
+  if (runs.length) {
+    p('## WooCommerce store (WooCommerce 11.4.1, 24 simple + 2 variable products, 2 customers, coupon, Cash on Delivery)\n');
+    p('Five shoppers (two guests, two customers, one admin) run a seeded random script against classic and the worker: view pages, add to cart (Store API and legacy `?add-to-cart=`), change quantities, apply and remove a coupon, check out. **Differential:** the same step on both must give the same normalised response. **Oracle:** after every third step, the Store API cart must equal a model kept by the test. **Concurrency:** the same oracle on a worker with 4 threads per pool, shoppers in parallel. **Nonces:** each logged-in user must get a nonce different from every other user, constant within a session, and the Store API timestamp must be current. **Orders:** each customer sees their own orders and nobody else\'s.\n');
+    p('| run | steps | differential | cart oracle | concurrent | nonces | orders | drift retries |', '\n|---|---|---|---|---|---|---|---|');
+    for (const [r, label] of runs) p(`| ${label} | ${r.steps ?? ''} | ${r.differential.compared - r.differential.differing}/${r.differential.compared} identical | ${r.oracle.checks} checks, ${r.oracle.problems.length} problems | ${r.concurrent.steps} steps, ${r.concurrent.problems.length} problems | ${r.nonces?.problems.length ?? 'n/a'} problems | ${r.orders.placed} placed, ${r.orders.problems.length} problems | ${r.driftRetries ?? 'n/a'} |`);
+    p('\nThe worker answers 307 once when an option it copied at boot has changed. The harness follows it, like a browser, and counts it.\n');
+    const hd = R('hook-diff-woo.json');
+    if (hd) p(`**Hook diff** (\`tools/hook-diff.mjs\`): ${hd.rows.length} identity × URL combinations (${hd.identities.join(', ')}). Hooks on classic that the worker lacks: **${hd.missingInWorker.length}**. Hooks on the worker that classic lacks: ${hd.extraInWorker.length} (the worker's own \`wp_die\`/redirect handlers, and one WooCommerce async-action hook).\n`);
+    const cu = (f) => { const c = R(f); if (!c) return null; const u = new Map(); for (const row of c.census) for (const k of row.residual) u.set(k, (u.get(k) ?? 0) + 1); return { n: c.census.length, u }; };
+    const cp = cu('census-woo-preload.json'), cn2 = cu('census-woo-nopreload.json');
+    if (cp && cn2) {
+      p('**State census on store traffic** (shop, product, cart, checkout, my-account, add-to-cart, category, Store API):\n');
+      p('| | residual items after reset |', '\n|---|---|');
+      p(`| classmap preload on | ${[...cp.u.keys()].join(', ')} |`);
+      p(`| preload off | ${[...cn2.u.keys()].join(', ')} |\n`);
+      p('The three `DONOTCACHE*` flags are on the constant allowlist. `REST_REQUEST` is the rest pool defining its own constant. The two `mstatic` rows are caches in late-loaded classes that cannot be reset without preload.\n');
+    }
+    const bw = R('bench-woo.json');
+    if (bw) {
+      p('### Store benchmark (3 threads everywhere, 3-CPU cap, nothing cached)\n');
+      p(`${bw.config.RUNS} runs × ${bw.config.SECS}s, median [min–max].\n`);
+      p('| page | concurrency | variant | req/s | p50 ms | CPU ms/req |', '\n|---|---|---|---|---|---|');
+      for (const r of bw.runs) p(`| ${r.endpoint} | ${r.concurrency} | ${r.variant} | ${fmt(r.median.rps)} [${rng(r.range.rps)}] | ${fmt(r.median.p50_ms)} | ${fmt(r.median.cpu_ms_per_req, 2)} [${rng(r.range.cpu_ms_per_req, 2)}] |`);
+      p('');
+    }
+    const sa = R('bench-woo-storeapi.json');
+    if (sa) {
+      p('Store API `/wc/store/v1/products`, repeated with 5 runs after the profile stopped rebuilding the cart in the rest pool (the 3-run cell above is too coarse to separate these):\n');
+      p('| variant | req/s | CPU ms/req |', '\n|---|---|---|');
+      for (const r of sa.runs) p(`| ${r.variant} | ${fmt(r.median.rps)} [${rng(r.range.rps)}] | ${fmt(r.median.cpu_ms_per_req, 2)} [${rng(r.range.cpu_ms_per_req, 2)}] |`);
+      p('');
+    }
   }
 }
 

@@ -16,7 +16,7 @@ services:
     image: wpw-frankenphp
     cpus: "${LAB_APP_CPUS:-3}"
     command: ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile.classic", "--adapter", "caddyfile"]
-    environment: { <<: *db, WP_DB_NAME: wp_classic, LAB_THREADS: "${LAB_THREADS:-8}" }
+    environment: { <<: *db, LAB_HOOKS: "1", WP_DB_NAME: "wp_classic${LAB_DB_SUFFIX:-}", LAB_THREADS: "${LAB_THREADS:-8}" }
     depends_on: { db: { condition: service_healthy } }
     ports: [ "8081:80" ]
 
@@ -27,13 +27,17 @@ services:
     command: ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile.worker", "--adapter", "caddyfile"]
     environment:
       <<: *db
-      WP_DB_NAME: wp_worker
+      LAB_HOOKS: "1"
+      WP_DB_NAME: "wp_worker${LAB_DB_SUFFIX:-}"
       LAB_THREADS_TOTAL: "${LAB_THREADS_TOTAL:-12}"
       LAB_WORKERS_FRONT: "${LAB_WORKERS_FRONT:-4}"
       LAB_WORKERS_REST: "${LAB_WORKERS_REST:-4}"
       WP_WORKER_MAX_REQUESTS: "${WP_WORKER_MAX_REQUESTS:-0}"
       WP_WORKER_CENSUS: "${WP_WORKER_CENSUS:-0}"
+      WP_WORKER_PRELOAD: "${WP_WORKER_PRELOAD:-}"
       WP_WORKER_MUTATE: "${WP_WORKER_MUTATE:-}"
+      WP_WORKER_CONST_POLICY: "${WP_WORKER_CONST_POLICY:-recycle}"
+      WP_WORKER_CONST_ALLOW: "${WP_WORKER_CONST_ALLOW:-COMMENTS_TEMPLATE,DONOTCACHEPAGE,DONOTCACHEOBJECT,DONOTCACHEDB,FS_CHMOD_DIR,FS_CHMOD_FILE}"
       WP_WORKER_DEBUG: "${WP_WORKER_DEBUG:-0}"
       WP_WORKER_STATS: "${WP_WORKER_STATS:-0}"
       WP_WORKER_PROFILE: "${WP_WORKER_PROFILE:-0}"
@@ -45,7 +49,7 @@ services:
     build: { context: .., dockerfile: docker/Dockerfile, target: fpm }
     image: wpw-fpm
     cpus: "${LAB_APP_CPUS:-3}"
-    environment: { <<: *db, WP_DB_NAME: wp_fpm, LAB_FPM_CHILDREN: "${LAB_THREADS:-8}" }
+    environment: { <<: *db, WP_DB_NAME: "wp_fpm${LAB_DB_SUFFIX:-}", LAB_FPM_CHILDREN: "${LAB_THREADS:-8}" }
     depends_on: { db: { condition: service_healthy } }
 
   nginx:

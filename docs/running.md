@@ -43,6 +43,18 @@ node tools/census.mjs all      # list state left dirty after reset (0 expected)
 node tools/profile.mjs         # sampling profile of the worker
 ```
 
+### The WooCommerce store
+
+```sh
+node tools/lab.mjs init-woo                 # install WooCommerce, seed 24+ products, 2 customers, a coupon, 3 orders (schemas wp_*_woo)
+LAB_DB_SUFFIX=_woo node tools/lab.mjs up    # run the stack against the store schemas
+LAB_DB_SUFFIX=_woo node tools/woo.mjs       # differential, cart oracle, concurrency, per-user nonces, orders
+LAB_DB_SUFFIX=_woo node tools/hook-diff.mjs # hooks classic has and the worker lacks, per identity
+LAB_DB_SUFFIX=_woo WP_WORKER_PRELOAD=classmap node tools/census.mjs all
+```
+
+Unset `LAB_DB_SUFFIX` and recreate the stack to go back to the core-only schemas. `woo.mjs` restores `tmp/seed-woo.sql` before each run.
+
 ```sh
 node tools/mutation.mjs        # disable one reset step at a time; every gate must notice (~12 min)
 node tools/diff.mjs --strict   # compare ids, dates and ver= strings exactly on worker-served steps
@@ -52,4 +64,4 @@ node tools/bench.mjs --threads=3 --conc=32 --endpoints=front --runs=5   # thread
 node tools/uopz-overhead.mjs   # cost of having the light uopz build loaded
 ```
 
-`WP_WORKER_LAYERS` selects which reset layers run. `WP_WORKER_TRIPWIRE=off` disables the boot check. `WP_WORKER_MUTATE=hooks,globals,graph,cstatics,fstatics,identity,cache` disables restore steps (test only).
+`WP_WORKER_PRELOAD=classmap` preloads active plugins' Composer classmaps before the checkpoint. `WP_WORKER_CONST_POLICY` and `WP_WORKER_CONST_ALLOW` set what happens when a request defines a constant. `WP_WORKER_LAYERS` selects which reset layers run. `WP_WORKER_TRIPWIRE=off` disables the boot check. `WP_WORKER_MUTATE=hooks,globals,graph,cstatics,fstatics,identity,cache` disables restore steps (test only).

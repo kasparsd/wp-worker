@@ -9,8 +9,8 @@ Everything here is backed by a file in `results/` (rendered in [results.md](resu
 One file, `worker/worker.php` (+ `worker/tripwire.php`/`tripwire.json`), loaded by FrankenPHP's `worker` directive. WordPress core is untouched (approach 4 was never reached).
 
 ```
-boot once            wp-config → wp-settings (through wp_loaded, as an anonymous GET /) → checkpoint (snapshot)
-per request          restore → prime request surface → guards → wp() → template-loader → shutdown → (recycle?)
+boot once            wp-config → wp-settings (up to, not including, wp_loaded; as an anonymous GET /) → checkpoint (snapshot)
+per request          restore → prime request surface → guards → profile replay → wp_loaded → wp() → template-loader → shutdown → (recycle?)
 ```
 
 It is built as onion layers so each one can be switched off and its necessity measured (`WP_WORKER_LAYERS`):
@@ -62,6 +62,28 @@ Stock `uopz` 7.1.1 does not build on PHP 8.4 (`ZEND_EXIT` removed) and, when loa
 
 Conclusion: no gain over the worker on speed, no need for it on isolation for core. It remains the credible plan B for plugin-heavy sites (strong isolation, lower speedup).
 
+## The plugin layer (added after the WooCommerce test)
+
+Adding WooCommerce 11.4.1 broke the core-only design in five ways. Each fix is generic except the last, and each was found by a test, not by reading the plugin.
+
+| what broke | cause | fix | found by |
+|---|---|---|---|
+| Add-to-cart and checkout did nothing | Plugins process the request in `wp_loaded` callbacks. The worker had fired `wp_loaded` once, at boot | The boot halts just before `wp_loaded`, and it fires on every request, as in classic | the cart oracle |
+| Product page lost its block state from the second request | A class first loaded after the checkpoint keeps its static properties, because the snapshot only knows classes declared at the checkpoint | After each request, reset the statics of every late-declared class to its declared defaults | the differential (154,541 vs 142,232 bytes) |
+| `StoreApi::container` stayed dirty | Objects reachable only through a function or method static were not in the object graph | Walk function-static values into the graph (630 → 1,991 objects with WooCommerce) | the census |
+| A request set `DONOTCACHEPAGE`, `DONOTCACHEDB` and friends | A constant cannot be undefined | Constant policy: an allowlist of harmless flags, and anything else recycles the worker | the census |
+| Every user got the anonymous visitor's nonce and `userId = 0` | Core and WooCommerce Blocks bake the user id, locale and nonces into registered scripts when they are built or registered at `init`, which ran once at boot | Core part: for logged-in requests, build a fresh `WP_Scripts`, diff its baked values against a boot-time one, and patch the differences into the restored object. Plugin part: a profile | the differential, then a per-user nonce check |
+
+**Profiles.** `worker/profiles/<plugin>.php` returns a plugin basename and a list of callables to run on every request, after the generic restore and before `wp_loaded`. It is loaded only while that plugin is active. A profile exists for a plugin that derives request state inside `init`, which the worker runs once. The WooCommerce profile does three things:
+
+1. Rebuilds `WC()->session`, `customer` and `cart` from this request's cookies. It first unhooks the stale objects' callbacks, or their `shutdown` handlers would save the boot visitor's cart over the real one.
+2. Re-bakes the Store API nonce and timestamp that `AssetsController::register_assets()` writes into an inline script at `init`.
+3. For users who can `manage_woocommerce`, runs `Features::load_features()` and the init callbacks it registers. WooCommerce decides at `init`, from the current user, whether to load its admin features on the front end, and the worker had decided as an anonymous visitor. 84 hooks were missing for the admin identity and none for anyone else.
+
+**Finding what a profile needs.** `node tools/hook-diff.mjs` dumps every registered hook at `template_redirect` for each identity and URL, on classic and on the worker, and lists the difference. Core alone has none. The store has 84 for the admin identity before the profile and none after. The differential and the oracle find data baked in at boot, which hooks do not show. Together they are the check for a new plugin, not a rule list.
+
+**Optional preload.** `WP_WORKER_PRELOAD=classmap` declares every class in an active plugin's Composer classmap before the checkpoint, so the snapshot sees their statics. WooCommerce preloaded 1,507 classes and skipped 6. Without it, two function statics in late-loaded classes can't be reset (reported as `late_fstatics_unresettable`), because their initial values are unknowable after the fact. With it, the census has no residual beyond the allowlisted flags.
+
 ## Known limitations (recorded, not hidden)
 
 - Admin, login, cron, XML-RPC, comment posting and previews are **not** served by the worker (classic route). The differential test does not exercise the worker for those 7 steps (`delegatedToClassicRoute`).
@@ -70,4 +92,6 @@ Conclusion: no gain over the worker on speed, no need for it on isolation for co
 - `load_template()` always behaves as `require` in the worker, via the core action `wp_before_load_template`. Template files with top-level side effects therefore run on every request, as they do classically.
 - Core code mirrored in the worker (REST `die()` path, browser-sniff globals) is guarded by the tripwire: a WordPress upgrade makes the worker refuse to serve until a human re-reviews and regenerates `worker/tripwire.json` (`node tools/lab.mjs tripwire`).
 - Class and function statics reset requires the patched `uopz`.
-- Tested only on macOS Docker Desktop (arm64), PHP 8.4 ZTS, MariaDB 11.4, block theme `ipsum`, no plugins.
+- Tested only on macOS Docker Desktop (arm64), PHP 8.4 ZTS, MariaDB 11.4, block theme `ipsum`, and one plugin (WooCommerce 11.4.1, Cash on Delivery, no tax, no payment gateway with a remote call).
+- A plugin that bakes request data at `init` into something other than `WP_Scripts` (a styles registry, an option cached in an object, a rendered string) needs a profile. Nothing detects it except the differential and the oracle.
+- `wp_loaded` now fires per request. Core's own callbacks on it ran once at boot before; the core gates were re-run after the change (see results).

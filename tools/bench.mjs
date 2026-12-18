@@ -15,7 +15,7 @@ const ENDPOINTS = arg('endpoints', 'front,rest').split(',');
 const VARIANTS = arg('variants', 'classic,fpm,worker').split(',');
 const T = arg('threads', '8'); // PHP threads / FPM children / worker threads serving the endpoint, identical everywhere
 const TAG = arg('tag', 'bench');
-const PATHS = { front: '/', rest: '/wp-json/wp/v2/posts' };
+const PATHS = { front: '/', rest: '/wp-json/wp/v2/posts', shop: '/shop/', product: '/product/lab-product-03/', storeapi: '/wp-json/wc/store/v1/products' }; // shop/product/storeapi need the store DB (LAB_DB_SUFFIX=_woo)
 const HOSTS = { classic: 'classic', worker: 'worker', fpm: 'nginx' };
 const CG = ['/sys/fs/cgroup/cpu.stat', '/sys/fs/cgroup/memory.current', '/sys/fs/cgroup/memory.peak'];
 
@@ -56,7 +56,7 @@ const results = { when: new Date().toISOString(), host: { note: 'Docker Desktop 
 for (const ep of ENDPOINTS) {
   for (const v of VARIANTS) {
     // (re)configure variant
-    if (v === 'worker') await restartWorker({ WP_WORKER_LAYERS: 'all', LAB_WORKERS_FRONT: ep === 'front' ? T : '1', LAB_WORKERS_REST: ep === 'rest' ? T : '1', LAB_THREADS_TOTAL: String(Number(T) + 6) });
+    if (v === 'worker') await restartWorker({ WP_WORKER_LAYERS: 'all', LAB_WORKERS_FRONT: ep !== 'rest' && ep !== 'storeapi' ? T : '1', LAB_WORKERS_REST: ep === 'rest' || ep === 'storeapi' ? T : '1', LAB_THREADS_TOTAL: String(Number(T) + 6) });
     else dc(['up', '-d', '--force-recreate', '--no-deps', ...svcsOf(v)], { env: { ...process.env, LAB_THREADS: T } });
     await waitFor(v, { path: PATHS[ep], tries: 90 });
     results.opcache[v] = await probe(v);
