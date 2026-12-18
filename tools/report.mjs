@@ -125,5 +125,36 @@ if (cn && ca) {
   p('## State census\n');
   p(`Request mix of ${cn.requests.length} front + REST requests. **Naked worker (no layers): ${u(cn, 'dirty').size} distinct items dirtied.** All layers: ${u(ca, 'dirty').size} dirtied before reset, **${u(ca, 'residual').size} remaining after reset** (exemptions: \`wpdb\`, \`wp_object_cache\`, \`current_user\`, \`timestart\`, reset by explicit calls).\n`);
 }
+// ---- ASCII charts, injected into README between markers
+function bars(title, unit, rows, width = 34) {
+  const max = Math.max(...rows.map((r) => r[1]));
+  const lw = Math.max(...rows.map((r) => r[0].length));
+  const out = [title, ''];
+  for (const [name, v] of rows) out.push(`  ${name.padEnd(lw)} ${'█'.repeat(Math.max(1, Math.round((v / max) * width)))} ${fmt(v)} ${unit}`);
+  return out.join('\n');
+}
+if (b) {
+  const cell = (ep, c, v, k) => b.runs.find((r) => r.endpoint === ep && r.concurrency === c && r.variant === v)?.median[k];
+  const V = [['classic', 'classic'], ['fpm', 'nginx+fpm'], ['worker', 'worker']];
+  const set = (ep, c, k) => V.map(([v, n]) => [n, cell(ep, c, v, k)]);
+  const blocks = [
+    bars('Front page, p50 latency at concurrency 1 (lower is better)', 'ms', set('front', 1, 'p50_ms')),
+    bars('Front page, CPU per request (lower is better)', 'ms', set('front', 1, 'cpu_ms_per_req')),
+    bars('Front page, throughput at concurrency 32 (higher is better)', 'req/s', set('front', 32, 'rps')),
+    bars('REST read, throughput at concurrency 32 (higher is better)', 'req/s', set('rest', 32, 'rps')),
+  ];
+  if (pf) {
+    const ph = pf.phases_ms_per_req;
+    blocks.push(bars('Where one worker front-page request goes', 'ms', [
+      ['template render', ph.template_render], ['wp() parse+query', ph['wp_main(parse+query)']], ['state restore', ph.restore],
+      ['prime + guards', ph['prime+guard']], ['other', (ph.replay_init ?? 0) + (ph.exception_unwind ?? 0) + (ph.shutdown_flush ?? 0)],
+    ]));
+  }
+  const md = '<!-- charts:start -->\n```text\n' + blocks.join('\n\n') + '\n```\n<!-- charts:end -->';
+  const rp = `${ROOT}/README.md`;
+  let rd = fs.readFileSync(rp, 'utf8');
+  rd = rd.replace(/<!-- charts:start -->[\s\S]*?<!-- charts:end -->/, () => md);
+  fs.writeFileSync(rp, rd);
+}
 fs.writeFileSync(`${ROOT}/docs/results.md`, L.join('\n') + '\n');
 console.log('wrote docs/results.md');

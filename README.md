@@ -6,11 +6,41 @@ Yes, for core with the default block theme. It cuts CPU per uncached request by 
 
 The worker saves the WordPress boot, about 9 ms of a 28–48 ms request, and pays about 2 ms per request to reset state. Rendering and SQL are the other 37 ms, and a worker can't touch those.
 
-| front page, nothing cached | classic FrankenPHP | nginx + PHP-FPM | worker |
-|---|---|---|---|
-| p50 at concurrency 1 | 47.7 ms | 44.8 ms | **39.4 ms** |
-| CPU per request | 45.3 ms | 41.4 ms | **38.4 ms** |
-| requests/s at concurrency 32 | 57.9 | 74.7 | **77.7** |
+<!-- charts:start -->
+```text
+Front page, p50 latency at concurrency 1 (lower is better)
+
+  classic   ██████████████████████████████████ 47.7 ms
+  nginx+fpm ████████████████████████████████ 44.8 ms
+  worker    ████████████████████████████ 39.4 ms
+
+Front page, CPU per request (lower is better)
+
+  classic   ██████████████████████████████████ 45.3 ms
+  nginx+fpm ███████████████████████████████ 41.4 ms
+  worker    █████████████████████████████ 38.4 ms
+
+Front page, throughput at concurrency 32 (higher is better)
+
+  classic   █████████████████████████ 57.9 req/s
+  nginx+fpm █████████████████████████████████ 74.7 req/s
+  worker    ██████████████████████████████████ 77.7 req/s
+
+REST read, throughput at concurrency 32 (higher is better)
+
+  classic   ██████████████████████████████ 115.5 req/s
+  nginx+fpm ██████████████████████████████████ 129.9 req/s
+  worker    ██████████████████████████████████ 128.6 req/s
+
+Where one worker front-page request goes
+
+  template render  ██████████████████████████████████ 37.4 ms
+  wp() parse+query █ 1.6 ms
+  state restore    █ 1 ms
+  prime + guards   █ 0.7 ms
+  other            █ 0.3 ms
+```
+<!-- charts:end -->
 
 Measured in Docker Desktop on macOS, so read these as relative. The worker image also uses a patched `uopz` extension. Both are covered in [the design notes](docs/design.md).
 
