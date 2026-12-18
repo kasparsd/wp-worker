@@ -43,4 +43,13 @@ node tools/census.mjs all      # list state left dirty after reset (0 expected)
 node tools/profile.mjs         # sampling profile of the worker
 ```
 
-`WP_WORKER_LAYERS` selects which reset layers run. `WP_WORKER_TRIPWIRE=off` disables the boot check.
+```sh
+node tools/mutation.mjs        # disable one reset step at a time; every gate must notice (~12 min)
+node tools/diff.mjs --strict   # compare ids, dates and ver= strings exactly on worker-served steps
+node tools/diff.mjs --workers=4        # differential with 4 worker threads per pool
+node tools/isolation.mjs --workers=4 --conc=32 --cn=3000
+node tools/bench.mjs --threads=3 --conc=32 --endpoints=front --runs=5   # thread-count control
+node tools/uopz-overhead.mjs   # cost of having the light uopz build loaded
+```
+
+`WP_WORKER_LAYERS` selects which reset layers run. `WP_WORKER_TRIPWIRE=off` disables the boot check. `WP_WORKER_MUTATE=hooks,globals,graph,cstatics,fstatics,identity,cache` disables restore steps (test only).

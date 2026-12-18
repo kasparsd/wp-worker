@@ -10,15 +10,17 @@
   "normalisationHits": {
     "ver= cache buster": 7190,
     "comment id link": 720,
-    "json date fields": 856,
     "oembed data-secret (random)": 20,
     "oembed secret= (random)": 10,
     "loose: any 10-hex token": 710,
     "nonce (attr/value)": 230,
     "unfiltered_html hidden nonce": 30,
     "time datetime attr of rows created during the run": 34,
+    "json date fields of rows created during the run": 176,
     "session token / auth check": 30,
     "admin time-of-day inputs": 10,
+    "quick-edit minute input (wall clock)": 20,
+    "\"Last Modified ... at hh:mm\" cell (wall clock)": 32,
     "hh/mn/ss divs of rows created during the run": 600,
     "generated password hint (data-pw)": 10
   },

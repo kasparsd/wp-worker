@@ -63,7 +63,8 @@ export const RULES = [
   ['ver= cache buster', /([?&;](?:ver|v)=)[^&"'\s<>)]+/g, '$1X'],
   ['nonce (attr/value)', /(nonce[^0-9a-f\n]{0,40})[0-9a-f]{10}\b/gi, '$1NONCE'],
   ['_wpnonce=', /(_wpnonce=)[0-9a-f]{10}/g, '$1NONCE'],
-  ['json date fields', /("(?:date|date_gmt|modified|modified_gmt)":")\d{4}-\d\d-\d\dT[\d:]+/g, '$1TS'],
+  // only dates in the current year: rows created during the run get wall-clock dates; seeded content (2024) is compared exactly
+  ['json date fields of rows created during the run', new RegExp('("(?:date|date_gmt|modified|modified_gmt)":")' + new Date().getUTCFullYear() + '-\\d\\d-\\d\\dT[\\d:]+', 'g'), '$1TS'],
   ['json id of created rows', /("id":)\d+(,"post":4,"parent")/g, '$1ID$2'],
   ['comment id link', /(comment-)\d+/g, '$1N'],
   ['rest nonce in settings blob', /("nonce":")[0-9a-f]{10}/g, '$1NONCE'],
@@ -76,7 +77,7 @@ export const RULES = [
   ['SiteHealth json nonces', /("site_status(?:_result)?\\?":\\?")[0-9a-f]{10}/g, '$1NONCE'],
   ['_inline_edit nonce', /(id=\\?"_inline_edit\\?"[^>]{0,60}?value=\\?")[0-9a-f]{10}/g, '$1NONCE'],
   ['generated password hint (data-pw)', /(data-pw=\\?")[^"]+/g, '$1PW'],
-  ['time datetime attr of rows created during the run', /(<time datetime=\\?")2026-[\d\-T:+]+/g, '$1TS'],
+  ['time datetime attr of rows created during the run', new RegExp('(<time datetime=\\\\?")' + new Date().getUTCFullYear() + '-[\\d\\-T:+]+', 'g'), '$1TS'],
   ['quick-edit minute input (wall clock)', /(name=\\?"(?:mn|ss|hh)\\?" value=\\?")\d+/g, '$1T'],
   ['"Last Modified ... at hh:mm" cell (wall clock)', /(Last Modified<br \/>[^<]*? at )\d{1,2}:\d{2}( [ap]m)/g, '$1T$2'],
   ['hh/mn/ss divs of rows created during the run', /(<div class=\\?"(?:hh|mn|ss)\\?">)\d+/g, '$1T'],
@@ -85,10 +86,13 @@ export const RULES = [
 
 /** Delegated (classic-route) steps are not what is under test; they get an extra-loose pass: any bare 10-hex token. */
 export const LOOSE = ['loose: any 10-hex token', /\b[0-9a-f]{10}\b/g, 'HEX10'];
-export function normalize(buf, hits, loose = false) {
+/** Rules that could hide stale or cross-user data (ids, dates, tokens). --strict drops them for worker-served steps. */
+export const BROAD = new Set(['comment id link', 'json date fields', 'json id of created rows', 'ver= cache buster']);
+export function normalize(buf, hits, loose = false, strict = false) {
   let s = buf.toString('utf8');
   if (loose) s = s.replace(LOOSE[1], () => { hits[LOOSE[0]] = (hits[LOOSE[0]] ?? 0) + 1; return LOOSE[2]; });
   for (const [name, re, rep] of RULES) {
+    if (strict && !loose && BROAD.has(name)) continue;
     s = s.replace(re, (...a) => { hits[name] = (hits[name] ?? 0) + 1; return rep.replace(/\$(\d)/g, (_, i) => a[Number(i)] ?? ''); });
   }
   return s;

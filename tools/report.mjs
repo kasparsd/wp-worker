@@ -125,6 +125,43 @@ if (cn && ca) {
   p('## State census\n');
   p(`Request mix of ${cn.requests.length} front + REST requests. **Naked worker (no layers): ${u(cn, 'dirty').size} distinct items dirtied.** All layers: ${u(ca, 'dirty').size} dirtied before reset, **${u(ca, 'residual').size} remaining after reset** (exemptions: \`wpdb\`, \`wp_object_cache\`, \`current_user\`, \`timestart\`, reset by explicit calls).\n`);
 }
+// ---- Review follow-ups
+{
+  p('## Follow-ups from the independent review\n');
+  const mu = R('mutation-tests.json');
+  if (mu) {
+    p('### Mutation test: disable one reset step, the gates must fail\n');
+    p(`Each row runs the isolation test (n=${mu.n}) and the differential test (2 rounds) with one \`State::restore\` step switched off (\`WP_WORKER_MUTATE\`). Control passes: **${mu.controlPasses}**. Undetected mutations: **${mu.undetected.length ? mu.undetected.join(', ') : 'none'}**.\n`);
+    p('| step disabled | isolation | differential diffs | detected |', '\n|---|---|---|---|');
+    for (const r of mu.rows) p(`| ${r.mutation} | ${r.isolationExit === 0 ? 'pass' : 'FAIL'} | ${r.differentialDiffering}/${r.differentialTotal} | ${r.detected} |`);
+    p('\nThe `cache` row is caught only by the isolation test, not by the differential test, so the two gates are not redundant.\n');
+  }
+  const g1s = R('gate1-differential-strict.json'), g1t = R('gate1-differential-4threads.json'), g2t = R('gate2-isolation-4threads.json'), fp = R('diff-fpm-all.json');
+  p('### More gate runs\n');
+  p('| run | result |', '\n|---|---|');
+  if (g1s) p(`| differential, strict normalisation (comment ids, ver= strings and created-row ids compared exactly on worker-served steps) | ${g1s.identical}/${g1s.total} identical, ${g1s.workerServedDiffs} differing worker-served |`);
+  if (g1t) p(`| differential, 4 worker threads per pool | ${g1t.identical}/${g1t.total} identical, ${g1t.workerServedDiffs} differing worker-served |`);
+  if (g2t) p(`| isolation, 4 worker threads per pool, concurrency 32 | ${g2t.sequential} sequential + ${g2t.concurrent} concurrent, failures **${g2t.failures}** |`);
+  if (fp) p(`| differential, classic vs **nginx+FPM** | ${fp.identical}/${fp.total} identical; every front-page response differs by a constant 45 bytes (an extra \`dns-prefetch\` link), cause not investigated |`);
+  p('');
+  const t3 = R('bench-threads3.json');
+  if (t3) {
+    p('### Thread-count control (3 threads everywhere, matching the 3-CPU cap)\n');
+    p(`Front page, concurrency 32, ${t3.config.RUNS} runs × ${t3.config.SECS}s, median [min–max].\n`);
+    p('| variant | req/s | p50 ms | CPU ms/req |', '\n|---|---|---|---|');
+    for (const [v] of [['classic'], ['fpm'], ['worker']]) { const r = t3.runs.find((x) => x.variant === v); if (r) p(`| ${v} | ${fmt(r.median.rps)} [${rng(r.range.rps)}] | ${fmt(r.median.p50_ms)} | ${fmt(r.median.cpu_ms_per_req, 2)} [${rng(r.range.cpu_ms_per_req, 2)}] |`); }
+    const g = (v) => t3.runs.find((x) => x.variant === v)?.median.cpu_ms_per_req;
+    p(`\nWorker CPU per request is ${fmt((1 - g('worker') / g('classic')) * 100, 0)}% below classic and ${fmt((1 - g('worker') / g('fpm')) * 100, 0)}% below FPM. With 8 threads, classic's CPU per request at concurrency 32 was 54 ms; at 3 threads it is ${fmt(g('classic'), 1)} ms, so the 8-thread figure included thread contention on a 3-CPU quota.\n`);
+  }
+  const uo = R('uopz-overhead.json');
+  if (uo) {
+    p('### Cost of having the light uopz build loaded (classic route, alternating blocks)\n');
+    p('| path | without ms/req | with ms/req | overhead |', '\n|---|---|---|---|');
+    for (const [k, v] of Object.entries(uo.paths)) p(`| \`${k}\` | ${v.median_without} | ${v.median_with} | ${v.overhead_pct}% |`);
+    p('\nBlock-to-block variation is several ms, so differences of a few percent in either direction are noise: no measurable overhead.\n');
+  }
+}
+
 // ---- ASCII charts, injected into README between markers
 function bars(title, unit, rows, width = 34) {
   const max = Math.max(...rows.map((r) => r[1]));

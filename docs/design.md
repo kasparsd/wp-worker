@@ -48,7 +48,7 @@ Spec order was: 1 single-file injection → 2 snapshot/restore → 3 runtime sup
 
 ### `uopz` is a custom build
 
-Stock `uopz` 7.1.1 does not build on PHP 8.4 (`ZEND_EXIT` removed) and, when loaded, **doubled** PHP execution time in our image (classic mode: 82.6 ms vs 49.7 ms per front-page request; it installs VM opcode handlers and an `execute_internal` hook and weakens OPcache's optimiser on every request). `docker/uopz-build.sh` builds a "light" variant: no handlers, no executor hook, no RINIT optimiser changes, and one added function. Measured overhead of the light build: 49.4 vs 48.2 ms (+1%). Anyone reproducing this must understand it is **a patched extension**, not stock `uopz`. This is the single biggest non-core dependency and is called out in the verdict.
+Stock `uopz` 7.1.1 does not build on PHP 8.4 (`ZEND_EXIT` removed) and, when loaded, **doubled** PHP execution time in our image (observed during development in classic mode: 82.6 ms vs 49.7 ms per front-page request; these two figures were not saved to a results file; it installs VM opcode handlers and an `execute_internal` hook and weakens OPcache's optimiser on every request). `docker/uopz-build.sh` builds a "light" variant: no handlers, no executor hook, no RINIT optimiser changes, and one added function. Measured overhead of the light build: none measurable (−3.9% and +1.2% on two pages, within noise; `results/uopz-overhead.json`). Anyone reproducing this must understand it is **a patched extension**, not stock `uopz`. This is the single biggest non-core dependency and is called out in the verdict.
 
 ### Rejected: fork-per-request (measured)
 

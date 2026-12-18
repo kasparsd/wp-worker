@@ -1,0 +1,48 @@
+{
+  "when": "2026-12-18T11:17:45.102Z",
+  "note": "classic FrankenPHP route, 3 CPUs each; \"uopz\" container = worker image (light uopz loaded) run with the classic Caddyfile",
+  "paths": {
+    "/": {
+      "without_ms_per_req": [
+        44.62,
+        45.76,
+        48.46,
+        55.51,
+        50.89,
+        46.27
+      ],
+      "with_ms_per_req": [
+        44.85,
+        44.67,
+        45.54,
+        48.97,
+        46.35,
+        45.51
+      ],
+      "median_without": 47.36,
+      "median_with": 45.53,
+      "overhead_pct": -3.9
+    },
+    "/seed-post-3/": {
+      "without_ms_per_req": [
+        39.18,
+        40.6,
+        43.72,
+        42.3,
+        39.98,
+        40.41
+      ],
+      "with_ms_per_req": [
+        38.58,
+        40.48,
+        43.31,
+        41.62,
+        41.34,
+        40.64
+      ],
+      "median_without": 40.5,
+      "median_with": 40.99,
+      "overhead_pct": 1.2
+    }
+  }
+}

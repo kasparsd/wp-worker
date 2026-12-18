@@ -24,6 +24,11 @@ final class EndRequest extends \Error {}
 final class Cfg {
 	public static string $pool = 'front';
 	public static array $layers = [];
+	/** TEST ONLY (WP_WORKER_MUTATE=hooks,globals,graph,cstatics,fstatics,identity,cache): disable one restore step, so the gates can be shown to fail. */
+	public static array $mutate = [];
+	public static function mutated( string $step ): bool {
+		return isset( self::$mutate[ $step ] );
+	}
 	public static int $maxRequests = 0;
 	public static int $memLimitBytes = 0;
 	public static bool $census = false;
@@ -52,6 +57,7 @@ final class Cfg {
 		$l = self::env( 'WP_WORKER_LAYERS', 'all' );
 		$set = 'all' === $l ? [ 'l2', 'l3', 'l4', 'l5' ] : ( 'naked' === $l ? [] : array_map( 'trim', explode( ',', $l ) ) );
 		self::$layers = array_fill_keys( $set, true );
+		self::$mutate = array_fill_keys( array_filter( explode( ',', self::env( 'WP_WORKER_MUTATE', '' ) ) ), true );
 	}
 }
 
@@ -173,11 +179,13 @@ final class Props {
 				try {
 					self::writer( $scope )( $o, $name, $v );
 				} catch ( \Error ) { // readonly / typed-uninitialised: leave
+					++State::$restoreSkipped;
 				}
 			} else {
 				try {
 					self::writer( $o::class )( $o, $k, $v );
 				} catch ( \Error ) {
+					++State::$restoreSkipped;
 				}
 			}
 		}
@@ -186,6 +194,7 @@ final class Props {
 				try {
 					unset( $o->$k );
 				} catch ( \Error ) {
+					++State::$restoreSkipped;
 				}
 			}
 		}
@@ -207,6 +216,10 @@ final class State {
 	/** @var list<array{0:string|array,1:array}> function/method static variables at the checkpoint */
 	private static array $fstatics = [];
 	public static bool $haveUopz = false;
+	/** Restore writes that threw. Expected 0; exposed in /__wpw/stats so a silent failure is visible. */
+	public static int $errors = 0;
+	/** Property writes skipped because the property is readonly/uninitialised (benign, but counted). */
+	public static int $restoreSkipped = 0;
 	public static int $graphObjects = 0;
 	private const SKIP = [ 'GLOBALS', '_GET', '_POST', '_COOKIE', '_FILES', '_SERVER', '_REQUEST', '_ENV', '_SESSION', 'argv', 'argc', 'wp_filter' ];
 	/** Rebuilt/reset by explicit code in restore(); never snapshotted as plain state. */
@@ -332,20 +345,22 @@ final class State {
 	/** Put everything back to the checkpoint. Runs at the START of every request. */
 	public static function restore(): void {
 		// 1. hooks: fresh clones (callback arrays are values; callback objects are restored via the graph)
-		$hooks = [];
-		foreach ( self::$hooks as $name => $h ) {
-			$hooks[ $name ] = clone $h;
+		if ( ! Cfg::mutated( 'hooks' ) ) {
+			$hooks = [];
+			foreach ( self::$hooks as $name => $h ) {
+				$hooks[ $name ] = clone $h;
+			}
+			$GLOBALS['wp_filter'] = $hooks;
 		}
-		$GLOBALS['wp_filter'] = $hooks;
 
 		// 2. globals: drop anything created during the request, restore the rest
-		foreach ( array_keys( $GLOBALS ) as $k ) {
+		foreach ( Cfg::mutated( 'globals' ) ? [] : array_keys( $GLOBALS ) as $k ) {
 			if ( self::managed( $k ) || array_key_exists( $k, self::$globals ) || isset( self::$objects[ $k ] ) ) {
 				continue;
 			}
 			unset( $GLOBALS[ $k ] );
 		}
-		foreach ( self::$globals as $k => $v ) {
+		foreach ( Cfg::mutated( 'globals' ) ? [] : self::$globals as $k => $v ) {
 			$GLOBALS[ $k ] = $v;
 		}
 		foreach ( self::$objects as $k => $o ) {
@@ -353,18 +368,19 @@ final class State {
 		}
 
 		// 3. every object reachable from globals/statics/hooks: properties back in place (identity preserved)
-		foreach ( self::$graph as [ $o, $props ] ) {
+		foreach ( Cfg::mutated( 'graph' ) ? [] : self::$graph as [ $o, $props ] ) {
 			Props::restore( $o, $props );
 		}
 
 		// 4. class statics, function/method statics (counters, memo caches)
-		foreach ( self::$statics as [ $c, $n, $v ] ) {
+		foreach ( Cfg::mutated( 'cstatics' ) ? [] : self::$statics as [ $c, $n, $v ] ) {
 			try {
 				( new \ReflectionProperty( $c, $n ) )->setValue( $v );
 			} catch ( \Throwable ) {
+				++self::$errors;
 			}
 		}
-		foreach ( self::$fstatics as [ $f, $sv ] ) {
+		foreach ( Cfg::mutated( 'fstatics' ) ? [] : self::$fstatics as [ $f, $sv ] ) {
 			if ( is_array( $f ) ) {
 				\uopz_set_static( $f[0], $f[1], $sv );
 			} else {
@@ -373,7 +389,9 @@ final class State {
 		}
 
 		// 5. caches, identity, db
-		\wp_cache_flush_runtime();
+		if ( ! Cfg::mutated( 'cache' ) ) {
+			\wp_cache_flush_runtime();
+		}
 		global $wpdb, $wp_object_cache;
 		foreach ( [ 'cache_hits', 'cache_misses' ] as $p ) {
 			if ( property_exists( $wp_object_cache, $p ) ) {
@@ -388,7 +406,9 @@ final class State {
 		if ( ! empty( $wpdb->queries ) ) {
 			$wpdb->queries = [];
 		}
-		$GLOBALS['current_user'] = null; // re-determined from THIS request's cookies by WP::init()
+		if ( ! Cfg::mutated( 'identity' ) ) {
+			$GLOBALS['current_user'] = null; // re-determined from THIS request's cookies by WP::init()
+		}
 		\timer_start();
 	}
 
@@ -812,7 +832,7 @@ final class Runtime {
 		$dep = static fn( $o ) => $o ? [ 'registered' => count( $o->registered ), 'queue' => count( $o->queue ), 'done' => count( $o->done ), 'to_do' => count( $o->to_do ) ] : null;
 		header( 'Content-Type: application/json' );
 		echo json_encode( [
-			'bootId' => self::$bootId, 'pid' => getmypid(), 'pool' => Cfg::$pool, 'n' => self::$n, 'mem' => memory_get_usage(), 'mem_real' => memory_get_usage( true ), 'peak' => memory_get_peak_usage(), 'rss_kb' => $rss,
+			'restore_errors' => State::$errors, 'restore_skipped' => State::$restoreSkipped, 'bootId' => self::$bootId, 'pid' => getmypid(), 'pool' => Cfg::$pool, 'n' => self::$n, 'mem' => memory_get_usage(), 'mem_real' => memory_get_usage( true ), 'peak' => memory_get_peak_usage(), 'rss_kb' => $rss,
 			'hooks' => count( $GLOBALS['wp_filter'] ), 'callbacks' => $cbs, 'actions_total' => array_sum( $GLOBALS['wp_actions'] ), 'filters_total' => array_sum( $GLOBALS['wp_filters'] ?? [] ),
 			'globals' => count( $GLOBALS ), 'included_files' => count( get_included_files() ), 'scripts' => $dep( $GLOBALS['wp_scripts'] ?? null ), 'styles' => $dep( $GLOBALS['wp_styles'] ?? null ),
 			'timing_ms_per_req' => array_map( static fn( $ns ) => round( $ns / 1e6 / max( 1, self::$n - 1 ), 3 ), self::$timing ), 'did_init' => did_action( 'init' ), 'did_wp_loaded' => did_action( 'wp_loaded' ), 'graph' => State::$graphObjects, 'drift' => self::$watchDrift,

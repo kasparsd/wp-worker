@@ -1,0 +1,11 @@
+{
+  "when": "2026-12-18T11:16:40.740Z",
+  "layers": "all",
+  "workersPerPool": "4",
+  "seed": 3,
+  "sequential": 600,
+  "afterDie": 40,
+  "concurrent": 3000,
+  "failures": 0,
+  "failureSamples": []
+}

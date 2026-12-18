@@ -19,7 +19,7 @@ The ceiling for any boot-once design is the boot share. Template rendering (bloc
 - 5 rounds (round 0 in fixed order, later rounds shuffled, seed 7), layers=`all`: **455/455 responses identical** after normalisation (status, body, header allow-list).
 - Served by the worker itself: 420; differing: **0**.
 - Delegated to the classic route inside the worker variant (**not exercised by the worker**): `post comment form (classic route in worker)`, `wp-login.php (classic route)`, `wp-login.php?action=lostpassword`, `wp-login.php redirect anon wp-admin`, `as admin /wp-admin/ (classic route)`, `as admin /wp-admin/edit.php (classic route)`, `as sub1 /wp-admin/profile.php (classic route)`.
-- Normalisation rules applied (hit counts): `{"ver= cache buster":7190,"comment id link":720,"json date fields":856,"oembed data-secret (random)":20,"oembed secret= (random)":10,"loose: any 10-hex token":710,"nonce (attr/value)":230,"unfiltered_html hidden nonce":30,"time datetime attr of rows created during the run":34,"session token / auth check":30,"admin time-of-day inputs":10,"hh/mn/ss divs of rows created during the run":600,"generated password hint (data-pw)":10}`. Rules are narrow (nonces, cache-busters, timestamps of rows the test creates, random tokens); `loose: any 10-hex token` is applied **only** to delegated steps.
+- Normalisation rules applied (hit counts): `{"ver= cache buster":7190,"comment id link":720,"oembed data-secret (random)":20,"oembed secret= (random)":10,"loose: any 10-hex token":710,"nonce (attr/value)":230,"unfiltered_html hidden nonce":30,"time datetime attr of rows created during the run":34,"json date fields of rows created during the run":176,"session token / auth check":30,"admin time-of-day inputs":10,"quick-edit minute input (wall clock)":20,"\"Last Modified ... at hh:mm\" cell (wall clock)":32,"hh/mn/ss divs of rows created during the run":600,"generated password hint (data-pw)":10}`. Rules are narrow (nonces, cache-busters, timestamps of rows the test creates, random tokens); `loose: any 10-hex token` is applied **only** to delegated steps.
 
 ## Gate 2: isolation
 
@@ -183,4 +183,53 @@ Not comparable to the HTTP benchmark cell for cell (no HTTP layer, one process a
 ## State census
 
 Request mix of 16 front + REST requests. **Naked worker (no layers): 160 distinct items dirtied.** All layers: 209 dirtied before reset, **0 remaining after reset** (exemptions: `wpdb`, `wp_object_cache`, `current_user`, `timestart`, reset by explicit calls).
+
+## Follow-ups from the independent review
+
+### Mutation test: disable one reset step, the gates must fail
+
+Each row runs the isolation test (n=300) and the differential test (2 rounds) with one `State::restore` step switched off (`WP_WORKER_MUTATE`). Control passes: **true**. Undetected mutations: **none**.
+
+| step disabled | isolation | differential diffs | detected |
+|---|---|---|---|
+| (control: nothing disabled) | pass | 0/182 | false |
+| hooks | FAIL | 81/182 | true |
+| globals | FAIL | 127/182 | true |
+| graph | FAIL | 81/182 | true |
+| cstatics | FAIL | 81/182 | true |
+| fstatics | FAIL | 81/182 | true |
+| identity | FAIL | 67/182 | true |
+| cache | FAIL | 0/182 | true |
+
+The `cache` row is caught only by the isolation test, not by the differential test, so the two gates are not redundant.
+
+### More gate runs
+
+| run | result |
+|---|---|
+| differential, strict normalisation (comment ids, ver= strings and created-row ids compared exactly on worker-served steps) | 273/273 identical, 0 differing worker-served |
+| differential, 4 worker threads per pool | 273/273 identical, 0 differing worker-served |
+| isolation, 4 worker threads per pool, concurrency 32 | 600 sequential + 3000 concurrent, failures **0** |
+| differential, classic vs **nginx+FPM** | 98/182 identical; every front-page response differs by a constant 45 bytes (an extra `dns-prefetch` link), cause not investigated |
+
+### Thread-count control (3 threads everywhere, matching the 3-CPU cap)
+
+Front page, concurrency 32, 5 runs × 15s, median [min–max].
+
+| variant | req/s | p50 ms | CPU ms/req |
+|---|---|---|---|
+| classic | 64.6 [63.1–66.1] | 510.1 | 44.29 [43.39–45.36] |
+| fpm | 70.8 [70–72.3] | 466.3 | 41.31 [40.73–41.8] |
+| worker | 73.7 [70.4–75.4] | 444.5 | 39.56 [38.73–41.3] |
+
+Worker CPU per request is 11% below classic and 4% below FPM. With 8 threads, classic's CPU per request at concurrency 32 was 54 ms; at 3 threads it is 44.3 ms, so the 8-thread figure included thread contention on a 3-CPU quota.
+
+### Cost of having the light uopz build loaded (classic route, alternating blocks)
+
+| path | without ms/req | with ms/req | overhead |
+|---|---|---|---|
+| `/` | 47.36 | 45.53 | -3.9% |
+| `/seed-post-3/` | 40.5 | 40.99 | 1.2% |
+
+Block-to-block variation is several ms, so differences of a few percent in either direction are noise: no measurable overhead.
 

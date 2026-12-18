@@ -1,0 +1,2116 @@
+{
+  "vs": "fpm",
+  "layers": "all",
+  "rounds": 2,
+  "seed": 5,
+  "total": 182,
+  "identical": 98,
+  "diffs": [
+    {
+      "round": 0,
+      "id": "front /",
+      "delegated": false,
+      "prev": [],
+      "classic": {
+        "status": 200,
+        "len": 112980
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113025
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "front /"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 115247
+      },
+      "fpm": {
+        "status": 200,
+        "len": 115292
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /seed-post-17/",
+      "delegated": false,
+      "prev": [
+        "front /",
+        "front /seed-post-3/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 105435
+      },
+      "fpm": {
+        "status": 200,
+        "len": 105480
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>Seed Post 17 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>Seed Post 17 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "front /",
+        "front /seed-post-3/",
+        "front /seed-post-17/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 81533
+      },
+      "fpm": {
+        "status": 200,
+        "len": 81578
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /?s=zzzz-no-results",
+      "delegated": false,
+      "prev": [
+        "front /",
+        "front /seed-post-3/",
+        "front /seed-post-17/",
+        "front /?s=needle-7"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 74261
+      },
+      "fpm": {
+        "status": 200,
+        "len": 74306
+      },
+      "headersEqual": true,
+      "firstDiffAt": 311,
+      "classicCtx": "sults for &#8220;zzzz-no-results&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "sults for &#8220;zzzz-no-results&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /category/alpha/",
+      "delegated": false,
+      "prev": [
+        "front /",
+        "front /seed-post-3/",
+        "front /seed-post-17/",
+        "front /?s=needle-7",
+        "front /?s=zzzz-no-results"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 96764
+      },
+      "fpm": {
+        "status": 200,
+        "len": 96809
+      },
+      "headersEqual": true,
+      "firstDiffAt": 251,
+      "classicCtx": "ax-image-preview:large' />\n<title>Alpha &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ax-image-preview:large' />\n<title>Alpha &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /category/beta/",
+      "delegated": false,
+      "prev": [
+        "front /",
+        "front /seed-post-3/",
+        "front /seed-post-17/",
+        "front /?s=needle-7",
+        "front /?s=zzzz-no-results",
+        "front /category/alpha/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 96748
+      },
+      "fpm": {
+        "status": 200,
+        "len": 96793
+      },
+      "headersEqual": true,
+      "firstDiffAt": 250,
+      "classicCtx": "max-image-preview:large' />\n<title>Beta &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "max-image-preview:large' />\n<title>Beta &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /tag/red/",
+      "delegated": false,
+      "prev": [
+        "front /seed-post-3/",
+        "front /seed-post-17/",
+        "front /?s=needle-7",
+        "front /?s=zzzz-no-results",
+        "front /category/alpha/",
+        "front /category/beta/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 96718
+      },
+      "fpm": {
+        "status": 200,
+        "len": 96763
+      },
+      "headersEqual": true,
+      "firstDiffAt": 249,
+      "classicCtx": "'max-image-preview:large' />\n<title>red &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "'max-image-preview:large' />\n<title>red &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /author/author1/",
+      "delegated": false,
+      "prev": [
+        "front /seed-post-17/",
+        "front /?s=needle-7",
+        "front /?s=zzzz-no-results",
+        "front /category/alpha/",
+        "front /category/beta/",
+        "front /tag/red/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 98652
+      },
+      "fpm": {
+        "status": 200,
+        "len": 98697
+      },
+      "headersEqual": true,
+      "firstDiffAt": 256,
+      "classicCtx": "age-preview:large' />\n<title>Author One &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "age-preview:large' />\n<title>Author One &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /2024/01/",
+      "delegated": false,
+      "prev": [
+        "front /?s=needle-7",
+        "front /?s=zzzz-no-results",
+        "front /category/alpha/",
+        "front /category/beta/",
+        "front /tag/red/",
+        "front /author/author1/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 98367
+      },
+      "fpm": {
+        "status": 200,
+        "len": 98412
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>January 2024 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>January 2024 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /2024/02/",
+      "delegated": false,
+      "prev": [
+        "front /?s=zzzz-no-results",
+        "front /category/alpha/",
+        "front /category/beta/",
+        "front /tag/red/",
+        "front /author/author1/",
+        "front /2024/01/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /page/2/",
+      "delegated": false,
+      "prev": [
+        "front /category/alpha/",
+        "front /category/beta/",
+        "front /tag/red/",
+        "front /author/author1/",
+        "front /2024/01/",
+        "front /2024/02/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 113153
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113198
+      },
+      "headersEqual": true,
+      "firstDiffAt": 269,
+      "classicCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 2 &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 2 &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /page/3/",
+      "delegated": false,
+      "prev": [
+        "front /category/beta/",
+        "front /tag/red/",
+        "front /author/author1/",
+        "front /2024/01/",
+        "front /2024/02/",
+        "front /page/2/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112855
+      },
+      "fpm": {
+        "status": 200,
+        "len": 112900
+      },
+      "headersEqual": true,
+      "firstDiffAt": 269,
+      "classicCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 3 &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 3 &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /about/",
+      "delegated": false,
+      "prev": [
+        "front /tag/red/",
+        "front /author/author1/",
+        "front /2024/01/",
+        "front /2024/02/",
+        "front /page/2/",
+        "front /page/3/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 76308
+      },
+      "fpm": {
+        "status": 200,
+        "len": 76353
+      },
+      "headersEqual": true,
+      "firstDiffAt": 251,
+      "classicCtx": "ax-image-preview:large' />\n<title>About &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ax-image-preview:large' />\n<title>About &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /contact/",
+      "delegated": false,
+      "prev": [
+        "front /author/author1/",
+        "front /2024/01/",
+        "front /2024/02/",
+        "front /page/2/",
+        "front /page/3/",
+        "front /about/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 76320
+      },
+      "fpm": {
+        "status": 200,
+        "len": 76365
+      },
+      "headersEqual": true,
+      "firstDiffAt": 253,
+      "classicCtx": "-image-preview:large' />\n<title>Contact &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "-image-preview:large' />\n<title>Contact &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /nope/",
+      "delegated": false,
+      "prev": [
+        "front /2024/01/",
+        "front /2024/02/",
+        "front /page/2/",
+        "front /page/3/",
+        "front /about/",
+        "front /contact/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /?p=3",
+      "delegated": false,
+      "prev": [
+        "front /2024/02/",
+        "front /page/2/",
+        "front /page/3/",
+        "front /about/",
+        "front /contact/",
+        "front /nope/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /?page_id=0",
+      "delegated": false,
+      "prev": [
+        "front /page/2/",
+        "front /page/3/",
+        "front /about/",
+        "front /contact/",
+        "front /nope/",
+        "front /?p=3"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112990
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113035
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /private-note/",
+      "delegated": false,
+      "prev": [
+        "front /feed/",
+        "front /comments/feed/",
+        "front /?feed=bogus",
+        "front /robots.txt",
+        "front /wp-sitemap.xml",
+        "front /wp-sitemap-posts-post-1.xml"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "front /comments/feed/",
+        "front /?feed=bogus",
+        "front /robots.txt",
+        "front /wp-sitemap.xml",
+        "front /wp-sitemap-posts-post-1.xml",
+        "front /private-note/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /?author=2",
+      "delegated": false,
+      "prev": [
+        "front /?feed=bogus",
+        "front /robots.txt",
+        "front /wp-sitemap.xml",
+        "front /wp-sitemap-posts-post-1.xml",
+        "front /private-note/",
+        "front /secret-draft/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 75756
+      },
+      "fpm": {
+        "status": 200,
+        "len": 75801
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>Subscriber 1 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>Subscriber 1 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /category/alpha/page/2/",
+      "delegated": false,
+      "prev": [
+        "front /wp-sitemap-posts-post-1.xml",
+        "front /private-note/",
+        "front /secret-draft/",
+        "front /?author=2",
+        "front /seed-post-3",
+        "front /?cat=1"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "front /?s=",
+      "delegated": false,
+      "prev": [
+        "front /secret-draft/",
+        "front /?author=2",
+        "front /seed-post-3",
+        "front /?cat=1",
+        "front /category/alpha/page/2/",
+        "front /?m=202401"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 97022
+      },
+      "fpm": {
+        "status": 200,
+        "len": 97067
+      },
+      "headersEqual": true,
+      "firstDiffAt": 296,
+      "classicCtx": "title>Search Results for &#8220;&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "title>Search Results for &#8220;&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "post /",
+      "delegated": false,
+      "prev": [
+        "rest /wp-json/wp/v2/comments?post=1",
+        "rest /wp-json/wp/v2/settings",
+        "rest /wp-json/wp/v2/users/me",
+        "rest /wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwp.test%2Fseed-post-3%2F",
+        "head /",
+        "head post"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112980
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113025
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as admin /",
+      "delegated": false,
+      "prev": [
+        "post rest comment (anon)",
+        "post rest invalid json",
+        "post comment form (classic route in worker)",
+        "wp-login.php (classic route)",
+        "wp-login.php?action=lostpassword",
+        "wp-login.php redirect anon wp-admin"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 123518
+      },
+      "fpm": {
+        "status": 200,
+        "len": 123563
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as admin /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "post rest invalid json",
+        "post comment form (classic route in worker)",
+        "wp-login.php (classic route)",
+        "wp-login.php?action=lostpassword",
+        "wp-login.php redirect anon wp-admin",
+        "as admin /"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 126871
+      },
+      "fpm": {
+        "status": 200,
+        "len": 126916
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as admin /private-note/",
+      "delegated": false,
+      "prev": [
+        "post comment form (classic route in worker)",
+        "wp-login.php (classic route)",
+        "wp-login.php?action=lostpassword",
+        "wp-login.php redirect anon wp-admin",
+        "as admin /",
+        "as admin /seed-post-3/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 113028
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113073
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>Private Note &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>Private Note &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as admin /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "wp-login.php (classic route)",
+        "wp-login.php?action=lostpassword",
+        "wp-login.php redirect anon wp-admin",
+        "as admin /",
+        "as admin /seed-post-3/",
+        "as admin /private-note/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 113293
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113338
+      },
+      "headersEqual": true,
+      "firstDiffAt": 589,
+      "classicCtx": "eview_js\t\n</script>\n<title>Secret Draft &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "eview_js\t\n</script>\n<title>Secret Draft &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as admin /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "wp-login.php?action=lostpassword",
+        "wp-login.php redirect anon wp-admin",
+        "as admin /",
+        "as admin /seed-post-3/",
+        "as admin /private-note/",
+        "as admin /secret-draft/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 92072
+      },
+      "fpm": {
+        "status": 200,
+        "len": 92117
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as admin /nope/",
+      "delegated": false,
+      "prev": [
+        "wp-login.php redirect anon wp-admin",
+        "as admin /",
+        "as admin /seed-post-3/",
+        "as admin /private-note/",
+        "as admin /secret-draft/",
+        "as admin /?s=needle-7"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 85584
+      },
+      "fpm": {
+        "status": 404,
+        "len": 85629
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as sub1 /",
+      "delegated": false,
+      "prev": [
+        "as admin /secret-draft/",
+        "as admin /?s=needle-7",
+        "as admin /nope/",
+        "as admin /wp-json/wp/v2/users/me",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "as admin /wp-json/wp/v2/settings"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 120226
+      },
+      "fpm": {
+        "status": 200,
+        "len": 120271
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as sub1 /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "as admin /?s=needle-7",
+        "as admin /nope/",
+        "as admin /wp-json/wp/v2/users/me",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "as admin /wp-json/wp/v2/settings",
+        "as sub1 /"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 121766
+      },
+      "fpm": {
+        "status": 200,
+        "len": 121811
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as sub1 /private-note/",
+      "delegated": false,
+      "prev": [
+        "as admin /nope/",
+        "as admin /wp-json/wp/v2/users/me",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "as admin /wp-json/wp/v2/settings",
+        "as sub1 /",
+        "as sub1 /seed-post-3/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 82294
+      },
+      "fpm": {
+        "status": 404,
+        "len": 82339
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as sub1 /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-json/wp/v2/users/me",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "as admin /wp-json/wp/v2/settings",
+        "as sub1 /",
+        "as sub1 /seed-post-3/",
+        "as sub1 /private-note/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 82294
+      },
+      "fpm": {
+        "status": 404,
+        "len": 82339
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as sub1 /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "as admin /wp-json/wp/v2/settings",
+        "as sub1 /",
+        "as sub1 /seed-post-3/",
+        "as sub1 /private-note/",
+        "as sub1 /secret-draft/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 88779
+      },
+      "fpm": {
+        "status": 200,
+        "len": 88824
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as sub1 /nope/",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-json/wp/v2/settings",
+        "as sub1 /",
+        "as sub1 /seed-post-3/",
+        "as sub1 /private-note/",
+        "as sub1 /secret-draft/",
+        "as sub1 /?s=needle-7"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 82294
+      },
+      "fpm": {
+        "status": 404,
+        "len": 82339
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as author1 /",
+      "delegated": false,
+      "prev": [
+        "as sub1 /secret-draft/",
+        "as sub1 /?s=needle-7",
+        "as sub1 /nope/",
+        "as sub1 /wp-json/wp/v2/users/me",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "as sub1 /wp-json/wp/v2/settings"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 121867
+      },
+      "fpm": {
+        "status": 200,
+        "len": 121912
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as author1 /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /?s=needle-7",
+        "as sub1 /nope/",
+        "as sub1 /wp-json/wp/v2/users/me",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "as sub1 /wp-json/wp/v2/settings",
+        "as author1 /"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 124880
+      },
+      "fpm": {
+        "status": 200,
+        "len": 124925
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as author1 /private-note/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /nope/",
+        "as sub1 /wp-json/wp/v2/users/me",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "as sub1 /wp-json/wp/v2/settings",
+        "as author1 /",
+        "as author1 /seed-post-3/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 83935
+      },
+      "fpm": {
+        "status": 404,
+        "len": 83980
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as author1 /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /wp-json/wp/v2/users/me",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "as sub1 /wp-json/wp/v2/settings",
+        "as author1 /",
+        "as author1 /seed-post-3/",
+        "as author1 /private-note/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 83935
+      },
+      "fpm": {
+        "status": 404,
+        "len": 83980
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as author1 /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "as sub1 /wp-json/wp/v2/settings",
+        "as author1 /",
+        "as author1 /seed-post-3/",
+        "as author1 /private-note/",
+        "as author1 /secret-draft/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 90420
+      },
+      "fpm": {
+        "status": 200,
+        "len": 90465
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 0,
+      "id": "as author1 /nope/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /wp-json/wp/v2/settings",
+        "as author1 /",
+        "as author1 /seed-post-3/",
+        "as author1 /private-note/",
+        "as author1 /secret-draft/",
+        "as author1 /?s=needle-7"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 83935
+      },
+      "fpm": {
+        "status": 404,
+        "len": 83980
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /?s=",
+      "delegated": false,
+      "prev": [
+        "wp-login.php (classic route)",
+        "front /comments/feed/",
+        "front /?cat=1",
+        "rest /wp-json/wp/v2/pages",
+        "as admin /wp-admin/edit.php (classic route)"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 97022
+      },
+      "fpm": {
+        "status": 200,
+        "len": 97067
+      },
+      "headersEqual": true,
+      "firstDiffAt": 296,
+      "classicCtx": "title>Search Results for &#8220;&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "title>Search Results for &#8220;&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /?author=2",
+      "delegated": false,
+      "prev": [
+        "wp-login.php (classic route)",
+        "front /comments/feed/",
+        "front /?cat=1",
+        "rest /wp-json/wp/v2/pages",
+        "as admin /wp-admin/edit.php (classic route)",
+        "front /?s="
+      ],
+      "classic": {
+        "status": 200,
+        "len": 75756
+      },
+      "fpm": {
+        "status": 200,
+        "len": 75801
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>Subscriber 1 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>Subscriber 1 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /private-note/",
+      "delegated": false,
+      "prev": [
+        "front /comments/feed/",
+        "front /?cat=1",
+        "rest /wp-json/wp/v2/pages",
+        "as admin /wp-admin/edit.php (classic route)",
+        "front /?s=",
+        "front /?author=2"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as admin /",
+      "delegated": false,
+      "prev": [
+        "front /?cat=1",
+        "rest /wp-json/wp/v2/pages",
+        "as admin /wp-admin/edit.php (classic route)",
+        "front /?s=",
+        "front /?author=2",
+        "front /private-note/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 123518
+      },
+      "fpm": {
+        "status": 200,
+        "len": 123563
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /?p=3",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-admin/edit.php (classic route)",
+        "front /?s=",
+        "front /?author=2",
+        "front /private-note/",
+        "as admin /",
+        "rest /wp-json/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-json/wp/v2/settings",
+        "as sub1 /wp-json/wp/v2/settings",
+        "wp-login.php redirect anon wp-admin",
+        "as author1 /wp-json/wp/v2/posts?status=draft",
+        "rest /wp-json/wp/v2/posts/5",
+        "wp-login.php?action=lostpassword"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 115247
+      },
+      "fpm": {
+        "status": 200,
+        "len": 115292
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /2024/01/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /wp-json/wp/v2/settings",
+        "wp-login.php redirect anon wp-admin",
+        "as author1 /wp-json/wp/v2/posts?status=draft",
+        "rest /wp-json/wp/v2/posts/5",
+        "wp-login.php?action=lostpassword",
+        "front /seed-post-3/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 98367
+      },
+      "fpm": {
+        "status": 200,
+        "len": 98412
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>January 2024 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>January 2024 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as sub1 /nope/",
+      "delegated": false,
+      "prev": [
+        "wp-login.php?action=lostpassword",
+        "front /seed-post-3/",
+        "front /2024/01/",
+        "rest /wp-json/wp/v2/posts/9999",
+        "as author1 /wp-json/wp/v2/users/me",
+        "post rest comment (anon)"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 82294
+      },
+      "fpm": {
+        "status": 404,
+        "len": 82339
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /contact/",
+      "delegated": false,
+      "prev": [
+        "front /2024/01/",
+        "rest /wp-json/wp/v2/posts/9999",
+        "as author1 /wp-json/wp/v2/users/me",
+        "post rest comment (anon)",
+        "as sub1 /nope/",
+        "as author1 /wp-json/wp/v2/settings"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 76320
+      },
+      "fpm": {
+        "status": 200,
+        "len": 76365
+      },
+      "headersEqual": true,
+      "firstDiffAt": 253,
+      "classicCtx": "-image-preview:large' />\n<title>Contact &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "-image-preview:large' />\n<title>Contact &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /seed-post-17/",
+      "delegated": false,
+      "prev": [
+        "rest /wp-json/wp/v2/posts/9999",
+        "as author1 /wp-json/wp/v2/users/me",
+        "post rest comment (anon)",
+        "as sub1 /nope/",
+        "as author1 /wp-json/wp/v2/settings",
+        "front /contact/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 105435
+      },
+      "fpm": {
+        "status": 200,
+        "len": 105480
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>Seed Post 17 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>Seed Post 17 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as author1 /",
+      "delegated": false,
+      "prev": [
+        "front /seed-post-17/",
+        "rest /wp-json/wp/v2/search?search=needle",
+        "as admin /wp-json/wp/v2/users/me",
+        "rest /wp-json/wp/v2/settings",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "front /robots.txt"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 121867
+      },
+      "fpm": {
+        "status": 200,
+        "len": 121912
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /2024/02/",
+      "delegated": false,
+      "prev": [
+        "rest /wp-json/wp/v2/search?search=needle",
+        "as admin /wp-json/wp/v2/users/me",
+        "rest /wp-json/wp/v2/settings",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "front /robots.txt",
+        "as author1 /"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /author/author1/",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-json/wp/v2/users/me",
+        "rest /wp-json/wp/v2/settings",
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "front /robots.txt",
+        "as author1 /",
+        "front /2024/02/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 98652
+      },
+      "fpm": {
+        "status": 200,
+        "len": 98697
+      },
+      "headersEqual": true,
+      "firstDiffAt": 256,
+      "classicCtx": "age-preview:large' />\n<title>Author One &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "age-preview:large' />\n<title>Author One &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /",
+      "delegated": false,
+      "prev": [
+        "as admin /wp-json/wp/v2/posts?status=draft",
+        "front /robots.txt",
+        "as author1 /",
+        "front /2024/02/",
+        "front /author/author1/",
+        "head post"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112980
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113025
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as author1 /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "as author1 /",
+        "front /2024/02/",
+        "front /author/author1/",
+        "head post",
+        "front /",
+        "post comment form (classic route in worker)"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 83935
+      },
+      "fpm": {
+        "status": 404,
+        "len": 83980
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as author1 /nope/",
+      "delegated": false,
+      "prev": [
+        "front /2024/02/",
+        "front /author/author1/",
+        "head post",
+        "front /",
+        "post comment form (classic route in worker)",
+        "as author1 /secret-draft/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 83935
+      },
+      "fpm": {
+        "status": 404,
+        "len": 83980
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as author1 /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "head post",
+        "front /",
+        "post comment form (classic route in worker)",
+        "as author1 /secret-draft/",
+        "as author1 /nope/",
+        "rest /?rest_route=/wp/v2/pages"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 124880
+      },
+      "fpm": {
+        "status": 200,
+        "len": 124925
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /category/beta/",
+      "delegated": false,
+      "prev": [
+        "post comment form (classic route in worker)",
+        "as author1 /secret-draft/",
+        "as author1 /nope/",
+        "rest /?rest_route=/wp/v2/pages",
+        "as author1 /seed-post-3/",
+        "front /index.php?p=5"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 96748
+      },
+      "fpm": {
+        "status": 200,
+        "len": 96793
+      },
+      "headersEqual": true,
+      "firstDiffAt": 250,
+      "classicCtx": "max-image-preview:large' />\n<title>Beta &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "max-image-preview:large' />\n<title>Beta &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "as author1 /secret-draft/",
+        "as author1 /nope/",
+        "rest /?rest_route=/wp/v2/pages",
+        "as author1 /seed-post-3/",
+        "front /index.php?p=5",
+        "front /category/beta/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 81533
+      },
+      "fpm": {
+        "status": 200,
+        "len": 81578
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /tag/red/",
+      "delegated": false,
+      "prev": [
+        "as author1 /nope/",
+        "rest /?rest_route=/wp/v2/pages",
+        "as author1 /seed-post-3/",
+        "front /index.php?p=5",
+        "front /category/beta/",
+        "front /?s=needle-7"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 96718
+      },
+      "fpm": {
+        "status": 200,
+        "len": 96763
+      },
+      "headersEqual": true,
+      "firstDiffAt": 249,
+      "classicCtx": "'max-image-preview:large' />\n<title>red &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "'max-image-preview:large' />\n<title>red &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as author1 /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "rest /?rest_route=/wp/v2/pages",
+        "as author1 /seed-post-3/",
+        "front /index.php?p=5",
+        "front /category/beta/",
+        "front /?s=needle-7",
+        "front /tag/red/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 90420
+      },
+      "fpm": {
+        "status": 200,
+        "len": 90465
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as sub1 /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "as author1 /seed-post-3/",
+        "front /index.php?p=5",
+        "front /category/beta/",
+        "front /?s=needle-7",
+        "front /tag/red/",
+        "as author1 /?s=needle-7"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 82294
+      },
+      "fpm": {
+        "status": 404,
+        "len": 82339
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "front /category/beta/",
+        "front /?s=needle-7",
+        "front /tag/red/",
+        "as author1 /?s=needle-7",
+        "as sub1 /secret-draft/",
+        "front /feed/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "post /",
+      "delegated": false,
+      "prev": [
+        "front /tag/red/",
+        "as author1 /?s=needle-7",
+        "as sub1 /secret-draft/",
+        "front /feed/",
+        "front /secret-draft/",
+        "rest /wp-json/nope/v1/x"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112980
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113025
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as sub1 /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "as author1 /?s=needle-7",
+        "as sub1 /secret-draft/",
+        "front /feed/",
+        "front /secret-draft/",
+        "rest /wp-json/nope/v1/x",
+        "post /"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 121766
+      },
+      "fpm": {
+        "status": 200,
+        "len": 121811
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /nope/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /secret-draft/",
+        "front /feed/",
+        "front /secret-draft/",
+        "rest /wp-json/nope/v1/x",
+        "post /",
+        "as sub1 /seed-post-3/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as admin /seed-post-3/",
+      "delegated": false,
+      "prev": [
+        "front /secret-draft/",
+        "rest /wp-json/nope/v1/x",
+        "post /",
+        "as sub1 /seed-post-3/",
+        "front /nope/",
+        "rest /wp-json/wp/v2/users/me"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 126871
+      },
+      "fpm": {
+        "status": 200,
+        "len": 126916
+      },
+      "headersEqual": true,
+      "firstDiffAt": 257,
+      "classicCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ge-preview:large' />\n<title>Seed Post 3 &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /?page_id=0",
+      "delegated": false,
+      "prev": [
+        "rest /wp-json/wp/v2/users/me",
+        "as admin /seed-post-3/",
+        "post rest invalid json",
+        "front /wp-sitemap.xml",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "rest /wp-json/wp/v2/comments?post=1"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112990
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113035
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /about/",
+      "delegated": false,
+      "prev": [
+        "as admin /seed-post-3/",
+        "post rest invalid json",
+        "front /wp-sitemap.xml",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "rest /wp-json/wp/v2/comments?post=1",
+        "front /?page_id=0"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 76308
+      },
+      "fpm": {
+        "status": 200,
+        "len": 76353
+      },
+      "headersEqual": true,
+      "firstDiffAt": 251,
+      "classicCtx": "ax-image-preview:large' />\n<title>About &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ax-image-preview:large' />\n<title>About &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as sub1 /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "front /wp-sitemap.xml",
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "rest /wp-json/wp/v2/comments?post=1",
+        "front /?page_id=0",
+        "front /about/",
+        "as sub1 /wp-admin/profile.php (classic route)"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 88779
+      },
+      "fpm": {
+        "status": 200,
+        "len": 88824
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as admin /secret-draft/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /wp-json/wp/v2/posts?status=draft",
+        "rest /wp-json/wp/v2/comments?post=1",
+        "front /?page_id=0",
+        "front /about/",
+        "as sub1 /wp-admin/profile.php (classic route)",
+        "as sub1 /?s=needle-7"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 113293
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113338
+      },
+      "headersEqual": true,
+      "firstDiffAt": 589,
+      "classicCtx": "eview_js\t\n</script>\n<title>Secret Draft &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "eview_js\t\n</script>\n<title>Secret Draft &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as sub1 /",
+      "delegated": false,
+      "prev": [
+        "as admin /secret-draft/",
+        "front /?m=202401",
+        "rest /wp-json/wp/v2/tags",
+        "rest /wp-json/wp/v2/users",
+        "head /",
+        "front /wp-sitemap-posts-post-1.xml"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 120226
+      },
+      "fpm": {
+        "status": 200,
+        "len": 120271
+      },
+      "headersEqual": true,
+      "firstDiffAt": 254,
+      "classicCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "image-preview:large' />\n<title>WP Worker Lab &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as author1 /private-note/",
+      "delegated": false,
+      "prev": [
+        "front /?m=202401",
+        "rest /wp-json/wp/v2/tags",
+        "rest /wp-json/wp/v2/users",
+        "head /",
+        "front /wp-sitemap-posts-post-1.xml",
+        "as sub1 /"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 83935
+      },
+      "fpm": {
+        "status": 404,
+        "len": 83980
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as admin /?s=needle-7",
+      "delegated": false,
+      "prev": [
+        "front /wp-sitemap-posts-post-1.xml",
+        "as sub1 /",
+        "as author1 /private-note/",
+        "as admin /wp-admin/ (classic route)",
+        "front /seed-post-3",
+        "rest /wp-json/wp/v2/posts"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 92072
+      },
+      "fpm": {
+        "status": 200,
+        "len": 92117
+      },
+      "headersEqual": true,
+      "firstDiffAt": 304,
+      "classicCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arch Results for &#8220;needle-7&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /page/2/",
+      "delegated": false,
+      "prev": [
+        "as sub1 /",
+        "as author1 /private-note/",
+        "as admin /wp-admin/ (classic route)",
+        "front /seed-post-3",
+        "rest /wp-json/wp/v2/posts",
+        "as admin /?s=needle-7"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 113153
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113198
+      },
+      "headersEqual": true,
+      "firstDiffAt": 269,
+      "classicCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 2 &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 2 &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /page/3/",
+      "delegated": false,
+      "prev": [
+        "front /seed-post-3",
+        "rest /wp-json/wp/v2/posts",
+        "as admin /?s=needle-7",
+        "front /page/2/",
+        "rest /wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwp.test%2Fseed-post-3%2F",
+        "rest /wp-json/wp/v2/categories"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 112855
+      },
+      "fpm": {
+        "status": 200,
+        "len": 112900
+      },
+      "headersEqual": true,
+      "firstDiffAt": 269,
+      "classicCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 3 &#8211; Lab site</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "arge' />\n<title>WP Worker Lab &#8211; Page 3 &#8211; Lab site</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /category/alpha/",
+      "delegated": false,
+      "prev": [
+        "rest /wp-json/wp/v2/posts",
+        "as admin /?s=needle-7",
+        "front /page/2/",
+        "rest /wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwp.test%2Fseed-post-3%2F",
+        "rest /wp-json/wp/v2/categories",
+        "front /page/3/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 96764
+      },
+      "fpm": {
+        "status": 200,
+        "len": 96809
+      },
+      "headersEqual": true,
+      "firstDiffAt": 251,
+      "classicCtx": "ax-image-preview:large' />\n<title>Alpha &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "ax-image-preview:large' />\n<title>Alpha &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as sub1 /private-note/",
+      "delegated": false,
+      "prev": [
+        "as admin /?s=needle-7",
+        "front /page/2/",
+        "rest /wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwp.test%2Fseed-post-3%2F",
+        "rest /wp-json/wp/v2/categories",
+        "front /page/3/",
+        "front /category/alpha/"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 82294
+      },
+      "fpm": {
+        "status": 404,
+        "len": 82339
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /?s=zzzz-no-results",
+      "delegated": false,
+      "prev": [
+        "front /page/2/",
+        "rest /wp-json/oembed/1.0/embed?url=http%3A%2F%2Fwp.test%2Fseed-post-3%2F",
+        "rest /wp-json/wp/v2/categories",
+        "front /page/3/",
+        "front /category/alpha/",
+        "as sub1 /private-note/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 74261
+      },
+      "fpm": {
+        "status": 200,
+        "len": 74306
+      },
+      "headersEqual": true,
+      "firstDiffAt": 311,
+      "classicCtx": "sults for &#8220;zzzz-no-results&#8221; &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "sults for &#8220;zzzz-no-results&#8221; &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "front /category/alpha/page/2/",
+      "delegated": false,
+      "prev": [
+        "front /page/3/",
+        "front /category/alpha/",
+        "as sub1 /private-note/",
+        "front /?s=zzzz-no-results",
+        "front /seed-post-1/comment-page-1/",
+        "rest /wp-json/wp/v2/types"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 75048
+      },
+      "fpm": {
+        "status": 404,
+        "len": 75093
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as admin /private-note/",
+      "delegated": false,
+      "prev": [
+        "front /category/alpha/",
+        "as sub1 /private-note/",
+        "front /?s=zzzz-no-results",
+        "front /seed-post-1/comment-page-1/",
+        "rest /wp-json/wp/v2/types",
+        "front /category/alpha/page/2/"
+      ],
+      "classic": {
+        "status": 200,
+        "len": 113028
+      },
+      "fpm": {
+        "status": 200,
+        "len": 113073
+      },
+      "headersEqual": true,
+      "firstDiffAt": 258,
+      "classicCtx": "e-preview:large' />\n<title>Private Note &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "e-preview:large' />\n<title>Private Note &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    },
+    {
+      "round": 1,
+      "id": "as admin /nope/",
+      "delegated": false,
+      "prev": [
+        "front /seed-post-1/comment-page-1/",
+        "rest /wp-json/wp/v2/types",
+        "front /category/alpha/page/2/",
+        "as admin /private-note/",
+        "as sub1 /wp-json/wp/v2/users/me",
+        "as admin rest create draft"
+      ],
+      "classic": {
+        "status": 404,
+        "len": 85584
+      },
+      "fpm": {
+        "status": 404,
+        "len": 85629
+      },
+      "headersEqual": true,
+      "firstDiffAt": 260,
+      "classicCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" href=\"http://wp.test/feed/\" />\n<link rel=\"alte",
+      "otherCtx": "preview:large' />\n<title>Page not found &#8211; WP Worker Lab</title>\n<link rel='dns-prefetch' href='//wp.test' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"WP Worker Lab &raquo; Feed\" h"
+    }
+  ],
+  "delegated": [],
+  "normalisationHits": {
+    "ver= cache buster": 2876,
+    "comment id link": 288,
+    "json date fields": 312,
+    "oembed data-secret (random)": 8,
+    "oembed secret= (random)": 4,
+    "loose: any 10-hex token": 284,
+    "nonce (attr/value)": 92,
+    "unfiltered_html hidden nonce": 12,
+    "time datetime attr of rows created during the run": 10,
+    "session token / auth check": 12,
+    "admin time-of-day inputs": 4,
+    "quick-edit minute input (wall clock)": 8,
+    "\"Last Modified ... at hh:mm\" cell (wall clock)": 6,
+    "hh/mn/ss divs of rows created during the run": 240,
+    "generated password hint (data-pw)": 4
+  },
+  "delegatedToClassicRoute": [
+    "post comment form (classic route in worker)",
+    "wp-login.php (classic route)",
+    "wp-login.php?action=lostpassword",
+    "wp-login.php redirect anon wp-admin",
+    "as admin /wp-admin/ (classic route)",
+    "as admin /wp-admin/edit.php (classic route)",
+    "as sub1 /wp-admin/profile.php (classic route)"
+  ],
+  "workerServed": 168,
+  "workerServedDiffs": 84
+}

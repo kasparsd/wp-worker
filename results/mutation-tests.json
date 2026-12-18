@@ -1,0 +1,72 @@
+{
+  "when": "2026-12-18T11:13:42.671Z",
+  "n": 300,
+  "rows": [
+    {
+      "mutation": "(control: nothing disabled)",
+      "isolationExit": 0,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 0,
+      "differentialTotal": 182,
+      "detected": false
+    },
+    {
+      "mutation": "hooks",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 81,
+      "differentialTotal": 182,
+      "detected": true
+    },
+    {
+      "mutation": "globals",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 127,
+      "differentialTotal": 182,
+      "detected": true
+    },
+    {
+      "mutation": "graph",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 81,
+      "differentialTotal": 182,
+      "detected": true
+    },
+    {
+      "mutation": "cstatics",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 81,
+      "differentialTotal": 182,
+      "detected": true
+    },
+    {
+      "mutation": "fstatics",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 81,
+      "differentialTotal": 182,
+      "detected": true
+    },
+    {
+      "mutation": "identity",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 67,
+      "differentialTotal": 182,
+      "detected": true
+    },
+    {
+      "mutation": "cache",
+      "isolationExit": 1,
+      "isolationFailuresReported": null,
+      "differentialDiffering": 0,
+      "differentialTotal": 182,
+      "detected": true
+    }
+  ],
+  "controlPasses": true,
+  "undetected": []
+}

@@ -1,0 +1,409 @@
+{
+  "when": "2026-12-18T11:19:46.503Z",
+  "host": {
+    "note": "Docker Desktop VM on macOS (arm64); NOT a bare-metal Linux box",
+    "vmCpus": 6,
+    "appCpuLimit": "3"
+  },
+  "config": {
+    "RUNS": 5,
+    "SECS": 15,
+    "WARM": 5,
+    "CONC": [
+      32
+    ],
+    "threads": "3",
+    "oha": "ghcr.io/hatoo/oha 1.17.0"
+  },
+  "opcache": {
+    "classic": {
+      "sapi": "frankenphp",
+      "php": "8.4.29",
+      "zts": true,
+      "opcache_loaded": true,
+      "opcache_enabled": true,
+      "validate_ts": "0",
+      "jit": false,
+      "cached_scripts": 513,
+      "hits": 2,
+      "memory_used": 56883208,
+      "ini": {
+        "memory_limit": "256M",
+        "mem": "256"
+      },
+      "pid": 1
+    },
+    "fpm": {
+      "sapi": "fpm-fcgi",
+      "php": "8.4.29",
+      "zts": false,
+      "opcache_loaded": true,
+      "opcache_enabled": true,
+      "validate_ts": "0",
+      "jit": false,
+      "cached_scripts": 513,
+      "hits": 2,
+      "memory_used": 56883208,
+      "ini": {
+        "memory_limit": "256M",
+        "mem": "256"
+      },
+      "pid": 8
+    },
+    "worker": {
+      "sapi": "frankenphp",
+      "php": "8.4.29",
+      "zts": true,
+      "opcache_loaded": true,
+      "opcache_enabled": true,
+      "validate_ts": "0",
+      "jit": false,
+      "cached_scripts": 512,
+      "hits": 898,
+      "memory_used": 57031816,
+      "ini": {
+        "memory_limit": "256M",
+        "mem": "256"
+      },
+      "pid": 1
+    }
+  },
+  "ceiling": {
+    "static_file": {
+      "rps": 36983,
+      "p99_ms": 3.77,
+      "loadgenCpuPct": 90.77
+    },
+    "trivial_php": {
+      "rps": 18932,
+      "p99_ms": 4.61,
+      "loadgenCpuPct": 53.76
+    }
+  },
+  "runs": [
+    {
+      "endpoint": "front",
+      "variant": "classic",
+      "concurrency": 32,
+      "runs": 5,
+      "median": {
+        "rps": 64.59,
+        "p50_ms": 510.1,
+        "p95_ms": 559.47,
+        "p99_ms": 614.79,
+        "avg_ms": 503.89,
+        "cpu_ms_per_req": 44.29,
+        "mem_mb_after": 90.43,
+        "mem_peak_mb": 91.05,
+        "loadgenCpuPct": 1.76
+      },
+      "range": {
+        "rps": [
+          63.13,
+          66.05
+        ],
+        "p50_ms": [
+          501.31,
+          515.05
+        ],
+        "p99_ms": [
+          558.55,
+          691.13
+        ],
+        "cpu_ms_per_req": [
+          43.39,
+          45.36
+        ]
+      },
+      "non200": 0,
+      "samples": [
+        {
+          "rps": 65.18677393384849,
+          "successRate": 1,
+          "total": 946,
+          "non200": 0,
+          "p50_ms": 503.29333399999996,
+          "p95_ms": 559.467625,
+          "p99_ms": 614.789042,
+          "avg_ms": 498.8425228699787,
+          "cpu_ms_per_req": 43.89528118393235,
+          "mem_mb_after": 91.05078125,
+          "mem_peak_mb": 91.05078125,
+          "loadgenCpuPct": 1.7
+        },
+        {
+          "rps": 63.12550977648674,
+          "successRate": 1,
+          "total": 915,
+          "non200": 0,
+          "p50_ms": 512.135875,
+          "p95_ms": 637.8570420000001,
+          "p99_ms": 691.1318749999999,
+          "avg_ms": 516.0011758622956,
+          "cpu_ms_per_req": 45.36112131147541,
+          "mem_mb_after": 90.42578125,
+          "mem_peak_mb": 91.05078125,
+          "loadgenCpuPct": 1.99
+        },
+        {
+          "rps": 63.25275155891202,
+          "successRate": 1,
+          "total": 917,
+          "non200": 0,
+          "p50_ms": 510.098583,
+          "p95_ms": 615.494125,
+          "p99_ms": 661.345959,
+          "avg_ms": 515.2788011570342,
+          "cpu_ms_per_req": 45.07854089422028,
+          "mem_mb_after": 90.62890625,
+          "mem_peak_mb": 91.05078125,
+          "loadgenCpuPct": 1.76
+        },
+        {
+          "rps": 64.59136051367705,
+          "successRate": 1,
+          "total": 937,
+          "non200": 0,
+          "p50_ms": 515.054376,
+          "p95_ms": 541.7335840000001,
+          "p99_ms": 558.551376,
+          "avg_ms": 503.8907855144076,
+          "cpu_ms_per_req": 44.290726787620066,
+          "mem_mb_after": 85.0234375,
+          "mem_peak_mb": 91.05078125,
+          "loadgenCpuPct": 1.77
+        },
+        {
+          "rps": 66.05461075782425,
+          "successRate": 1,
+          "total": 959,
+          "non200": 0,
+          "p50_ms": 501.3115,
+          "p95_ms": 548.461709,
+          "p99_ms": 575.427042,
+          "avg_ms": 492.9303461595412,
+          "cpu_ms_per_req": 43.388494264859226,
+          "mem_mb_after": 85.125,
+          "mem_peak_mb": 91.5,
+          "loadgenCpuPct": 1.75
+        }
+      ]
+    },
+    {
+      "endpoint": "front",
+      "variant": "fpm",
+      "concurrency": 32,
+      "runs": 5,
+      "median": {
+        "rps": 70.79,
+        "p50_ms": 466.32,
+        "p95_ms": 495.81,
+        "p99_ms": 526.16,
+        "avg_ms": 458.69,
+        "cpu_ms_per_req": 41.31,
+        "mem_mb_after": 96.26,
+        "mem_peak_mb": 96.66,
+        "loadgenCpuPct": 1.53
+      },
+      "range": {
+        "rps": [
+          69.99,
+          72.25
+        ],
+        "p50_ms": [
+          464.51,
+          467.78
+        ],
+        "p99_ms": [
+          504.18,
+          579.72
+        ],
+        "cpu_ms_per_req": [
+          40.73,
+          41.8
+        ]
+      },
+      "non200": 0,
+      "samples": [
+        {
+          "rps": 70.65150639359744,
+          "successRate": 1,
+          "total": 1028,
+          "non200": 0,
+          "p50_ms": 466.64824999999996,
+          "p95_ms": 509.52637599999997,
+          "p99_ms": 535.019125,
+          "avg_ms": 459.9130942509727,
+          "cpu_ms_per_req": 41.685142996108944,
+          "mem_mb_after": 82.23046875,
+          "mem_peak_mb": 93.7109375,
+          "loadgenCpuPct": 1.55
+        },
+        {
+          "rps": 70.78524124416748,
+          "successRate": 1,
+          "total": 1030,
+          "non200": 0,
+          "p50_ms": 466.317625,
+          "p95_ms": 495.81462500000004,
+          "p99_ms": 526.157833,
+          "avg_ms": 458.6867737194176,
+          "cpu_ms_per_req": 41.308448543689316,
+          "mem_mb_after": 87.40625,
+          "mem_peak_mb": 95.34375,
+          "loadgenCpuPct": 1.53
+        },
+        {
+          "rps": 72.05506616609293,
+          "successRate": 1,
+          "total": 1049,
+          "non200": 0,
+          "p50_ms": 464.535125,
+          "p95_ms": 475.610584,
+          "p99_ms": 504.180042,
+          "avg_ms": 450.0639653612964,
+          "cpu_ms_per_req": 40.748492850333655,
+          "mem_mb_after": 96.26171875,
+          "mem_peak_mb": 96.66015625,
+          "loadgenCpuPct": 1.51
+        },
+        {
+          "rps": 72.25468299146057,
+          "successRate": 1,
+          "total": 1052,
+          "non200": 0,
+          "p50_ms": 464.50541699999997,
+          "p95_ms": 470.806916,
+          "p99_ms": 517.416209,
+          "avg_ms": 449.30648634600783,
+          "cpu_ms_per_req": 40.73099619771863,
+          "mem_mb_after": 99.12109375,
+          "mem_peak_mb": 99.1484375,
+          "loadgenCpuPct": 1.49
+        },
+        {
+          "rps": 69.99053238535026,
+          "successRate": 1,
+          "total": 1018,
+          "non200": 0,
+          "p50_ms": 467.77962499999995,
+          "p95_ms": 513.3178750000001,
+          "p99_ms": 579.721584,
+          "avg_ms": 464.2536789489197,
+          "cpu_ms_per_req": 41.80420628683694,
+          "mem_mb_after": 96.28125,
+          "mem_peak_mb": 99.1484375,
+          "loadgenCpuPct": 1.59
+        }
+      ]
+    },
+    {
+      "endpoint": "front",
+      "variant": "worker",
+      "concurrency": 32,
+      "runs": 5,
+      "median": {
+        "rps": 73.65,
+        "p50_ms": 444.52,
+        "p95_ms": 480.75,
+        "p99_ms": 499.4,
+        "avg_ms": 439.82,
+        "cpu_ms_per_req": 39.56,
+        "mem_mb_after": 146.21,
+        "mem_peak_mb": 147.8,
+        "loadgenCpuPct": 2.21
+      },
+      "range": {
+        "rps": [
+          70.38,
+          75.39
+        ],
+        "p50_ms": [
+          440.34,
+          450.62
+        ],
+        "p99_ms": [
+          460.84,
+          654.91
+        ],
+        "cpu_ms_per_req": [
+          38.73,
+          41.3
+        ]
+      },
+      "non200": 0,
+      "samples": [
+        {
+          "rps": 75.3919378424997,
+          "successRate": 1,
+          "total": 1099,
+          "non200": 0,
+          "p50_ms": 441.17683400000004,
+          "p95_ms": 453.814084,
+          "p99_ms": 460.83829199999997,
+          "avg_ms": 430.6173660718829,
+          "cpu_ms_per_req": 38.72638034576888,
+          "mem_mb_after": 143.453125,
+          "mem_peak_mb": 143.48828125,
+          "loadgenCpuPct": 2.13
+        },
+        {
+          "rps": 73.6472088384205,
+          "successRate": 1,
+          "total": 1073,
+          "non200": 0,
+          "p50_ms": 444.52054200000003,
+          "p95_ms": 480.75325000000004,
+          "p99_ms": 506.854459,
+          "avg_ms": 439.82236458713913,
+          "cpu_ms_per_req": 39.559205964585274,
+          "mem_mb_after": 139.17578125,
+          "mem_peak_mb": 145.08984375,
+          "loadgenCpuPct": 2.21
+        },
+        {
+          "rps": 70.37575493780899,
+          "successRate": 1,
+          "total": 1024,
+          "non200": 0,
+          "p50_ms": 450.302959,
+          "p95_ms": 585.777667,
+          "p99_ms": 654.9055000000001,
+          "avg_ms": 461.8131296337891,
+          "cpu_ms_per_req": 41.3008203125,
+          "mem_mb_after": 147.80078125,
+          "mem_peak_mb": 147.80078125,
+          "loadgenCpuPct": 2.2
+        },
+        {
+          "rps": 74.44735726057715,
+          "successRate": 1,
+          "total": 1085,
+          "non200": 0,
+          "p50_ms": 440.337125,
+          "p95_ms": 469.24237600000004,
+          "p99_ms": 481.773126,
+          "avg_ms": 436.4223219327188,
+          "cpu_ms_per_req": 39.07339539170507,
+          "mem_mb_after": 146.47265625,
+          "mem_peak_mb": 147.80078125,
+          "loadgenCpuPct": 2.28
+        },
+        {
+          "rps": 72.52081822234385,
+          "successRate": 1,
+          "total": 1056,
+          "non200": 0,
+          "p50_ms": 450.615209,
+          "p95_ms": 485.015167,
+          "p99_ms": 499.402417,
+          "avg_ms": 447.37646455587145,
+          "cpu_ms_per_req": 40.04728125,
+          "mem_mb_after": 146.20703125,
+          "mem_peak_mb": 147.80078125,
+          "loadgenCpuPct": 2.29
+        }
+      ]
+    }
+  ]
+}

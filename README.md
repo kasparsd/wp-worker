@@ -2,7 +2,7 @@
 
 Can WordPress core run in a persistent FrankenPHP worker, with no core changes, and stay correct?
 
-Yes, for core with the default block theme. It cuts CPU per uncached request by about 15–25% against classic FrankenPHP, and it passed every correctness check I wrote. It is not a big speedup, and it is not safe for arbitrary plugins.
+Yes, for core with the default block theme. It cuts CPU per uncached request by about 10–15% against classic FrankenPHP and 4–8% against nginx + PHP-FPM, where throughput ties at saturation. It passed every correctness check I wrote, but an independent review found gaps in those checks ([review](docs/review.md)). It is not a big speedup, and it is not safe for arbitrary plugins.
 
 A worker removes the WordPress boot from every request and pays a small reset cost instead. It can't speed up the rest: the main query, theme and block rendering, and the SQL behind them take the same time either way. The first chart shows where one request's time goes.
 
@@ -63,6 +63,7 @@ Start at the top and stop when you have enough.
 3. [Running it](docs/running.md): bring up the stack and re-run every check.
 4. [State inventory](docs/inventory.md): every piece of WordPress state that breaks when a process outlives a request.
 5. [Results](docs/results.md): every gate and benchmark number, generated from `results/*.json`.
-6. [Proposal](docs/proposal.md), [spec](docs/spec.md) and [phase 0 spike](docs/phase0-spike.md): the plan, the original brief, and the first experiments.
+6. [Review](docs/review.md): an independent critique of the results and method, and what changed because of it.
+7. [Proposal](docs/proposal.md), [spec](docs/spec.md) and [phase 0 spike](docs/phase0-spike.md): the plan, the original brief, and the first experiments.
 
 The worker itself is `worker/worker.php`. Scripts are in `tools/`.

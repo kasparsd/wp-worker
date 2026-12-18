@@ -18,6 +18,7 @@ if (!flag('no-reset')) {
   run('node', ['tools/lab.mjs', 'reset']);
   run('docker', ['compose', '-f', 'docker/compose.yml', 'restart', 'classic', 'fpm'], { cwd: ROOT });
 }
+const STRICT = process.argv.includes('--strict');
 const W = arg('workers', ''); if (VS === 'worker') await restartWorker({ WP_WORKER_LAYERS: LAYERS, ...(W ? { LAB_WORKERS_FRONT: W, LAB_WORKERS_REST: W } : {}) });
 await waitFor('classic'); await waitFor(VS);
 
@@ -39,7 +40,7 @@ for (let round = 0; round < ROUNDS; round++) {
   steps.forEach((st, i) => {
     const a = res.classic[i], b = res[VS][i];
     report.total++;
-    const lo = isDelegated(st.id); const na = normalize(a.body, hits, lo), nb = normalize(b.body, hits, lo);
+    const lo = isDelegated(st.id); const na = normalize(a.body, hits, lo, STRICT), nb = normalize(b.body, hits, lo, STRICT);
     const ha = JSON.stringify(normHeaders(a.headers)), hb = JSON.stringify(normHeaders(b.headers));
     const same = a.status === b.status && na === nb && ha === hb;
     if (same) { report.identical++; return; }
@@ -52,7 +53,7 @@ report.delegatedToClassicRoute = [...new Set(buildSteps().filter((s) => isDelega
 report.workerServed = report.total - report.delegatedToClassicRoute.length * ROUNDS;
 report.workerServedDiffs = report.diffs.filter((x) => !x.delegated).length;
 fs.mkdirSync(`${ROOT}/results`, { recursive: true });
-fs.writeFileSync(`${ROOT}/results/diff-${VS}-${LAYERS}.json`, JSON.stringify(report, null, 2));
+fs.writeFileSync(`${ROOT}/results/diff-${VS}-${LAYERS}${STRICT ? '-strict' : ''}.json`, JSON.stringify(report, null, 2));
 console.log(`differential classic vs ${VS} (layers=${LAYERS}): ${report.identical}/${report.total} identical, ${report.diffs.length} differing`);
 const byId = new Map(); report.diffs.forEach((d) => byId.set(d.id, (byId.get(d.id) ?? 0) + 1));
 for (const [id, c] of byId) console.log(`  x${c}  ${id}`);
